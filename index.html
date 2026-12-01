@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тесты по русскому языку (10 класс)</title>
+  <style>
+    :root {
+      --sidebar-bg: #181a1f;
+      --sidebar-hover: #23262e;
+      --sidebar-active: #2a2e38;
+      --sidebar-text: #a6adb8;
+      --sidebar-text-active: #ffffff;
+      --accent: #c84b31;
+      --accent-hover: #b03e26;
+      --accent-soft: #fdf2f0;
+      --bg-main: #f3f4f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --border: #e2e5ea;
+      --border-strong: #c5cbd4;
+      --text-main: #181a1f;
+      --text-muted: #5c6470;
+      --ok: #1f7a4c;
+      --ok-bg: #edf7f2;
+      --ok-border: #a7d7be;
+      --err: #b83227;
+      --err-bg: #fdf1f0;
+      --err-border: #ebb5b0;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ================= ДВУХПАНЕЛЬНЫЙ МАКЕТ ================= */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 224px;
+      flex-shrink: 0;
+      background-color: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 24px 12px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border: none;
+      border-left: 3px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--sidebar-text);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-item:hover {
+      background-color: var(--sidebar-hover);
+      color: #e4e7ec;
+    }
+
+    .nav-item.active {
+      background-color: var(--sidebar-active);
+      color: var(--sidebar-text-active);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px 48px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* ================= ОБЩИЕ ЭЛЕМЕНТЫ ================= */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+
+    .page-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      line-height: 1.3;
+    }
+
+    .tag-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #f3cfc8;
+    }
+
+    .tag-neutral {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tag-ok {
+      background-color: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .tag-err {
+      background-color: var(--err-bg);
+      color: var(--err);
+      border: 1px solid var(--err-border);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger-outline {
+      background-color: var(--bg-card);
+      color: var(--err);
+      border-color: var(--err-border);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--err-bg);
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ================= 1. ГЛАВНАЯ: ТЕСТЫ ================= */
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .test-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .test-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .test-card-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .test-card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    .best-result-line {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    .best-result-line strong {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+    }
+
+    .test-card-controls {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .mode-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      min-height: 19px;
+    }
+
+    /* ================= 2. ЭКРАН ТЕСТА ================= */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .q-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-number {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+      transition: border-color 0.14s, background-color 0.14s;
+    }
+
+    .option-tile:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background-color: var(--bg-subtle);
+    }
+
+    .option-tile:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-tile.is-selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .option-tile.is-selected .option-key {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .option-tile.is-correct {
+      border-color: var(--ok);
+      background-color: var(--ok-bg);
+    }
+
+    .option-tile.is-correct .option-key {
+      background-color: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .option-tile.is-wrong {
+      border-color: var(--err);
+      background-color: var(--err-bg);
+    }
+
+    .option-tile.is-wrong .option-key {
+      background-color: var(--err);
+      border-color: var(--err);
+      color: #ffffff;
+    }
+
+    .explanation-box {
+      padding: 13px 15px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      border-left: 3px solid var(--ok);
+      background-color: var(--ok-bg);
+      color: #164930;
+    }
+
+    .explanation-box.is-err {
+      border-left-color: var(--err);
+      background-color: var(--err-bg);
+      color: #6b1d17;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .q-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* Правая навигационная колонка теста */
+    .side-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timer-box {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 9px;
+    }
+
+    .nav-panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .q-map-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-map-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .q-map-section-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .map-btn {
+      height: 32px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .map-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .map-btn.is-current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .map-btn.is-answered {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .map-btn.is-ok {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .map-btn.is-err {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err);
+    }
+
+    .side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .side-actions .btn {
+      width: 100%;
+    }
+
+    .kbd-hint {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ================= 3. РЕЗУЛЬТАТЫ ================= */
+    .results-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .results-metrics {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .res-metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .res-metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .res-metric-val {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .res-metric-val.accent {
+      color: var(--accent);
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-stats-panel {
+      margin-bottom: 18px;
+    }
+
+    .section-stats-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .section-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .section-stat-item {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .section-stat-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section-stat-bar {
+      width: 100%;
+      height: 5px;
+      background-color: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .section-stat-fill {
+      height: 100%;
+      background-color: var(--accent);
+    }
+
+    .section-stat-fill.is-full {
+      background-color: var(--ok);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ok);
+      border-radius: 6px;
+      padding: 16px 18px;
+    }
+
+    .review-card.is-err {
+      border-left-color: var(--err);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .review-q {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+
+    .review-exp {
+      font-size: 13px;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      border-radius: 4px;
+      padding: 9px 11px;
+      line-height: 1.5;
+    }
+
+    /* ================= 4. СПРАВОЧНИК ================= */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .rule-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .rule-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid #f3cfc8;
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    .rule-title {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .rule-table th,
+    .rule-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .rule-table tr:last-child th,
+    .rule-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rule-table th {
+      width: 34%;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .rule-table td {
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ================= 5. ИСТОРИЯ ================= */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .history-table th {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* ================= МОДАЛЬНОЕ ОКНО ПАМЯТКИ ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(24, 26, 31, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 860px;
+      max-height: 85vh;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+
+    /* ================= АДАПТИВНОСТЬ ================= */
+    @media (max-width: 920px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 10px 12px;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .nav-item {
+        width: auto;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: 8px 12px;
+        white-space: nowrap;
+      }
+
+      .nav-item.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--accent);
+      }
+
+      .workspace {
+        padding: 18px 14px 36px;
+      }
+
+      .tests-grid,
+      .options-grid,
+      .section-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Левая боковая панель: только 3 пункта меню -->
+    <aside class="sidebar" aria-label="Навигация">
+      <nav class="nav-list">
+        <button type="button" class="nav-item active" data-nav="tests">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Тесты</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="reference">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Справочник</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+          <span>История</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Рабочая область -->
+    <main class="workspace">
+      <div class="container" id="appRoot"></div>
+    </main>
+  </div>
+
+  <!-- Модальное окно памятки -->
+  <div class="modal-backdrop" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Памятка по правилам</div>
+        <button type="button" class="btn btn-secondary" id="closeModalBtn">Закрыть</button>
+      </div>
+      <div class="modal-body">
+        <div class="rules-grid" id="modalRulesGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "orfo10_history_v1";
+
+      /* =========================================================================
+         1. БАЗА ТЕСТОВ (ЕГЭ, 10 КЛАСС)
+         ========================================================================= */
+      var TESTS = [
+        {
+          id: "prefixes",
+          title: "Правописание приставок",
+          badge: "Задание 10 ЕГЭ · 10 вопросов",
+          description: "ПРЕ-/ПРИ-, приставки на З-/С- и неизменяемые приставки, РАЗ-/РАС- и РОЗ-/РОС-, Ы/И после приставок, ПРА-/ПРО-.",
+          tags: ["ПРЕ-/ПРИ-", "З-/С-", "РАЗ-/РОЗ-", "Ы/И", "ПРА-/ПРО-"],
+          sections: null,
+          questions: [
+            {
+              topic: "ПРЕ- / ПРИ-",
+              text: "Укажите ряд, во всех словах которого пропущена одна и та же буква.",
+              options: [
+                "пр..зреть сироту, пр..дать друга, пр..бывать в неведении",
+                "пр..следовать цель, пр..успевать, пр..кратить",
+                "пр..клониться к земле, пр..вратить, пр..брежный",
+                "пр..емник традиций, пр..оритет, пр..украсить"
+              ],
+              correctIndex: 1,
+              explanation: "В варианте [2] везде Е: прЕследовать, прЕуспевать, прЕкратить. Ловушки: [1] прИзреть сироту (= приютить), но прЕдать, прЕбывать; [3] прИклониться, прИбрежный, но прЕвратить; [4] прЕемник (= перенять), но прИоритет, прИукрасить."
+            },
+            {
+              topic: "З- / С- на конце приставок",
+              text: "Укажите ряд, во всех словах которого на месте пропуска пишется буква С.",
+              options: [
+                "бе..вкусный, и..царапать, ра..чертить",
+                "в..трепенуться, чере..чур, ни..провергать",
+                "не..гораемый, во..главить, ра..шевелить",
+                "бе..жалостный, и..подтишка, ра..чётливый"
+              ],
+              correctIndex: 1,
+              explanation: "В варианте [2] везде С перед глухими согласными: вСтрепенуться, череСчур, ниСпровергать. Ловушки: [1] беЗвкусный (перед звонким в); [3] воЗглавить (перед звонким г); [4] беЗжалостный (перед звонким ж)."
+            },
+            {
+              topic: "Ы / И после приставок",
+              text: "Укажите ряд, во всех словах которого пропущена буква Ы.",
+              options: [
+                "сверх..нтересный, пред..дущий, роз..грыш",
+                "без..нициативный, под..тожить, с..грать",
+                "дез..нфекция, вз..мать, от..скать",
+                "меж..нститутский, с..мпровизировать, об..грать"
+              ],
+              correctIndex: 1,
+              explanation: "В варианте [2] везде Ы после русских приставок на согласный: безЫнициативный, подЫтожить, сЫграть. Ловушки: [1] сверхИнтересный (после сверх- пишется И); [3] дезИнфекция (иноязычная приставка) и взИмать (исключение); [4] межИнститутский (после меж- пишется И)."
+            },
+            {
+              topic: "ПРА- / ПРО- и неизменяемые приставки",
+              text: "Укажите ряд, во всех словах которого пропущена буква А.",
+              options: [
+                "пр..дедушка, н..дписать, з..мкнуть",
+                "пр..образ, п..дбросить, н..илучший",
+                "пр..родитель, пр..роческий, р..звальни",
+                "пр..внук, с..ратник, п..забыть"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде А: прАдедушка (значение родства и древности — пра-), нАдписать, зАмкнуть. Ловушки: [2] прОобраз (значение «исходный образец» — про-), пОдбросить; [3] прОроческий; [4] сОратник, пОзабыть."
+            },
+            {
+              topic: "РАЗ-/РАС- и РОЗ-/РОС-",
+              text: "Укажите ряд, во всех словах которого пропущена буква О.",
+              options: [
+                "р..зыскной, р..звальни, р..зыгрыш",
+                "р..зыскивать, р..збросать, р..ссказни",
+                "р..списной, р..списание, р..зыск",
+                "р..спись, р..ссыпь, р..спуск"
+              ],
+              correctIndex: 3,
+              explanation: "В приставках раз-/роз- под ударением пишется О, без ударения — А. В варианте [4] все приставки ударные: рОспись, рОссыпь, рОспуск. Ловушки: [1] рАзыскной, рАзвальни (безударные); [2] рАзыскивать, рАзбросать; [3] рАсписной, рАсписание."
+            },
+            {
+              topic: "ПРЕ- / ПРИ- (омофоны)",
+              text: "Укажите ряд, во всех словах которого пропущена буква И.",
+              options: [
+                "пр..творить дверь, пр..мирить друзей, пр..быть на станцию",
+                "пр..ступить закон, пр..клоняться перед талантом, пр..дать форму",
+                "пр..ходящий успех, пр..вилегия, пр..уменьшить",
+                "пр..терпеть изменения, пр..чудливый, пр..брежный"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде И: прИтворить дверь (неполнота действия), прИмирить, прИбыть (приближение). Ловушки: [2] прЕступить закон, прЕклоняться; [3] прЕходящий успех (= временный); [4] прЕтерпеть изменения."
+            },
+            {
+              topic: "З- / С- и неизменяемая приставка С-",
+              text: "Укажите ряд, во всех словах которого пропущена буква З.",
+              options: [
+                "бе..дарный, ра..гадать, и..бавиться",
+                "..делать, во..вышаться, бе..граничный",
+                "не..добровать, чре..мерный, ра..жалобить",
+                "бе..счётный, и..давна, ра..будить"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде З перед звонкими согласными: беЗдарный, раЗгадать, иЗбавиться. Ловушки: [2] Сделать и [3] неСдобровать (неизменяемая приставка с-); [4] беСсчётный (перед глухим с)."
+            },
+            {
+              topic: "Ы / И после иноязычных приставок",
+              text: "Укажите ряд, во всех словах которого пропущена буква И.",
+              options: [
+                "контр..гра, пост..мпрессионизм, супер..дея",
+                "пред..стория, транс..ранский, пан..сламизм",
+                "с..скать, суб..нспектор, дез..нформация",
+                "без..дейный, пед..нститут, меж..гровой"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] после иноязычных приставок контр-, пост-, супер- сохраняется И: контрИгра, постИмпрессионизм, суперИдея. Ловушки: [2] предЫстория; [3] сЫскать; [4] безЫдейный (русские приставки на согласный требуют Ы)."
+            },
+            {
+              topic: "ПРА- / ПРО- и неизменяемые О / А",
+              text: "Укажите ряд, во всех словах которого пропущена буква О.",
+              options: [
+                "пр..славянский, от..рвать, нед..оценить",
+                "пр..читать, с..ратник, п..ддержать",
+                "пр..бабушка, д..бежать, пр..возгласить",
+                "з..писать, пр..дружить, п..дождать"
+              ],
+              correctIndex: 1,
+              explanation: "В варианте [2] везде О: прОчитать, сОратник, пОддержать. Ловушки: [1] прАславянский (значение древности — пра-); [3] прАбабушка (значение родства — пра-); [4] зАписать (неизменяемая приставка за-)."
+            },
+            {
+              topic: "ПРЕ- / ПРИ- (сложные и словарные случаи)",
+              text: "Укажите ряд, во всех словах которого на месте пропуска пишется одна и та же буква.",
+              options: [
+                "непр..ступная крепость, пр..скорбный, пр..чуда",
+                "пр..вратности судьбы, пр..вередливый, пр..зентация",
+                "пр..оритет, пр..тензия, пр..мьера",
+                "пр..имущество, пр..пятствие, пр..вилегия"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде И: непрИступная (нельзя подступиться), прИскорбный, прИчуда. Ловушки: [2] прЕвратности, прЕзентация, но прИвередливый; [3] прИоритет, но прЕтензия, прЕмьера; [4] прЕимущество, прЕпятствие, но прИвилегия."
+            }
+          ]
+        },
+        {
+          id: "suffixes",
+          title: "Правописание суффиксов",
+          badge: "Задание 11 ЕГЭ · 10 вопросов · по частям речи",
+          description: "Суффиксы существительных (1–3), прилагательных (4–6), глаголов (7–8) и наречий (9–10) с разбором по каждой части речи.",
+          tags: ["Существительные 1–3", "Прилагательные 4–6", "Глаголы 7–8", "Наречия 9–10"],
+          sections: [
+            { name: "Существительные", range: "1–3", indices: [0, 1, 2] },
+            { name: "Прилагательные", range: "4–6", indices: [3, 4, 5] },
+            { name: "Глаголы", range: "7–8", indices: [6, 7] },
+            { name: "Наречия", range: "9–10", indices: [8, 9] }
+          ],
+          questions: [
+            {
+              topic: "Существительные · -ЕК-/-ИК-, -ЕЦ-/-ИЦ-",
+              text: "Укажите ряд, во всех словах которого пропущена буква И.",
+              options: [
+                "ключ..к, плать..це, кормил..ца",
+                "ореш..к, кресл..це, мороз..ц",
+                "горош..к, письм..цо, луков..ца",
+                "замоч..к, ружь..цо, карандаш..к"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде И: ключИк (ключИка — гласная не выпадает), платьИце (ср.р., ударение перед суффиксом), кормилИца (ж.р.). Ловушки: [2] орешЕк (орешка), морозЕц (м.р.); [3] горошЕк, письмЕцо (ударение после суффикса); [4] замочЕк, ружьЕцо."
+            },
+            {
+              topic: "Существительные · -ЕЧК-/-ИЧК-, -ЕНК-/-ИНК-",
+              text: "Укажите ряд, во всех словах которого пропущена буква Е.",
+              options: [
+                "виш..нка, врем..чко, лестн..чка",
+                "бус..нка, сит..чко, солом..нка",
+                "баш..нка, сем..чко, француж..нка",
+                "горош..нка, утр..чко, нищ..нка"
+              ],
+              correctIndex: 2,
+              explanation: "В варианте [3] везде Е: башЕнка (от «башня»), семЕчко (от слова на -мя), францужЕнка (суффикс -енк-). Ловушки: [1] лестнИчка (от «лестница»); [2] бусИнка (от «бусина»), соломИнка (от «соломина»); [4] горошИнка (от «горошина»)."
+            },
+            {
+              topic: "Существительные · -ЧИК-/-ЩИК-",
+              text: "Укажите ряд, во всех словах которого пропущена одна и та же буква.",
+              options: [
+                "перепис..ик, развед..ик, барабан..ик",
+                "перебеж..ик, объезд..ик, разнос..ик",
+                "камен..ик, заказ..ик, свар..ик",
+                "бетон..ик, лёт..ик, стеколь..ик"
+              ],
+              correctIndex: 1,
+              explanation: "В варианте [2] везде Ч после основ на д, т, з, с, ж: перебежЧик, объездЧик, разносЧик. Ловушки: [1] барабанЩик (после н); [3] заказЧик (после з), но каменЩик, сварЩик; [4] лётЧик (после т), но бетонЩик, стекольЩик."
+            },
+            {
+              topic: "Прилагательные · -ЧИВ-/-ЛИВ-, -ИВ-/-ЕВ-",
+              text: "Укажите ряд, во всех словах которого пропущена буква И.",
+              options: [
+                "милост..вый, обидч..вый, засушл..вый",
+                "фасол..вый, вдумч..вый, юрод..вый",
+                "глянц..вый, податл..вый, правд..вый",
+                "сирен..вый, улыбч..вый, форел..вый"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде И: милостИвый (исключение), обидчИвый (-чив-), засушлИвый (-лив-). Ловушки: [2] фасолЕвый; [3] глянцЕвый; [4] сиренЕвый, форелЕвый (безударный -ев-)."
+            },
+            {
+              topic: "Прилагательные · -ЕНСК-/-ИНСК-, -ЕВ-/-ЕВАТ-",
+              text: "Укажите ряд, во всех словах которого пропущена буква Е.",
+              options: [
+                "нищ..нский, рыж..ватый, тюл..вый",
+                "ялт..нский, замш..вый, милост..вый",
+                "пенз..нский, свинц..вый, соч..нский",
+                "мытищ..нский, плюш..вый, екатерин..нский"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде Е: нищЕнский (-енск-), рыжЕватый (безударный -еват- после шипящего), тюлЕвый (безударный -ев-). Ловушки: [2] ялтИнский, милостИвый; [3] свинцОвый (под ударением), сочИнский; [4] мытищИнский, екатеринИнский."
+            },
+            {
+              topic: "Прилагательные · О/Е после шипящих и Ц",
+              text: "Укажите ряд, во всех словах которого пропущена буква О.",
+              options: [
+                "кумач..вый, грош..вый, холщ..вый",
+                "плюш..вый, парч..вый, еж..вый",
+                "ситц..вый, лиц..вой, камыш..вый",
+                "ключ..вой, песц..вый, образц..вый"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] под ударением после шипящих в суффиксах прилагательных пишется О: кумачОвый, грошОвый, холщОвый. Ловушки: [2] плюшЕвый (безударный); [3] ситцЕвый, лицЕвой (безударный); [4] ключЕвой (безударный)."
+            },
+            {
+              topic: "Глаголы · -ОВА-/-ЕВА- и -ЫВА-/-ИВА-",
+              text: "Укажите ряд, во всех словах которого пропущена буква И.",
+              options: [
+                "расспраш..вать, наста..вать, команд..вать",
+                "завед..вать, потч..вать, уклад..вать",
+                "перелиц..вать, отта..вать, исслед..вать",
+                "расклан..ваться, успока..ваться, присва..вать"
+              ],
+              correctIndex: 3,
+              explanation: "В варианте [4] в 1-м лице ед.ч. суффикс сохраняется: раскланИваюсь, успокаИваюсь, присваИваю. Ловушки: [1] командОвать (командую); [2] заведОвать, потчЕвать, укладЫвать; [3] перелицЕвать, исследОвать."
+            },
+            {
+              topic: "Глаголы · ударный -ВА- и -Е-/-И-",
+              text: "Укажите ряд, во всех словах которого пропущена буква Е.",
+              options: [
+                "затм..вать, претерп..вать, обезвод..ть (самому стать безводным)",
+                "застре..вать, продл..вать, обессил..ть (врага)",
+                "удва..вать, преодол..вать, обустр..вать",
+                "недоум..вать, завид..вать, увещ..вать"
+              ],
+              correctIndex: 0,
+              explanation: "В варианте [1] везде Е: затмЕвать (исключение), претерпЕвать (от «претерпеть»), обезводЕть (непереходный: стать самому). Ловушки: [2] обессилИть врага (переходный); [3] удваИвать, обустраИвать; [4] завидОвать (завидую)."
+            },
+            {
+              topic: "Наречия · суффиксы -А и -О",
+              text: "Укажите ряд, во всех словах которого на конце пишется буква А.",
+              options: [
+                "издавн.., досух.., сначал..",
+                "досрочн.., слев.., изредк..",
+                "надолг.., докрасн.., справ..",
+                "доверчив.., сызнов.., занов.."
+              ],
+              correctIndex: 0,
+              explanation: "Приставки из-, до-, с- в приставочно-суффиксальных наречиях требуют -А: издавнА, досухА, сначалА. Ловушки: [2] досрочнО (от прилагательного с уже имеющейся приставкой «досрочный»); [3] надолгО (приставка на-); [4] доверчивО, зановО (приставка за-)."
+            },
+            {
+              topic: "Наречия · О/Е после шипящих",
+              text: "Укажите ряд, во всех словах которого на месте пропуска пишется буква О.",
+              options: [
+                "свеж.., горяч.., хорош..",
+                "певуч.., налев.., изнеженн..",
+                "ещ.., изнеженн.., вправ..",
+                "жгуч.., зажив.., начист.."
+              ],
+              correctIndex: 0,
+              explanation: "На конце наречий после шипящих под ударением пишется О: свежО, горячО, хорошО. Ловушки: [2] певучЕ (безударный); [3] ещЁ (исключение); [4] жгучЕ (безударный)."
+            }
+          ]
+        }
+      ];
+
+      /* =========================================================================
+         2. СПРАВОЧНИК ПРАВИЛ ДЛЯ КАЖДОГО ТЕСТА
+         ========================================================================= */
+      var RULES_BY_TEST = {
+        prefixes: [
+          {
+            num: "01",
+            title: "Приставки ПРЕ- и ПРИ-",
+            rows: [
+              ["ПРИ-", "Приближение (прибыть), присоединение, близость (прибрежный), неполнота действия (притворить дверь, приуменьшить)."],
+              ["ПРЕ-", "Близко к «очень» (преуспевать) или к «пере-» (прекратить, преступить закон, преемник)."],
+              ["Омофоны", "притворить дверь / претворить в жизнь; призреть (приютить) / презирать; прибыть / пребывать; приклониться / преклоняться; придать / предать."],
+              ["Словарные", "С И: привилегия, приоритет, привередливый, причуда, прискорбный. С Е: препятствие, претензия, премьера, презентация, преимущество."]
+            ]
+          },
+          {
+            num: "02",
+            title: "Приставки на -З / -С и неизменяемые",
+            rows: [
+              ["Перед звонкими", "Пишется З: бездарный, разгадать, избавиться, безвкусный, возглавить, безжалостный."],
+              ["Перед глухими", "Пишется С: встрепенуться, чересчур, ниспровергать, бесчётный, исцарапать."],
+              ["Неизменяемая С-", "Всегда С, даже перед звонкими: сделать, несдобровать, несгораемый."],
+              ["Неизменяемые О/А", "со-, от-, недо-, по-, под-, до- всегда с О (соратник, оторвать, недооценить); за-, на-, над- — с А (замкнуть, надписать)."]
+            ]
+          },
+          {
+            num: "03",
+            title: "Приставки РАЗ-/РАС- и РОЗ-/РОС-",
+            rows: [
+              ["Под ударением", "Пишется О: ро́спись, ро́ссыпь, ро́спуск, ро́зыск, ро́зыгрыш."],
+              ["Без ударения", "Пишется А: разыскно́й, расписно́й, расписа́ние, разброса́ть, разва́льни."]
+            ]
+          },
+          {
+            num: "04",
+            title: "Гласные Ы и И после приставок",
+            rows: [
+              ["Пишется Ы", "После русских приставок на согласный: безынициативный, подытожить, сыграть, предыстория, сыскать."],
+              ["МЕЖ- и СВЕРХ-", "Сохраняется И: межинститутский, сверхинтересный, межигровой."],
+              ["Иноязычные", "После контр-, пост-, супер-, дез-, транс-, пан-, суб- сохраняется И: контригра, постимпрессионизм, суперидея."],
+              ["Исключение", "В слове «взимать» после приставки пишется И."]
+            ]
+          },
+          {
+            num: "05",
+            title: "Приставки ПРА- и ПРО-",
+            rows: [
+              ["ПРА-", "Значение древности, родства или первоначальности: прадедушка, прабабушка, прародитель, праславянский."],
+              ["ПРО-", "В остальных случаях: прообраз, пророческий, прочитать, провозгласить."]
+            ]
+          }
+        ],
+        suffixes: [
+          {
+            num: "01",
+            title: "Существительные (вопросы 1–3)",
+            rows: [
+              ["-ЕК- / -ИК-", "При склонении гласная выпадает → Е (орешек — орешка); остаётся → И (ключик — ключика)."],
+              ["-ЕЦ- / -ИЦ-", "М.р. → -ец- (морозец); ж.р. → -иц- (кормилица); ср.р. → -ец-, если ударение после суффикса (письмецо́), и -иц-, если перед (пла́тьице)."],
+              ["-ЕЧК- / -ИЧК-", "-ичк- в словах от основ на -иц- (лестница → лестничка); в остальных и от слов на -мя → -ечк- (семечко, времечко)."],
+              ["-ЕНК- / -ИНК-", "-инк- от слов на -ин(а) (бусина → бусинка); -енк- от слов на -ня (башня → башенка) и в обозначении лиц (француженка)."],
+              ["-ЧИК- / -ЩИК-", "После д, т, з, с, ж пишется -чик- (перебежчик, объездчик, разносчик); после остальных — -щик- (каменщик, барабанщик)."]
+            ]
+          },
+          {
+            num: "02",
+            title: "Прилагательные (вопросы 4–6)",
+            rows: [
+              ["-ЧИВ- / -ЛИВ-", "Всегда пишутся с И: обидчивый, засушливый, вдумчивый."],
+              ["-ИВ- / -ЕВ-", "Под ударением -ив- (правди́вый), без ударения -ев- (фасо́левый, сире́невый, тю́левый). Исключения: ми́лостивый, юро́дивый."],
+              ["-ЕНСК- / -ИНСК-", "-инск- от основ на -а/-я, -и/-ы (Ялта → ялтинский, Сочи → сочинский); в остальных случаях -енск- (нищенский, пензенский)."],
+              ["О / Е после шипящих и Ц", "Под ударением О (кумачо́вый, грошо́вый, холщо́вый, свинцо́вый), без ударения Е (плю́шевый, си́тцевый, лицево́й, рыжева́тый)."]
+            ]
+          },
+          {
+            num: "03",
+            title: "Глаголы (вопросы 7–8)",
+            rows: [
+              ["-ОВА-/-ЕВА- и -ЫВА-/-ИВА-", "Ставим в 1-е лицо ед.ч.: оканчивается на -ую/-юю → -ова-/-ева- (командую → командовать); суффикс сохраняется → -ыва-/-ива- (присваиваю → присваивать)."],
+              ["Ударный -ВА-", "Проверяем отбрасыванием -ва-: претерпе́ть → претерпева́ть. Исключения: затмева́ть, продлева́ть, застрева́ть, увещева́ть."],
+              ["-Е- / -И- (обез-/обес-)", "Непереходный («стать самому») → -е- (обезводе́ть самому); переходный («сделать кого-то») → -и- (обесси́лить врага)."]
+            ]
+          },
+          {
+            num: "04",
+            title: "Наречия (вопросы 9–10)",
+            rows: [
+              ["Приставки ИЗ-, ДО-, С-", "В приставочно-суффиксальных наречиях на конце -А: издавна, досуха, сначала, слева, изредка."],
+              ["Приставки В-, НА-, ЗА-", "На конце пишется -О: надолго, заново, вправо, налево. Также -О, если наречие образовано от слова с готовой приставкой (досрочный → досрочно)."],
+              ["О / Е после шипящих", "Под ударением О (свежо́, горячо́, хорошо́), без ударения Е (певу́че, жгу́че). Исключение: ещё."]
+            ]
+          }
+        ]
+      };
+
+      /* =========================================================================
+         3. БЕЗОПАСНОЕ ХРАНИЛИЩЕ ДЛЯ ПРОТОКОЛА FILE://
+         ========================================================================= */
+      var memoryFallbackHistory = [];
+
+      function loadHistory() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return memoryFallbackHistory.slice();
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return memoryFallbackHistory.slice();
+        }
+      }
+
+      function saveHistory(list) {
+        memoryFallbackHistory = list.slice();
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          /* Игнорируем ограничения localStorage при строгих политиках file:// */
+        }
+      }
+
+      function clearStoredHistory() {
+        memoryFallbackHistory = [];
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          /* Игнорируем */
+        }
+      }
+
+      /* =========================================================================
+         4. СОСТОЯНИЕ И УТИЛИТЫ
+         ========================================================================= */
+      var state = {
+        view: "tests",
+        referenceTab: "prefixes",
+        modesByTest: {},
+        activeTestId: null,
+        activeMode: "training",
+        quizIndex: 0,
+        answers: [],
+        elapsedSec: 0,
+        timerId: null,
+        resultFilter: "all",
+        lastResult: null,
+        clearConfirmArmed: false
+      };
+
+      var appRoot = document.getElementById("appRoot");
+      var rulesModal = document.getElementById("rulesModal");
+      var modalRulesGrid = document.getElementById("modalRulesGrid");
+      var closeModalBtn = document.getElementById("closeModalBtn");
+
+      function getTestById(id) {
+        for (var i = 0; i < TESTS.length; i++) {
+          if (TESTS[i].id === id) return TESTS[i];
+        }
+        return TESTS[0];
+      }
+
+      function getSelectedMode(testId) {
+        return state.modesByTest[testId] || "training";
+      }
+
+      function formatTime(totalSec) {
+        var mins = Math.floor(totalSec / 60);
+        var secs = totalSec % 60;
+        var mm = mins < 10 ? "0" + mins : String(mins);
+        var ss = secs < 10 ? "0" + secs : String(secs);
+        return mm + ":" + ss;
+      }
+
+      function formatDateNow() {
+        var d = new Date();
+        var dd = d.getDate() < 10 ? "0" + d.getDate() : String(d.getDate());
+        var mm = d.getMonth() + 1 < 10 ? "0" + (d.getMonth() + 1) : String(d.getMonth() + 1);
+        var yyyy = d.getFullYear();
+        var hh = d.getHours() < 10 ? "0" + d.getHours() : String(d.getHours());
+        var min = d.getMinutes() < 10 ? "0" + d.getMinutes() : String(d.getMinutes());
+        return dd + "." + mm + "." + yyyy + ", " + hh + ":" + min;
+      }
+
+      function calcGrade(score, total) {
+        var pct = total > 0 ? (score / total) * 100 : 0;
+        if (pct >= 85) return 5;
+        if (pct >= 70) return 4;
+        if (pct >= 50) return 3;
+        return 2;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.timerId = setInterval(function () {
+          state.elapsedSec += 1;
+          var timerEl = document.getElementById("quizTimer");
+          if (timerEl) {
+            timerEl.textContent = formatTime(state.elapsedSec);
+          }
+        }, 1000);
+      }
+
+      function setActiveSidebarNav(navKey) {
+        var navBtns = document.querySelectorAll(".nav-item");
+        for (var i = 0; i < navBtns.length; i++) {
+          var key = navBtns[i].getAttribute("data-nav");
+          if (key === navKey) {
+            navBtns[i].classList.add("active");
+          } else {
+            navBtns[i].classList.remove("active");
+          }
+        }
+      }
+
+      function navigate(viewName) {
+        if (state.view === "quiz" && viewName !== "quiz") {
+          stopTimer();
+        }
+        state.view = viewName;
+        state.clearConfirmArmed = false;
+
+        if (viewName === "quiz" || viewName === "results") {
+          setActiveSidebarNav("tests");
+        } else {
+          setActiveSidebarNav(viewName);
+        }
+
+        render();
+      }
+
+      /* =========================================================================
+         5. РЕНДЕР ЭКРАНА 1: ТЕСТЫ
+         ========================================================================= */
+      function renderTests() {
+        var history = loadHistory();
+
+        var cardsHtml = TESTS.map(function (test) {
+          var mode = getSelectedMode(test.id);
+          var modeHint = mode === "training"
+            ? "Проверка и подробный разбор сразу после выбора варианта."
+            : "Без подсказок и памятки — итоговый результат после завершения.";
+
+          var bestScore = null;
+          for (var i = 0; i < history.length; i++) {
+            if (history[i].testId === test.id) {
+              if (bestScore === null || history[i].score > bestScore) {
+                bestScore = history[i].score;
+              }
+            }
+          }
+
+          var bestHtml = bestScore !== null
+            ? '<div class="best-result-line">Лучший результат: <strong>' + bestScore + ' / ' + test.questions.length + '</strong></div>'
+            : '<div class="best-result-line">Ещё не пройден</div>';
+
+          var tagsHtml = (test.tags || []).map(function (t) {
+            return '<span class="mini-tag">' + escapeHtml(t) + '</span>';
+          }).join("");
+
+          return (
+            '<article class="test-card">' +
+              '<div class="test-card-top">' +
+                '<div><span class="tag tag-accent">' + escapeHtml(test.badge) + '</span></div>' +
+                '<h2 class="test-card-title">' + escapeHtml(test.title) + '</h2>' +
+                '<p class="test-card-desc">' + escapeHtml(test.description) + '</p>' +
+                (tagsHtml ? '<div class="card-tags">' + tagsHtml + '</div>' : '') +
+                bestHtml +
+              '</div>' +
+              '<div class="test-card-controls">' +
+                '<div class="mode-row">' +
+                  '<span class="mode-label">Режим:</span>' +
+                  '<div class="seg-control" role="group" aria-label="Режим прохождения">' +
+                    '<button type="button" class="seg-btn ' + (mode === "training" ? "active" : "") + '" data-test-mode="' + test.id + '" data-mode="training">Тренировка</button>' +
+                    '<button type="button" class="seg-btn ' + (mode === "exam" ? "active" : "") + '" data-test-mode="' + test.id + '" data-mode="exam">Экзамен</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mode-hint">' + modeHint + '</div>' +
+                '<div>' +
+                  '<button type="button" class="btn btn-primary" data-start-test="' + test.id + '">Начать тест</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        appRoot.innerHTML =
+          '<div class="page-header">' +
+            '<div>' +
+              '<h1 class="page-title">Тесты</h1>' +
+              '<p class="page-sub">Орфография · 10 класс · Формат ЕГЭ</p>' +
+            '</div>' +
+          '</div>' +
+          '<section class="tests-grid">' + cardsHtml + '</section>';
+
+        var modeBtns = appRoot.querySelectorAll("[data-test-mode]");
+        for (var m = 0; m < modeBtns.length; m++) {
+          modeBtns[m].addEventListener("click", function () {
+            var tId = this.getAttribute("data-test-mode");
+            var newMode = this.getAttribute("data-mode");
+            state.modesByTest[tId] = newMode;
+            renderTests();
+          });
+        }
+
+        var startBtns = appRoot.querySelectorAll("[data-start-test]");
+        for (var s = 0; s < startBtns.length; s++) {
+          startBtns[s].addEventListener("click", function () {
+            var tId = this.getAttribute("data-start-test");
+            startTest(tId);
+          });
+        }
+      }
+
+      /* =========================================================================
+         6. ЗАПУСК И ПРОХОЖДЕНИЕ ТЕСТА
+         ========================================================================= */
+      function startTest(testId) {
+        var test = getTestById(testId);
+        state.activeTestId = test.id;
+        state.activeMode = getSelectedMode(test.id);
+        state.quizIndex = 0;
+        state.answers = [];
+        for (var i = 0; i < test.questions.length; i++) {
+          state.answers.push(null);
+        }
+        state.elapsedSec = 0;
+        state.resultFilter = "all";
+        state.view = "quiz";
+        setActiveSidebarNav("tests");
+        startTimer();
+        render();
+      }
+
+      function selectOption(optionIdx) {
+        var test = getTestById(state.activeTestId);
+        var idx = state.quizIndex;
+        var isTraining = state.activeMode === "training";
+
+        if (isTraining && state.answers[idx] !== null) {
+          return;
+        }
+
+        state.answers[idx] = optionIdx;
+        renderQuiz();
+      }
+
+      function finishTest() {
+        stopTimer();
+        var test = getTestById(state.activeTestId);
+        var total = test.questions.length;
+        var score = 0;
+
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i] === test.questions[i].correctIndex) {
+            score += 1;
+          }
+        }
+
+        var grade = calcGrade(score, total);
+        var modeLabel = state.activeMode === "training" ? "Тренировка" : "Экзамен";
+
+        var record = {
+          id: String(Date.now()),
+          date: formatDateNow(),
+          testId: test.id,
+          testTitle: test.title,
+          mode: modeLabel,
+          score: score,
+          total: total,
+          grade: grade,
+          timeSec: state.elapsedSec
+        };
+
+        var history = loadHistory();
+        history.unshift(record);
+        if (history.length > 50) {
+          history = history.slice(0, 50);
+        }
+        saveHistory(history);
+
+        state.lastResult = record;
+        state.resultFilter = "all";
+        state.view = "results";
+        render();
+      }
+
+      function renderQuiz() {
+        var test = getTestById(state.activeTestId);
+        var total = test.questions.length;
+        var idx = state.quizIndex;
+        var q = test.questions[idx];
+        var userAns = state.answers[idx];
+        var isTraining = state.activeMode === "training";
+        var isAnswered = userAns !== null;
+
+        var numStr = "Вопрос " + (idx + 1) + " из " + total;
+
+        var tilesHtml = q.options.map(function (optText, i) {
+          var classes = ["option-tile"];
+          var disabledAttr = "";
+
+          if (isTraining && isAnswered) {
+            disabledAttr = "disabled";
+            if (i === q.correctIndex) {
+              classes.push("is-correct");
+            } else if (i === userAns) {
+              classes.push("is-wrong");
+            }
+          } else if (userAns === i) {
+            classes.push("is-selected");
+          }
+
+          return (
+            '<button type="button" class="' + classes.join(" ") + '" data-opt="' + i + '" ' + disabledAttr + '>' +
+              '<span class="option-key">' + (i + 1) + '</span>' +
+              '<span>' + escapeHtml(optText) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        var explanationHtml = "";
+        if (isTraining && isAnswered) {
+          var isRight = userAns === q.correctIndex;
+          explanationHtml =
+            '<div class="explanation-box ' + (isRight ? "" : "is-err") + '">' +
+              '<div class="explanation-title">' + (isRight ? "Верно" : "Неверно · Правильный ответ: [" + (q.correctIndex + 1) + "]") + '</div>' +
+              '<div>' + escapeHtml(q.explanation) + '</div>' +
+            '</div>';
+        }
+
+        function buildMapBtn(i) {
+          var item = test.questions[i];
+          var ans = state.answers[i];
+          var classes = ["map-btn"];
+          if (i === idx) classes.push("is-current");
+
+          if (ans !== null) {
+            if (isTraining) {
+              classes.push(ans === item.correctIndex ? "is-ok" : "is-err");
+            } else {
+              classes.push("is-answered");
+            }
+          }
+
+          return '<button type="button" class="' + classes.join(" ") + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+        }
+
+        var navigatorHtml = "";
+        if (Array.isArray(test.sections) && test.sections.length > 0) {
+          var sectionsHtml = test.sections.map(function (sec) {
+            var btns = sec.indices.map(buildMapBtn).join("");
+            return (
+              '<div class="q-map-section">' +
+                '<div class="q-map-section-title">' +
+                  '<span>' + escapeHtml(sec.name) + '</span>' +
+                  '<span class="mono">' + escapeHtml(sec.range) + '</span>' +
+                '</div>' +
+                '<div class="q-map-section-row">' + btns + '</div>' +
+              '</div>'
+            );
+          }).join("");
+          navigatorHtml = '<div class="q-map-sections">' + sectionsHtml + '</div>';
+        } else {
+          var mapBtns = [];
+          for (var j = 0; j < total; j++) {
+            mapBtns.push(buildMapBtn(j));
+          }
+          navigatorHtml = '<div class="q-map-grid">' + mapBtns.join("") + '</div>';
+        }
+
+        var isLast = idx === total - 1;
+        var nextLabel = isLast ? "Завершить тест" : "Далее →";
+
+        var memoBtnHtml = isTraining
+          ? '<button type="button" class="btn btn-secondary" id="openMemoBtn">Памятка</button>'
+          : "";
+
+        appRoot.innerHTML =
+          '<div class="page-header">' +
+            '<div>' +
+              '<h1 class="page-title">' + escapeHtml(test.title) + '</h1>' +
+              '<p class="page-sub">' + escapeHtml(test.badge) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="quiz-layout">' +
+            '<section class="panel">' +
+              '<div class="q-header-row">' +
+                '<span class="q-number">' + numStr + '</span>' +
+                '<span class="tag tag-neutral">' + escapeHtml(q.topic) + '</span>' +
+              '</div>' +
+              '<h2 class="q-text">' + escapeHtml(q.text) + '</h2>' +
+              '<div class="options-grid">' + tilesHtml + '</div>' +
+              explanationHtml +
+              '<div class="q-footer-bar">' +
+                '<button type="button" class="btn btn-secondary" id="prevQBtn" ' + (idx === 0 ? "disabled" : "") + '>← Назад</button>' +
+                '<button type="button" class="btn btn-primary" id="nextQBtn">' + nextLabel + '</button>' +
+              '</div>' +
+            '</section>' +
+            '<aside class="panel">' +
+              '<div class="side-meta-row">' +
+                '<span class="tag tag-neutral">' + (isTraining ? "Тренировка" : "Экзамен") + '</span>' +
+                '<span class="timer-box" id="quizTimer">' + formatTime(state.elapsedSec) + '</span>' +
+              '</div>' +
+              '<div class="nav-panel-title">Навигатор</div>' +
+              navigatorHtml +
+              '<div class="side-actions">' +
+                memoBtnHtml +
+                '<button type="button" class="btn btn-ghost" id="finishEarlyBtn">Завершить досрочно</button>' +
+                '<button type="button" class="btn btn-ghost" id="exitQuizBtn">Выйти к тестам</button>' +
+              '</div>' +
+              '<div class="kbd-hint">Клавиши: 1–4 — выбор ответа, Enter / → — далее, ← — назад.</div>' +
+            '</aside>' +
+          '</div>';
+
+        var optBtns = appRoot.querySelectorAll("[data-opt]");
+        for (var o = 0; o < optBtns.length; o++) {
+          optBtns[o].addEventListener("click", function () {
+            var optIdx = parseInt(this.getAttribute("data-opt"), 10);
+            selectOption(optIdx);
+          });
+        }
+
+        var jumpBtns = appRoot.querySelectorAll("[data-jump]");
+        for (var k = 0; k < jumpBtns.length; k++) {
+          jumpBtns[k].addEventListener("click", function () {
+            state.quizIndex = parseInt(this.getAttribute("data-jump"), 10);
+            renderQuiz();
+          });
+        }
+
+        document.getElementById("prevQBtn").addEventListener("click", function () {
+          if (state.quizIndex > 0) {
+            state.quizIndex -= 1;
+            renderQuiz();
+          }
+        });
+
+        document.getElementById("nextQBtn").addEventListener("click", function () {
+          if (state.quizIndex < total - 1) {
+            state.quizIndex += 1;
+            renderQuiz();
+          } else {
+            finishTest();
+          }
+        });
+
+        var openMemoBtn = document.getElementById("openMemoBtn");
+        if (openMemoBtn) {
+          openMemoBtn.addEventListener("click", openRulesModal);
+        }
+
+        document.getElementById("finishEarlyBtn").addEventListener("click", finishTest);
+        document.getElementById("exitQuizBtn").addEventListener("click", function () {
+          navigate("tests");
+        });
+      }
+
+      /* =========================================================================
+         7. РЕНДЕР ЭКРАНА РЕЗУЛЬТАТОВ
+         ========================================================================= */
+      function renderResults() {
+        var res = state.lastResult;
+        if (!res) {
+          navigate("tests");
+          return;
+        }
+
+        var test = getTestById(res.testId);
+        var sectionStatsHtml = "";
+
+        if (Array.isArray(test.sections) && test.sections.length > 0) {
+          var statCards = test.sections.map(function (sec) {
+            var secTotal = sec.indices.length;
+            var secCorrect = 0;
+            for (var i = 0; i < secTotal; i++) {
+              var qIdx = sec.indices[i];
+              if (state.answers[qIdx] === test.questions[qIdx].correctIndex) {
+                secCorrect += 1;
+              }
+            }
+            var secPct = Math.round((secCorrect / secTotal) * 100);
+            return (
+              '<div class="section-stat-item">' +
+                '<div class="section-stat-head">' +
+                  '<span>' + escapeHtml(sec.name) + '</span>' +
+                  '<span class="mono">' + secCorrect + '/' + secTotal + '</span>' +
+                '</div>' +
+                '<div class="section-stat-bar">' +
+                  '<div class="section-stat-fill ' + (secCorrect === secTotal ? "is-full" : "") + '" style="width: ' + secPct + '%"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          sectionStatsHtml =
+            '<section class="panel section-stats-panel">' +
+              '<div class="section-stats-title">Точность по частям речи</div>' +
+              '<div class="section-stats-grid">' + statCards + '</div>' +
+            '</section>';
+        }
+
+        var errorCount = 0;
+        var correctCount = 0;
+        for (var i = 0; i < test.questions.length; i++) {
+          if (state.answers[i] === test.questions[i].correctIndex) {
+            correctCount += 1;
+          } else {
+            errorCount += 1;
+          }
+        }
+
+        var reviewCards = [];
+        for (var idx = 0; idx < test.questions.length; idx++) {
+          var q = test.questions[idx];
+          var userAns = state.answers[idx];
+          var isOk = userAns === q.correctIndex;
+
+          if (state.resultFilter === "errors" && isOk) continue;
+          if (state.resultFilter === "correct" && !isOk) continue;
+
+          var userText = userAns !== null
+            ? "[" + (userAns + 1) + "] " + escapeHtml(q.options[userAns])
+            : "Ответ не выбран";
+          var correctText = "[" + (q.correctIndex + 1) + "] " + escapeHtml(q.options[q.correctIndex]);
+
+          reviewCards.push(
+            '<article class="review-card ' + (isOk ? "" : "is-err") + '">' +
+              '<div class="review-top">' +
+                '<span class="mono" style="font-size:12.5px;font-weight:700;color:var(--text-muted)">Вопрос ' + (idx + 1) + ' · ' + escapeHtml(q.topic) + '</span>' +
+                '<span class="tag ' + (isOk ? "tag-ok" : "tag-err") + '">' + (isOk ? "Верно" : "Ошибка") + '</span>' +
+              '</div>' +
+              '<div class="review-q">' + escapeHtml(q.text) + '</div>' +
+              '<div class="review-answers">' +
+                '<div><strong>Ваш ответ:</strong> ' + userText + '</div>' +
+                (!isOk ? '<div><strong>Правильный ответ:</strong> ' + correctText + '</div>' : '') +
+              '</div>' +
+              '<div class="review-exp">' + escapeHtml(q.explanation) + '</div>' +
+            '</article>'
+          );
+        }
+
+        var reviewListHtml = reviewCards.length > 0
+          ? '<div class="review-list">' + reviewCards.join("") + '</div>'
+          : '<div class="panel empty-box">В выбранной категории вопросов нет.</div>';
+
+        appRoot.innerHTML =
+          '<div class="page-header">' +
+            '<div>' +
+              '<h1 class="page-title">Результаты</h1>' +
+              '<p class="page-sub">' + escapeHtml(res.testTitle) + ' · Режим: ' + escapeHtml(res.mode) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<section class="panel results-banner">' +
+            '<div class="results-metrics">' +
+              '<div class="res-metric">' +
+                '<span class="res-metric-label">Балл</span>' +
+                '<span class="res-metric-val accent">' + res.score + ' / ' + res.total + '</span>' +
+              '</div>' +
+              '<div class="res-metric">' +
+                '<span class="res-metric-label">Оценка</span>' +
+                '<span class="res-metric-val">' + res.grade + '</span>' +
+              '</div>' +
+              '<div class="res-metric">' +
+                '<span class="res-metric-label">Время</span>' +
+                '<span class="res-metric-val">' + formatTime(res.timeSec) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="results-actions">' +
+              '<button type="button" class="btn btn-primary" id="retryTestBtn">Пройти ещё раз</button>' +
+              '<button type="button" class="btn btn-secondary" id="toTestsFromResBtn">К списку тестов</button>' +
+            '</div>' +
+          '</section>' +
+          sectionStatsHtml +
+          '<div class="filter-bar">' +
+            '<div class="seg-control" role="tablist" aria-label="Фильтр разбора">' +
+              '<button type="button" class="seg-btn ' + (state.resultFilter === "all" ? "active" : "") + '" data-res-filter="all">Все (' + test.questions.length + ')</button>' +
+              '<button type="button" class="seg-btn ' + (state.resultFilter === "errors" ? "active" : "") + '" data-res-filter="errors">Ошибки (' + errorCount + ')</button>' +
+              '<button type="button" class="seg-btn ' + (state.resultFilter === "correct" ? "active" : "") + '" data-res-filter="correct">Верные (' + correctCount + ')</button>' +
+            '</div>' +
+          '</div>' +
+          reviewListHtml;
+
+        document.getElementById("retryTestBtn").addEventListener("click", function () {
+          startTest(res.testId);
+        });
+
+        document.getElementById("toTestsFromResBtn").addEventListener("click", function () {
+          navigate("tests");
+        });
+
+        var filterBtns = appRoot.querySelectorAll("[data-res-filter]");
+        for (var f = 0; f < filterBtns.length; f++) {
+          filterBtns[f].addEventListener("click", function () {
+            state.resultFilter = this.getAttribute("data-res-filter");
+            renderResults();
+          });
+        }
+      }
+
+      /* =========================================================================
+         8. СПРАВОЧНИК И МОДАЛЬНАЯ ПАМЯТКА
+         ========================================================================= */
+      function buildRulesCardsHtml(testId) {
+        var blocks = RULES_BY_TEST[testId] || RULES_BY_TEST.prefixes;
+        return blocks.map(function (block) {
+          var rowsHtml = block.rows.map(function (pair) {
+            return (
+              '<tr>' +
+                '<th>' + escapeHtml(pair[0]) + '</th>' +
+                '<td>' + escapeHtml(pair[1]) + '</td>' +
+              '</tr>'
+            );
+          }).join("");
+
+          return (
+            '<article class="rule-card">' +
+              '<div class="rule-card-head">' +
+                '<span class="rule-num">' + escapeHtml(block.num) + '</span>' +
+                '<h2 class="rule-title">' + escapeHtml(block.title) + '</h2>' +
+              '</div>' +
+              '<table class="rule-table"><tbody>' + rowsHtml + '</tbody></table>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function renderReference() {
+        appRoot.innerHTML =
+          '<div class="page-header">' +
+            '<div>' +
+              '<h1 class="page-title">Справочник</h1>' +
+              '<p class="page-sub">Краткие таблицы правил для заданий 10 и 11 ЕГЭ</p>' +
+            '</div>' +
+            '<div class="seg-control" role="tablist" aria-label="Раздел справочника">' +
+              '<button type="button" class="seg-btn ' + (state.referenceTab === "prefixes" ? "active" : "") + '" data-ref-tab="prefixes">Приставки</button>' +
+              '<button type="button" class="seg-btn ' + (state.referenceTab === "suffixes" ? "active" : "") + '" data-ref-tab="suffixes">Суффиксы (по частям речи)</button>' +
+            '</div>' +
+          '</div>' +
+          '<section class="rules-grid">' + buildRulesCardsHtml(state.referenceTab) + '</section>';
+
+        var tabBtns = appRoot.querySelectorAll("[data-ref-tab]");
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].addEventListener("click", function () {
+            state.referenceTab = this.getAttribute("data-ref-tab");
+            renderReference();
+          });
+        }
+      }
+
+      function openRulesModal() {
+        var test = getTestById(state.activeTestId);
+        var modalTitleEl = document.getElementById("modalTitle");
+        if (modalTitleEl && test) {
+          modalTitleEl.textContent = "Памятка: " + test.title;
+        }
+        modalRulesGrid.innerHTML = buildRulesCardsHtml(state.activeTestId || "prefixes");
+        rulesModal.classList.add("open");
+      }
+
+      function closeRulesModal() {
+        rulesModal.classList.remove("open");
+      }
+
+      /* =========================================================================
+         9. ИСТОРИЯ ПРОХОЖДЕНИЙ
+         ========================================================================= */
+      function renderHistory() {
+        var history = loadHistory();
+
+        var clearBtnHtml = history.length > 0
+          ? '<button type="button" class="btn btn-danger-outline" id="clearHistoryBtn">' +
+              (state.clearConfirmArmed ? "Подтвердить очистку" : "Очистить историю") +
+            '</button>'
+          : "";
+
+        var contentHtml = "";
+        if (history.length === 0) {
+          contentHtml = '<div class="panel empty-box">История пока пуста. Пройдите любой тест, чтобы сохранить результат.</div>';
+        } else {
+          var rowsHtml = history.map(function (item) {
+            return (
+              '<tr>' +
+                '<td class="mono">' + escapeHtml(item.date) + '</td>' +
+                '<td><strong>' + escapeHtml(item.testTitle) + '</strong></td>' +
+                '<td>' + escapeHtml(item.mode) + '</td>' +
+                '<td class="mono"><strong>' + item.score + ' / ' + item.total + '</strong></td>' +
+                '<td class="mono">' + item.grade + '</td>' +
+                '<td class="mono">' + formatTime(item.timeSec) + '</td>' +
+              '</tr>'
+            );
+          }).join("");
+
+          contentHtml =
+            '<section class="panel" style="padding:0;overflow:hidden;">' +
+              '<div class="table-wrap">' +
+                '<table class="history-table">' +
+                  '<thead>' +
+                    '<tr>' +
+                      '<th>Дата</th>' +
+                      '<th>Тест</th>' +
+                      '<th>Режим</th>' +
+                      '<th>Балл</th>' +
+                      '<th>Оценка</th>' +
+                      '<th>Время</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' + rowsHtml + '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</section>';
+        }
+
+        appRoot.innerHTML =
+          '<div class="page-header">' +
+            '<div>' +
+              '<h1 class="page-title">История</h1>' +
+              '<p class="page-sub">Журнал завершённых попыток</p>' +
+            '</div>' +
+            clearBtnHtml +
+          '</div>' +
+          contentHtml;
+
+        var clearBtn = document.getElementById("clearHistoryBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            if (!state.clearConfirmArmed) {
+              state.clearConfirmArmed = true;
+              renderHistory();
+            } else {
+              clearStoredHistory();
+              state.clearConfirmArmed = false;
+              renderHistory();
+            }
+          });
+        }
+      }
+
+      /* =========================================================================
+         10. ГЛАВНЫЙ РЕНДЕР И СОБЫТИЯ
+         ========================================================================= */
+      function render() {
+        if (state.view === "tests") {
+          renderTests();
+        } else if (state.view === "quiz") {
+          renderQuiz();
+        } else if (state.view === "results") {
+          renderResults();
+        } else if (state.view === "reference") {
+          renderReference();
+        } else if (state.view === "history") {
+          renderHistory();
+        }
+      }
+
+      var sidebarBtns = document.querySelectorAll(".nav-item");
+      for (var i = 0; i < sidebarBtns.length; i++) {
+        sidebarBtns[i].addEventListener("click", function () {
+          var target = this.getAttribute("data-nav");
+          navigate(target);
+        });
+      }
+
+      closeModalBtn.addEventListener("click", closeRulesModal);
+      rulesModal.addEventListener("click", function (e) {
+        if (e.target === rulesModal) {
+          closeRulesModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (rulesModal.classList.contains("open")) {
+          if (e.key === "Escape") {
+            closeRulesModal();
+          }
+          return;
+        }
+
+        if (state.view !== "quiz") return;
+
+        var test = getTestById(state.activeTestId);
+        var total = test.questions.length;
+
+        if (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4") {
+          e.preventDefault();
+          selectOption(parseInt(e.key, 10) - 1);
+        } else if (e.key === "ArrowLeft") {
+          if (state.quizIndex > 0) {
+            e.preventDefault();
+            state.quizIndex -= 1;
+            renderQuiz();
+          }
+        } else if (e.key === "ArrowRight") {
+          if (state.quizIndex < total - 1) {
+            e.preventDefault();
+            state.quizIndex += 1;
+            renderQuiz();
+          }
+        } else if (e.key === "Enter") {
+          if (document.activeElement && document.activeElement.tagName === "BUTTON") {
+            return;
+          }
+          e.preventDefault();
+          if (state.quizIndex < total - 1) {
+            state.quizIndex += 1;
+            renderQuiz();
+          } else {
+            finishTest();
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
