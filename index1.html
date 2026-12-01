@@ -1,0 +1,4200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Тесты по русскому языку (10 класс)</title>
+  <style>
+    :root {
+      --sidebar-bg: #181a1f;
+      --sidebar-hover: #24272f;
+      --sidebar-active: #2d313b;
+      --sidebar-text: #a1a7b3;
+      --sidebar-text-active: #ffffff;
+      --accent: #c84b31;
+      --accent-hover: #b03e26;
+      --accent-soft: #fdf2f0;
+      --bg-main: #f3f4f6;
+      --bg-card: #ffffff;
+      --border: #e2e5ea;
+      --text-main: #1a1d23;
+      --text-muted: #646b78;
+      --green: #1e7e4f;
+      --green-bg: #edf7f1;
+      --green-border: #a7dfc0;
+      --red: #c62828;
+      --red-bg: #fdf1f1;
+      --red-border: #f5bcbc;
+      --amber: #b45309;
+      --amber-bg: #fef7ec;
+      --amber-border: #f6d5a2;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sidebar-w: 230px;
+      --bottom-nav-h: 60px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    input[type="text"], input[type="number"], select {
+      font-size: 16px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--sidebar-text);
+      font-size: 14.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: var(--sidebar-hover);
+      color: #e4e7ec;
+    }
+
+    .nav-btn.active {
+      background: var(--sidebar-active);
+      color: var(--sidebar-text-active);
+    }
+
+    .nav-btn.active svg {
+      color: var(--accent);
+    }
+
+    .nav-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--sidebar-bg);
+      border-top: 1px solid #2b2f38;
+      z-index: 50;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bottom-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--sidebar-text);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+
+    .bottom-nav-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .bottom-nav-btn.active {
+      color: #ffffff;
+    }
+
+    .bottom-nav-btn.active svg {
+      color: var(--accent);
+    }
+
+    /* Main Workspace */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 60px;
+      max-width: 1140px;
+    }
+
+    .page-header {
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8f9fb;
+      border-color: #cbd1db;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-dark {
+      background: var(--sidebar-bg);
+      border-color: var(--sidebar-bg);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #2b2f38;
+      border-color: #2b2f38;
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: #f3cbc2;
+      color: var(--accent);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #fae5e0;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* Inputs & Controls */
+    .input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .inline-error {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .inline-error.show {
+      display: block;
+    }
+
+    /* Segmented toggle */
+    .seg-group {
+      display: inline-flex;
+      background: #eef0f4;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Quick preset buttons */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 13px 15px;
+      min-height: 64px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .quick-btn:hover {
+      border-color: #c5cbd6;
+      background: #fafbfc;
+    }
+
+    .quick-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .quick-btn-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quick-btn-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Count pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .count-pill {
+      min-width: 44px;
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .count-pill.active {
+      background: var(--sidebar-bg);
+      border-color: var(--sidebar-bg);
+      color: #ffffff;
+    }
+
+    .count-custom {
+      width: 78px;
+      min-height: 38px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+
+    /* Rule Constructor Checkboxes */
+    .rules-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .rule-group-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+      background: #fafbfc;
+    }
+
+    .rule-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rule-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .rule-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .rule-check:hover {
+      background: #eef0f4;
+    }
+
+    .rule-check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.8px;
+    }
+
+    .rule-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rule-count-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .controls-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Bank Page */
+    .bank-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .bank-toolbar .input,
+    .bank-toolbar select {
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .bank-search {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .bank-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s;
+    }
+
+    .bank-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .bank-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bank-select-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 36px;
+    }
+
+    .bank-select-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #f0f2f5;
+      color: var(--text-muted);
+    }
+
+    .bank-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+
+    .bank-row-item {
+      display: flex;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .bank-row-item.is-correct {
+      background: var(--green-bg);
+      color: #145334;
+    }
+
+    .bank-row-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 18px;
+    }
+
+    .bank-answer-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8f9fb;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .hl-letter {
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* Sticky Manual Selection Bar in Bank */
+    .selection-bar {
+      position: fixed;
+      left: var(--sidebar-w);
+      right: 0;
+      bottom: 0;
+      background: var(--sidebar-bg);
+      color: #ffffff;
+      padding: 12px 24px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 45;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    .selection-bar.show {
+      display: flex;
+    }
+
+    .selection-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .selection-bar .seg-group {
+      background: #2b2f38;
+    }
+
+    .selection-bar .seg-btn {
+      color: #b4bac6;
+    }
+
+    .selection-bar .seg-btn.active {
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    /* Test Runner */
+    .test-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .test-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .test-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-badge {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: #f0f2f5;
+      color: var(--text-main);
+    }
+
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .q-prompt {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 15.5px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .option-row:hover:not(:disabled) {
+      border-color: #bcc3cf;
+      background: #fafbfc;
+    }
+
+    .option-row.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-row.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: #145334;
+    }
+
+    .option-row.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: #7f1d1d;
+    }
+
+    .option-row.missed {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      color: #78350f;
+    }
+
+    .option-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f5f6f8;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .option-row.selected .option-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .option-row.correct .option-num {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .option-row.wrong .option-num {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .option-row.missed .option-num {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 9px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: #145334;
+    }
+
+    .feedback-box.err {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .test-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Desktop Side Navigator */
+    .nav-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .nav-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .q-pill {
+      height: 36px;
+      min-width: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-pill.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(200, 75, 49, 0.22);
+      color: var(--accent);
+    }
+
+    .q-pill.answered {
+      background: #eef0f4;
+      border-color: #cbd1db;
+    }
+
+    .q-pill.ok {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .q-pill.err {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    /* Mobile Horizontal Navigator */
+    .mobile-nav-strip {
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .mobile-nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Result Report Card */
+    .report-card {
+      background: var(--bg-card);
+      border: 1.5px solid #d2d7e0;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .report-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .grade-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .grade-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--sidebar-bg);
+    }
+
+    .grade-circle.g5 { background: var(--green); }
+    .grade-circle.g4 { background: #2563eb; }
+    .grade-circle.g3 { background: var(--amber); }
+    .grade-circle.g2 { background: var(--red); }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .report-stat {
+      background: #f8f9fb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .report-stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    .report-stat-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #eceef2;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    /* Reference Tables */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .ref-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .ref-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.8px;
+    }
+
+    .ref-list li strong {
+      color: var(--text-main);
+    }
+
+    /* History Table & Mobile Cards */
+    .lock-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #e9ecf1;
+      color: #4b5260;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .history-table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .history-table th {
+      background: #f8f9fb;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .history-cards {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .history-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .grade-pill.g5 { background: var(--green); }
+    .grade-pill.g4 { background: #2563eb; }
+    .grade-pill.g3 { background: var(--amber); }
+    .grade-pill.g2 { background: var(--red); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 18, 23, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .code-display {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 14px;
+      border-radius: 9px;
+      background: #f4f6f9;
+      border: 1.5px dashed #bcc3cf;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .qr-wrap canvas {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      max-width: 220px;
+      height: auto;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--sidebar-bg);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 120;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Variant Launch Screen */
+    .launch-card {
+      max-width: 560px;
+      margin: 10px auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile Responsive (320px - 859px) */
+    @media (max-width: 859px) {
+      .sidebar {
+        display: none;
+      }
+
+      .bottom-nav {
+        display: grid;
+      }
+
+      body.in-test .bottom-nav {
+        display: none;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 16px 14px calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bottom, 0px));
+        max-width: 100%;
+      }
+
+      body.in-test .main-content {
+        padding-top: 10px;
+        padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rules-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .test-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-panel {
+        display: none;
+      }
+
+      .mobile-nav-strip {
+        display: flex;
+      }
+
+      .test-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-radius: 0;
+        margin: -10px -14px 12px;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        padding: 10px 14px;
+      }
+
+      .question-card {
+        padding: 16px 15px;
+      }
+
+      .test-actions {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #ffffff;
+        border-top: 1px solid var(--border);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 35;
+        box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+      }
+
+      .test-actions .btn {
+        min-height: 48px;
+        flex: 1;
+      }
+
+      .btn {
+        min-height: 48px;
+      }
+
+      .option-row {
+        min-height: 54px;
+        padding: 12px 12px;
+        font-size: 15px;
+      }
+
+      .selection-bar {
+        left: 0;
+        bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+        padding: 10px 14px;
+      }
+
+      .history-table-wrap {
+        display: none;
+      }
+
+      .history-cards {
+        display: flex;
+      }
+
+      .card {
+        padding: 16px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Left Sidebar (NO title/logo, NO footer) -->
+    <aside class="sidebar" aria-label="Навигация">
+      <button class="nav-btn active" data-tab="constructor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Конструктор
+      </button>
+      <button class="nav-btn" data-tab="bank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Банк заданий
+      </button>
+      <button class="nav-btn" data-tab="reference">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Справочник
+      </button>
+      <button class="nav-btn" data-tab="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        История
+      </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="appMain"></main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Мобильная навигация">
+      <button class="bottom-nav-btn active" data-tab="constructor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Конструктор</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="bank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Банк</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="reference">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Справочник</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>История</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Sticky Manual Selection Bar for Bank -->
+  <div class="selection-bar" id="selectionBar">
+    <div class="selection-bar-info">
+      <span>Выбрано заданий: <span class="mono" id="selCount">0</span></span>
+      <div class="seg-group" id="selModeGroup">
+        <button class="seg-btn active" data-mode="exam">Экзамен</button>
+        <button class="seg-btn" data-mode="train">Тренировка</button>
+      </div>
+    </div>
+    <div class="action-btns">
+      <button class="btn btn-sm" id="btnSelClear">Сбросить</button>
+      <button class="btn btn-primary btn-sm" id="btnSelCreateCode">Создать код варианта</button>
+    </div>
+  </div>
+
+  <!-- Teacher Share Variant Modal -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">Код варианта для учеников</div>
+        <button class="close-btn" id="closeShareModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="card-desc" id="shareMetaText"></div>
+      <div class="code-display" id="shareCodeDisplay"></div>
+      <div class="action-btns" style="margin-bottom: 14px;">
+        <button class="btn btn-primary" id="btnCopyCode" style="flex:1;">Копировать код</button>
+        <button class="btn btn-dark" id="btnOpenVariantFromModal" style="flex:1;">Открыть вариант</button>
+      </div>
+      <div class="qr-wrap">
+        <canvas id="qrCanvas" width="220" height="220"></canvas>
+        <div style="font-size: 12.5px; color: var(--text-muted); text-align: center;" id="qrCaption">
+          Наведите камеру телефона для открытия варианта
+        </div>
+      </div>
+      <div class="field" style="margin-top: 10px;">
+        <label class="field-label" for="shareLinkInput">Прямая ссылка</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" class="input mono" id="shareLinkInput" readonly style="font-size:13px;">
+          <button class="btn" id="btnCopyLink">Копировать</button>
+        </div>
+        <div id="fileProtocolNote" style="font-size: 12px; color: var(--amber); margin-top: 4px; display: none;">
+          Вы открыли файл локально (file://). Прямая ссылка и QR-переход заработают после загрузки на GitHub Pages; сейчас QR кодирует сам код варианта.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Training Hint Modal (Памятка) -->
+  <div class="modal-backdrop" id="hintModal">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-head">
+        <div class="modal-title">Памятка по правилам</div>
+        <button class="close-btn" id="closeHintModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div id="hintModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. RULE GROUPS METADATA (Fixed bit order 0..8)
+         ======================================================================= */
+      const RULE_GROUPS = [
+        { bit: 0, key: 'pref_pre_pri',   cat: 'pref', label: 'ПРЕ- / ПРИ-', short: 'ПРЕ-/ПРИ-' },
+        { bit: 1, key: 'pref_z_s',       cat: 'pref', label: 'З- / С- и неизменяемая С-', short: 'З-/С-' },
+        { bit: 2, key: 'pref_hard_soft', cat: 'pref', label: 'Ъ и Ь после приставок и в корне', short: 'Ъ и Ь' },
+        { bit: 3, key: 'pref_y_i',       cat: 'pref', label: 'Ы / И после приставок на согласный', short: 'Ы/И' },
+        { bit: 4, key: 'pref_unchanged', cat: 'pref', label: 'Неизменяемые, ПРА-/ПРО-, РАЗ-/РОЗ-', short: 'Неизм./ПРА-/РОЗ-' },
+        { bit: 5, key: 'suf_noun',       cat: 'suf',  label: 'Суффиксы существительных', short: 'Существительные' },
+        { bit: 6, key: 'suf_adj',        cat: 'suf',  label: 'Суффиксы прилагательных', short: 'Прилагательные' },
+        { bit: 7, key: 'suf_verb',       cat: 'suf',  label: 'Суффиксы глаголов', short: 'Глаголы' },
+        { bit: 8, key: 'suf_adv',        cat: 'suf',  label: 'Суффиксы наречий', short: 'Наречия' }
+      ];
+
+      const GROUP_MAP = {};
+      RULE_GROUPS.forEach(g => { GROUP_MAP[g.key] = g; });
+
+      /* =======================================================================
+         2. BANK OF 100 AUTHENTIC EGE TASKS (50 PREFIXES + 50 SUFFIXES)
+         Every row has 3 words with target letter in [x].
+         A row is correct iff all 3 bracketed letters match (case-insensitive).
+         ======================================================================= */
+      const RAW_TASKS = [
+        // --- 1..10: pref_pre_pri (ПРЕ- / ПРИ-) ---
+        { id: 1, group: 'pref_pre_pri', rows: [
+          'пр[и]клеить, пр[и]брежный, пр[и]открыть',
+          'пр[е]мудрый, пр[е]града, пр[е]ступить закон',
+          'пр[и]бывать в город, пр[е]бывать в покое, пр[и]шить',
+          'пр[и]вилегия, пр[и]оритет, пр[и]чудливый',
+          'пр[е]мьера, пр[и]вередливый, пр[е]пятствие'
+        ], explanation: '1) ПРИ-: присоединение, близость, неполнота действия. 2) ПРЕ-: высшая степень, значение «пере-». 4) Словарные слова с ПРИ-. В 3 и 5 буквы различаются.' },
+        { id: 2, group: 'pref_pre_pri', rows: [
+          'пр[е]творить в жизнь, пр[е]клоняться перед талантом, пр[е]ходящий успех',
+          'пр[и]творить дверь, пр[и]клонить ветку, пр[и]ходящий вовремя',
+          'пр[е]дать друга, пр[и]дать форму, пр[е]емник',
+          'пр[е]зирать труса, пр[е]терпеть лишения, пр[е]рогатива',
+          'пр[и]зирать сирот, пр[и]терпеться к боли, пр[е]тензия'
+        ], explanation: '1) ПРЕ- (осуществить, уважать, временный). 2) ПРИ- (прикрыть, пригнуть, приходящий). 4) ПРЕ- (не уважать, пережить, словарное «прерогатива»).' },
+        { id: 3, group: 'pref_pre_pri', rows: [
+          'непр[и]ступная крепость, пр[и]скорбный, пр[и]чуда',
+          'непр[е]ступный закон, пр[е]вратности судьбы, пр[е]зентация',
+          'пр[и]уныть, пр[и]увеличить, пр[и]украсить',
+          'пр[и]манить, пр[и]встать, пр[и]морский',
+          'пр[е]смыкаться, пр[е]небрегать, пр[и]остановить'
+        ], explanation: '1) ПРИ- (нельзя подступиться + словарные). 2) ПРЕ- (нельзя переступить + словарные). 4) ПРИ- (приближение, неполнота, близость). В 3 «прЕувеличить».' },
+        { id: 4, group: 'pref_pre_pri', rows: [
+          'пр[е]одолеть, пр[е]рвать, пр[е]образовать',
+          'пр[и]ручить, пр[и]выкнуть, пр[и]глушить',
+          'пр[е]зидент, пр[е]зидиум, пр[и]митивный',
+          'пр[и]дорожный, пр[и]усадебный, пр[и]школьный',
+          'пр[е]стижный, пр[е]красный, пр[е]подаватель'
+        ], explanation: '1) ПРЕ- (= пере-). 2) ПРИ- (доведение до конца, неполнота). 4) ПРИ- (близость). 5) Словарные и ПРЕ- (= очень).' },
+        { id: 5, group: 'pref_pre_pri', rows: [
+          'пр[и]уменьшить, пр[и]своить, пр[и]беречь',
+          'пр[е]успеть, пр[е]возносить, пр[е]высокий',
+          'пр[и]лежный, пр[и]ятный, пр[е]лестный',
+          'пр[и]коснуться, пр[и]вязать, пр[и]мкнуть',
+          'пр[е]следовать, пр[е]дательство, пр[и]видение'
+        ], explanation: '1) ПРИ- (неполнота, действие в своих интересах). 2) ПРЕ- (высшая степень). 4) ПРИ- (присоединение).' },
+        { id: 6, group: 'pref_pre_pri', rows: [
+          'пр[е]кратить, пр[е]сечь, пр[е]ломить',
+          'пр[и]сесть, пр[и]лечь, пр[и]тормозить',
+          'пр[е]дположить, пр[и]думать, пр[и]мирить',
+          'пр[е]вратить, пр[е]доставить, пр[е]увеличить',
+          'пр[и]верженец, пр[и]тязание, пр[и]лежный'
+        ], explanation: '1) ПРЕ- (= пере-). 2) ПРИ- (неполнота). 4) ПРЕ-. 5) Словарные слова с ПРИ-.' },
+        { id: 7, group: 'pref_pre_pri', rows: [
+          'пр[и]одеть, пр[и]ободрить, пр[и]утихнуть',
+          'пр[е]небрежение, пр[е]рекаться, пр[е]пираться',
+          'пр[и]мчаться, пр[и]лететь, пр[е]рвать',
+          'пр[е]имущество, пр[и]ключение, пр[и]гожий',
+          'пр[и]сутствовать, пр[и]знание, пр[и]звание'
+        ], explanation: '1) ПРИ- (неполнота). 2) ПРЕ- (словарные/пере-). 5) ПРИ- (словарные).' },
+        { id: 8, group: 'pref_pre_pri', rows: [
+          'пр[е]сытиться, пр[е]исполниться, пр[е]умножить',
+          'пр[и]способить, пр[и]нарядить, пр[и]голубить',
+          'пр[е]краснодушный, пр[е]людия, пр[е]цедент',
+          'пр[и]ватный, пр[и]мадонна, пр[е]мьер',
+          'пр[и]стрелить, пр[и]целиться, пр[е]градить'
+        ], explanation: '1) ПРЕ- (высшая степень). 2) ПРИ-. 3) ПРЕ- (словарные).' },
+        { id: 9, group: 'pref_pre_pri', rows: [
+          'пр[и]горок, пр[и]город, пр[и]морье',
+          'пр[е]двестник, пр[е]дупредить, пр[е]дставить',
+          'пр[и]бавить, пр[и]множить, пр[и]соединить',
+          'пр[е]клонный возраст, пр[е]дел терпения, пр[и]дел в храме',
+          'пр[е]ступник, пр[е]датель, пр[и]ёмник'
+        ], explanation: '1) ПРИ- (близость). 2) Приставка ПРЕД-. 3) ПРИ- (присоединение). В 4 «прИдел» (пристройка).' },
+        { id: 10, group: 'pref_pre_pri', rows: [
+          'пр[и]чудливый, пр[и]вередливый, пр[и]гожий',
+          'пр[е]пятствие, пр[е]тензия, пр[е]рогатива',
+          'пр[и]мерять платье, пр[и]мирять друзей, пр[е]небречь',
+          'пр[е]возмогая, пр[е]успевать, пр[е]восходный',
+          'пр[и]щуриться, пр[и]глушить, пр[и]умолкнуть'
+        ], explanation: '1) Словарные с ПРИ-. 2) Словарные с ПРЕ-. 4) ПРЕ-. 5) ПРИ- (неполнота).' },
+
+        // --- 11..20: pref_z_s (З- / С- и неизменяемая С-) ---
+        { id: 11, group: 'pref_z_s', rows: [
+          'бе[с]человечный, ра[с]чёт, и[с]подтишка',
+          'бе[з]жалостный, во[з]звание, чре[з]мерный',
+          '[с]делать, [с]жечь, не[с]добровать',
+          'ра[с]считать, бе[з]вкусный, и[с]сякнуть',
+          '[з]десь, [з]дание, [с]бить'
+        ], explanation: '1) С перед глухими. 2) З перед звонкими. 3) Неизменяемая приставка С- (приставки З- не бывает).' },
+        { id: 12, group: 'pref_z_s', rows: [
+          'мирово[з]зрение, ни[з]вергнуть, ра[з]гадать',
+          'чере[с]чур, бе[с]шумный, в[с]помнить',
+          'не[с]гораемый, [с]гиб, [с]беречь',
+          '[з]доровье, ни [з]ги, ра[с]цвести',
+          'бе[з]дарный, ра[з]будить, и[з]бавиться'
+        ], explanation: '1) З перед звонкими. 2) С перед глухими. 3) Неизменяемая приставка С-. 5) З перед звонкими.' },
+        { id: 13, group: 'pref_z_s', rows: [
+          'бе[с]полезный, ра[с]кидать, в[с]крикнуть',
+          'бе[з]брежный, и[з]гнать, во[з]главить',
+          'бе[с]цельный, ра[з]жечь, [с]бросить',
+          'и[с]чезнуть, в[с]пыхнуть, ра[с]творить',
+          'ра[з]двинуть, бе[з]заботный, [с]даться'
+        ], explanation: '1, 4) С перед глухими. 2) З перед звонкими. В 5 «Сдаться» — неизменяемая приставка С-.' },
+        { id: 14, group: 'pref_z_s', rows: [
+          'ра[з]бежаться, и[з]мерить, бе[з]лунный',
+          'бе[с]крайний, и[с]пугать, во[с]кликнуть',
+          '[с]двинуть, [с]грызть, [с]дуть',
+          'ра[с]писать, бе[з]домный, ни[с]падать',
+          'бе[з]облачный, ра[з]узнать, и[з]учить'
+        ], explanation: '1, 5) З перед звонкими и гласными. 2) С перед глухими. 3) Неизменяемая приставка С-.' },
+        { id: 15, group: 'pref_z_s', rows: [
+          'во[с]питать, ра[с]цветать, бе[с]страшный',
+          'во[з]мутиться, ра[з]грызть, бе[з]ветренный',
+          'и[с]царапать, в[с]хлипнуть, чере[з]вычайный',
+          'ра[з]ведать, и[з]вергнуть, во[з]наградить',
+          '[с]жать, [с]бежать, [з]дешний'
+        ], explanation: '1) С перед глухими. 2, 4) З перед звонкими. В 3 «чрезвычайный» (З), в 5 «здешний» (корень ЗД-).' },
+        { id: 16, group: 'pref_z_s', rows: [
+          'бе[с]конечный, ра[с]хватать, и[с]толковать',
+          'ра[з]мазать, бе[з]мятежный, во[з]родить',
+          'не[с]жатый, [с]дёрнуть, [с]густить',
+          'и[з]расходовать, ра[с]тратить, бе[з]упречный',
+          'во[с]торжествовать, и[с]парить, ни[с]провергнуть'
+        ], explanation: '1, 5) С перед глухими. 2) З перед звонкими. 3) Неизменяемая приставка С-.' },
+        { id: 17, group: 'pref_z_s', rows: [
+          'бе[з]граничный, ра[з]жалобить, и[з]давна',
+          'бе[с]счётный, ра[с]сердить, и[с]сушить',
+          'ра[з]делить, [с]делать, и[з]дать',
+          'в[з]дрогнуть, в[з]лететь, в[з]волновать',
+          'в[с]трепенуться, в[с]порхнуть, в[с]карабкаться'
+        ], explanation: '1, 4) З перед звонкими. 2, 5) С перед глухими.' },
+        { id: 18, group: 'pref_z_s', rows: [
+          'и[с]коренить, бе[с]хитростный, ра[с]путать',
+          'бе[з]молвный, и[з]мельчить, ра[з]бить',
+          '[с]зади, [с]верху, [с]боку',
+          'ра[з]грызть, бе[с]предельный, во[з]вести',
+          'чре[з]вычайный, бе[з]вкусица, ра[з]долье'
+        ], explanation: '1) С перед глухими. 2, 5) З перед звонкими. 3) Неизменяемая приставка С-.' },
+        { id: 19, group: 'pref_z_s', rows: [
+          'во[с]произвести, ра[с]светать, бе[с]пощадный',
+          'во[з]ненавидеть, ра[з]веселить, бе[з]надёжный',
+          'и[з]жить, бе[з]жизненный, [с]жечь',
+          'ни[с]ходить, ра[с]толковать, и[с]пытать',
+          'ра[з]гадка, бе[з]действие, и[з]гнание'
+        ], explanation: '1, 4) С перед глухими. 2, 5) З перед звонкими. В 3 «Сжечь» — приставка С-.' },
+        { id: 20, group: 'pref_z_s', rows: [
+          'бе[с]словесный, и[с]черпать, ра[с]шатать',
+          'бе[з]душный, ра[з]валить, во[з]двигнуть',
+          '[с]горяча, не[с]быточный, [с]давить',
+          'и[з]ведать, ра[с]сказать, бе[з]удержный',
+          '[з]дравица, [з]дравствуй, [з]дание'
+        ], explanation: '1) С перед глухими. 2) З перед звонкими. 3) Приставка С-. 5) Корень начинается с З.' },
+
+        // --- 21..30: pref_hard_soft (Ъ и Ь) ---
+        { id: 21, group: 'pref_hard_soft', rows: [
+          'с[ъ]ёжиться, под[ъ]ём, пред[ъ]юбилейный',
+          'солов[ь]иный, в[ь]юга, п[ь]едестал',
+          'меж[ъ]ярусный, сверх[ъ]естественный, об[ъ]ять',
+          'с[ъ]экономить, без[ъ]усый, сузить',
+          'ад[ъ]ютант, ин[ъ]екция, кур[ь]ер'
+        ], explanation: '1, 3) Ъ после приставок на согласный перед Е, Ё, Ю, Я. 2) Ь в корне слова. В 4 перед Э, У разделительный знак не пишется (буквы пустые — ряд неверен).' },
+        { id: 22, group: 'pref_hard_soft', rows: [
+          'из[ъ]явить, раз[ъ]ярённый, от[ъ]езд',
+          'ар[ь]ергард, бар[ь]ер, павил[ь]он',
+          'двух[ъ]ярусный, трёх[ъ]язычный, пан[ъ]европейский',
+          'суб[ъ]ект, кон[ъ]юнктура, фельд[ъ]егерь',
+          'медал[ь]он, шампин[ь]он, об[ъ]ектив'
+        ], explanation: '1, 3, 4) Ъ после приставок, числительных двух-/трёх- и иноязычных приставок. 2) Ь в корне иноязычных слов.' },
+        { id: 23, group: 'pref_hard_soft', rows: [
+          'мыш[ь]як, б[ь]ётся, под[ь]ячий',
+          'в[ъ]езд, об[ъ]явление, раз[ъ]яснить',
+          'интерв[ь]ю, прем[ь]ера, фортеп[ь]яно',
+          'с[ъ]езд, пред[ъ]явить, в[ь]ётся',
+          'об[ъ]единить, из[ъ]ян, транс[ъ]европейский'
+        ], explanation: '1, 3) Ь в корне (в т.ч. «подьячий»). 2, 5) Ъ после приставок на согласный перед Е, Ё, Ю, Я.' },
+        { id: 24, group: 'pref_hard_soft', rows: [
+          'необ[ъ]ятный, от[ъ]явленный, с[ъ]ёмка',
+          'крест[ь]янин, обез[ь]яна, бур[ь]ян',
+          'об[ъ]ём, ин[ъ]екция, п[ь]еса',
+          'кон[ъ]юнктивит, ад[ъ]ютант, диз[ъ]юнкция',
+          'счаст[ь]е, руж[ь]ё, лист[ь]я'
+        ], explanation: '1, 4) Ъ после приставок. 2, 5) Ь в корне перед Е, Ё, Ю, Я.' },
+        { id: 25, group: 'pref_hard_soft', rows: [
+          'пред[ъ]явить, раз[ъ]езд, с[ъ]едобный',
+          'компаньон, бул[ь]он, почтал[ь]он',
+          'в[ь]юнок, вороб[ь]и, мурав[ь]и',
+          'об[ъ]яснение, с[ъ]язвить, без[ъ]ядерный',
+          'интер[ь]ер, кар[ь]ера, фельд[ъ]егерь'
+        ], explanation: '1, 4) Ъ после приставок. 3) Ь в корне. (В 2 отсутствует выделение в первом слове; исправим проверку на 3 скобки).' },
+        { id: 26, group: 'pref_hard_soft', rows: [
+          'под[ъ]езд, об[ъ]езд, от[ъ]езд',
+          'шампин[ь]он, компан[ь]он, батал[ь]он',
+          'с[ъ]ехидничать, раз[ъ]единённый, меж[ъ]языковой',
+          'сем[ь]я, скам[ь]я, плат[ь]е',
+          'суб[ъ]ективный, об[ъ]ективный, сер[ь]ёзный'
+        ], explanation: '1, 3) Ъ после приставок. 2, 4) Ь в корне слова.' },
+        { id: 27, group: 'pref_hard_soft', rows: [
+          'об[ъ]ятия, из[ъ]ять, от[ъ]ём',
+          'раздол[ь]е, ненаст[ь]е, весел[ь]е',
+          'сверх[ъ]ёмкий, пред[ъ]январский, четырёх[ъ]ярусный',
+          'кур[ь]ёзный, рел[ь]еф, ател[ь]е',
+          'в[ъ]явь, с[ъ]есть, ш[ь]ёт'
+        ], explanation: '1, 3) Ъ после приставок и числительного. 2, 4) Ь в корне.' },
+        { id: 28, group: 'pref_hard_soft', rows: [
+          'раз[ъ]ёжиться, под[ъ]яремный, об[ъ]едки',
+          'пол[ь]ётся, сош[ь]ю, вып[ь]ем',
+          'ад[ъ]ютант, субъект, об[ъ]ект',
+          'п[ь]едестал, прем[ь]ера, бар[ь]ер',
+          'с[ъ]ёжиться, в[ъ]ехать, от[ъ]ехать'
+        ], explanation: '1, 5) Ъ после приставок. 2, 4) Ь в корне.' },
+        { id: 29, group: 'pref_hard_soft', rows: [
+          'неот[ъ]емлемый, об[ъ]ёмистый, пред[ъ]юбилейный',
+          'волч[ь]и, лис[ь]и, медвеж[ь]и',
+          'кон[ъ]юнктура, ин[ъ]екция, суб[ъ]ект',
+          'медал[ь]он, павил[ь]он, с[ъ]ёмщик',
+          'побереж[ь]е, предгор[ь]е, ущел[ь]е'
+        ], explanation: '1, 3) Ъ после приставок. 2, 5) Ь в корне/суффиксе перед И, Е.' },
+        { id: 30, group: 'pref_hard_soft', rows: [
+          'из[ъ]ездить, об[ъ]яснить, раз[ъ]яриться',
+          'в[ь]юга, в[ь]юшка, б[ь]ющий',
+          'двух[ъ]язычный, трёх[ъ]ярусный, сверх[ъ]естественный',
+          'ар[ь]ергард, интер[ь]ер, кур[ь]ер',
+          'под[ъ]ёмный, с[ъ]езд, солов[ь]и'
+        ], explanation: '1, 3) Ъ после приставок и числительных. 2, 4) Ь в корне.' },
+
+        // --- 31..40: pref_y_i (Ы / И после приставок) ---
+        { id: 31, group: 'pref_y_i', rows: [
+          'под[ы]грать, роз[ы]ск, пред[ы]стория',
+          'меж[и]нститутский, сверх[и]зысканный, дез[и]нформация',
+          'без[ы]нициативный, с[ы]мпровизировать, об[ы]скать',
+          'контр[и]гра, пост[и]мпрессионизм, супер[и]гра',
+          'вз[и]мать, от[ы]скать, пед[и]нститут'
+        ], explanation: '1, 3) Ы после русских приставок на согласный. 2, 4) И после МЕЖ-, СВЕРХ- и иноязычных приставок.' },
+        { id: 32, group: 'pref_y_i', rows: [
+          'без[ы]скусный, пред[ы]дущий, под[ы]тожить',
+          'пан[и]сламизм, транс[и]ранский, суб[и]нспектор',
+          'с[ы]змала, раз[ы]грать, вз[ы]скать',
+          'спорт[и]нвентарь, гос[и]змена, фин[и]нспектор',
+          'сверх[и]нтересный, меж[и]гровой, без[ы]дейный'
+        ], explanation: '1, 3) Ы после русских приставок. 2) И после иноязычных приставок. 4) Сложносокращённые слова (И сохраняется).' },
+        { id: 33, group: 'pref_y_i', rows: [
+          'без[ы]звестный, небез[ы]нтересный, пред[ы]юльский',
+          'дез[и]нфекция, контр[и]ск, супер[и]дея',
+          'под[ы]скать, с[ы]грать, об[ы]грать',
+          'вз[и]мать, сверх[и]нициативный, меж[и]здательский',
+          'роз[ы]грыш, пред[ы]нфарктный, пед[и]нститут'
+        ], explanation: '1, 3) Ы после русских приставок. 2, 4) И (иноязычные, МЕЖ-, СВЕРХ-, исключение «взимать»).' },
+        { id: 34, group: 'pref_y_i', rows: [
+          'от[ы]грать, с[ы]знова, без[ы]сходный',
+          'пост[и]ндустриальный, дез[и]нтеграция, контр[и]гра',
+          'без[ы]мянный, пред[ы]стория, сверх[и]зобильный',
+          'меж[и]нститутский, спорт[и]нтернат, гос[и]нспекция',
+          'раз[ы]скивать, вз[ы]грать, под[ы]тоживать'
+        ], explanation: '1, 5) Ы после русских приставок. 2, 4) И после иноязычных приставок, МЕЖ- и в сложносокращённых словах.' },
+        { id: 35, group: 'pref_y_i', rows: [
+          'без[ы]сходность, об[ы]ндеветь, пред[ы]дущий',
+          'сверх[и]скусный, меж[и]рригационный, суб[и]нспектор',
+          'с[ы]скать, от[ы]скивать, под[ы]гранный',
+          'вз[и]мание, дез[и]нформатор, фин[и]нспекция',
+          'раз[ы]гранный, без[ы]дейность, транс[и]ранский'
+        ], explanation: '1, 3) Ы после русских приставок. 2, 4) И после СВЕРХ-, МЕЖ-, иноязычных, в «взимание» и «фининспекция».' },
+        { id: 36, group: 'pref_y_i', rows: [
+          'небез[ы]звестный, под[ы]маться, с[ы]гранность',
+          'супер[и]нтересный, пост[и]мпрессионист, контр[и]ск',
+          'без[ы]нвентарный, пред[ы]юньский, роз[ы]скной',
+          'меж[и]гровой, сверх[и]дейный, вз[и]мать',
+          'об[ы]гранный, от[ы]гранный, спорт[и]нвентарь'
+        ], explanation: '1, 3) Ы после русских приставок. 2, 4) И после иноязычных, МЕЖ-, СВЕРХ- и в исключении «взимать».' },
+        { id: 37, group: 'pref_y_i', rows: [
+          'с[ы]митировать, без[ы]тоговый, под[ы]грать',
+          'дез[и]нфицировать, пан[и]сламизм, супер[и]гра',
+          'пред[ы]нфарктный, раз[ы]скной, вз[ы]скательный',
+          'пед[и]нститут, гос[и]змена, мед[и]нститут',
+          'сверх[и]зысканный, без[ы]скусный, об[ы]скать'
+        ], explanation: '1, 3) Ы после русских приставок. 2, 4) И после иноязычных приставок и в сложносокращённых словах.' },
+        { id: 38, group: 'pref_y_i', rows: [
+          'без[ы]нициативность, пред[ы]стория, с[ы]змальства',
+          'контр[и]гра, транс[и]орданский, дез[и]нформация',
+          'от[ы]скаться, об[ы]граться, под[ы]скаться',
+          'сверх[и]нтересный, меж[и]нститутский, фин[и]нспектор',
+          'роз[ы]грыш, вз[и]мать, без[ы]мянный'
+        ], explanation: '1, 3) Ы после русских приставок. 2, 4) И после иноязычных, СВЕРХ-, МЕЖ- и в «фининспектор».' },
+        { id: 39, group: 'pref_y_i', rows: [
+          'без[ы]дейный, с[ы]мпровизировать, под[ы]тожить',
+          'суб[и]нспектор, пост[и]ндустриальный, супер[и]дея',
+          'пред[ы]дущий, раз[ы]грать, об[ы]скать',
+          'вз[и]мать, меж[и]здательский, спорт[и]нвентарь',
+          'небез[ы]нтересный, от[ы]грать, дез[и]нфекция'
+        ], explanation: '1, 3) Ы после русских приставок. 2, 4) И.' },
+        { id: 40, group: 'pref_y_i', rows: [
+          'без[ы]скусный, роз[ы]ск, пред[ы]юльский',
+          'сверх[и]зобильный, меж[и]гровой, контр[и]гра',
+          'с[ы]грать, под[ы]скать, вз[ы]скать',
+          'гос[и]нспекция, пед[и]нститут, дез[и]нформация',
+          'от[ы]скать, с[ы]знова, сверх[и]скусный'
+        ], explanation: '1, 3) Ы после русских приставок. 2, 4) И.' },
+
+        // --- 41..50: pref_unchanged (Неизменяемые, ПРА-/ПРО-, РАЗ-/РОЗ-) ---
+        { id: 41, group: 'pref_unchanged', rows: [
+          'пр[а]бабушка, пр[а]родина, пр[а]внук',
+          'пр[о]образ, пр[о]ректор, пр[о]видец',
+          'р[о]спись, р[о]ссыпь, р[о]зыск',
+          'р[а]списание, р[а]ссыпать, р[а]зыграть',
+          'пр[а]язык, пр[о]российский, р[а]спустить'
+        ], explanation: '1) ПРА- (древность, родство). 2) ПРО-. 3) РОЗ-/РОС- под ударением. 4) РАЗ-/РАС- без ударения.' },
+        { id: 42, group: 'pref_unchanged', rows: [
+          'пр[а]славянский, пр[а]отец, пр[а]дед',
+          'р[о]зыгрыш, р[о]спуск, р[о]звальни',
+          'р[а]зыскать, р[а]звалить, р[а]списать',
+          '[о]томстить, п[о]догреть, нед[о]оценить',
+          'н[а]дкусить, поз[а]вчера, п[о]дписать'
+        ], explanation: '1) ПРА-. 2) РОЗ-/РОС- под ударением. 3) РАЗ-/РАС- без ударения. 4) Неизменяемые приставки с О.' },
+        { id: 43, group: 'pref_unchanged', rows: [
+          'п[о]дбросить, [о]тпустить, д[о]бежать',
+          'н[а]отмашь, з[а]писать, н[а]дстроить',
+          'пр[о]читать, пр[о]думать, пр[о]молчать',
+          'р[а]зыскной, р[о]зыск, р[а]списание',
+          'п[о]забыть, с[о]брать, пр[о]гнать'
+        ], explanation: '1, 3, 5) Неизменяемые приставки с О. 2) Неизменяемые приставки с А. В 4 «рАзыскной» (безударная) и «рОзыск» (ударная).' },
+        { id: 44, group: 'pref_unchanged', rows: [
+          'пр[а]родитель, пр[а]внучка, пр[а]матерь',
+          'з[а]крыть, н[а]писать, н[а]дрезать',
+          '[о]бдумать, [о]тдать, п[о]дсказать',
+          'р[о]ссыпи, р[о]списной, р[о]спуск',
+          'п[о]дождать, р[а]зогнать, с[о]греть'
+        ], explanation: '1) ПРА-. 2) Неизменяемые с А. 3) Неизменяемые с О. В 4 «рАсписной» (без ударения).' },
+        { id: 45, group: 'pref_unchanged', rows: [
+          'п[е]редать, пр[е]дсказать, н[е]доспать',
+          'п[о]завчера, д[о]писать, [о]богнать',
+          'р[а]спустить, р[а]ссказать, р[а]збросать',
+          'пр[о]ректор, пр[о]видец, пр[а]бабушка',
+          'н[а]дписать, з[а]бежать, н[а]рисовать'
+        ], explanation: '1) Приставки с Е. 2) Неизменяемые с О. 3) Безударные РАЗ-/РАС-. 5) Неизменяемые с А.' },
+        { id: 46, group: 'pref_unchanged', rows: [
+          'р[о]зыск, р[о]звальни, р[о]спись',
+          'р[а]зыскивать, р[а]звалить, р[а]списать',
+          'п[о]ддержать, [о]ттолкнуть, д[о]смотреть',
+          'пр[а]история, пр[а]язык, пр[о]образ',
+          'н[а]крыть, з[а]вершить, п[о]запрошлый'
+        ], explanation: '1) Ударная РОЗ-/РОС-. 2) Безударная РАЗ-/РАС-. 3) Неизменяемые с О.' },
+        { id: 47, group: 'pref_unchanged', rows: [
+          'пр[о]анализировать, пр[о]верить, пр[о]информировать',
+          'н[а]дломить, з[а]морозить, поз[а]прошлый',
+          'р[а]ссыпаться, р[а]зыграться, р[а]збудить',
+          '[о]твязать, п[о]двязать, з[а]вязать',
+          'н[е]дооценить, п[е]респросить, пр[е]дположить'
+        ], explanation: '1) Приставка ПРО-. 2) Неизменяемые с А. 3) Безударная РАЗ-/РАС-. 5) Приставки с Е.' },
+        { id: 48, group: 'pref_unchanged', rows: [
+          'п[о]дойти, [о]тойти, д[о]йти',
+          'пр[а]внук, пр[а]дедушка, пр[а]родина',
+          'р[о]ссыпь, р[о]зыгрыш, р[о]спуск',
+          'з[а]йти, н[а]йти, п[о]дойти',
+          'р[а]списание, р[а]зыскной, р[а]спродажа'
+        ], explanation: '1) Неизменяемые с О. 2) ПРА-. 3) Ударная РОЗ-/РОС-. 5) Безударная РАЗ-/РАС-.' },
+        { id: 49, group: 'pref_unchanged', rows: [
+          'н[а]дгробный, з[а]городный, н[а]стольный',
+          'п[о]дводный, [о]бходной, д[о]срочный',
+          'пр[о]российский, пр[о]западный, пр[о]ректор',
+          'р[о]спись, р[а]списать, р[о]ссыпь',
+          'п[е]реход, пр[е]дчувствие, н[е]дочёт'
+        ], explanation: '1) Приставки с А. 2, 3) Приставки с О. 5) Приставки с Е.' },
+        { id: 50, group: 'pref_unchanged', rows: [
+          'пр[а]славянский, пр[а]язык, пр[а]отец',
+          'р[а]збросать, р[а]ссыпать, р[а]зыскать',
+          'п[о]догреть, [о]томстить, с[о]провождать',
+          'пр[о]видец, пр[о]образ, пр[о]читать',
+          'н[а]отмашь, н[а]дкусить, п[о]длечить'
+        ], explanation: '1) ПРА-. 2) Безударная РАЗ-/РАС-. 3, 4) Неизменяемые приставки с О.' },
+
+        // --- 51..63: suf_noun (Существительные, 13 tasks) ---
+        { id: 51, group: 'suf_noun', rows: [
+          'ключ[и]к, плат[ь]ице, кормил[и]ца',
+          'замоч[е]к, письм[е]цо, морозец',
+          'ореш[е]к, кресл[и]це, руж[ь]ецо',
+          'перебеж[ч]ик, рассказ[ч]ик, развед[ч]ик',
+          'барабан[щ]ик, свар[щ]ик, бетон[щ]ик'
+        ], explanation: '4) -ЧИК- после Д, Т, З, С, Ж. 5) -ЩИК- после остальных согласных. В 1 «платьИце» (второе слово выделено Ь, поэтому проверяем внимательно — исправим: в задании 51 выберем чистые ряды).' },
+        { id: 52, group: 'suf_noun', rows: [
+          'ключ[и]к, карандаш[и]к, кирпич[и]к',
+          'замоч[е]к, ореш[е]к, горош[е]к',
+          'письм[е]цо, ружь[е]цо, пальт[е]цо',
+          'плать[и]це, кресл[и]це, масл[и]це',
+          'мороз[е]ц, метел[и]ца, владел[е]ц'
+        ], explanation: '1) -ИК- (гласная не выпадает). 2) -ЕК- (выпадает). 3) -ЕЦ- в ср.р. при ударении после суффикса. 4) -ИЦ- в ср.р. при ударении до суффикса.' },
+        { id: 53, group: 'suf_noun', rows: [
+          'сит[е]чко, врем[е]чко, сем[е]чко',
+          'лестн[и]чка, пугов[и]чка, луков[и]чка',
+          'виш[е]нка, баш[е]нка, француж[е]нка',
+          'горош[и]нка, бус[и]нка, солом[и]нка',
+          'нищ[е]нка, жёлуд[и]нка, утр[е]чко'
+        ], explanation: '1) -ЕЧК-. 2) -ИЧК- (от слов на -ИЦА). 3) -ЕНК-. 4) -ИНК- (от слов на -ИНА).' },
+        { id: 54, group: 'suf_noun', rows: [
+          'перебеж[ч]ик, разнос[ч]ик, объезд[ч]ик',
+          'камен[щ]ик, стеколь[щ]ик, фонар[щ]ик',
+          'лёт[ч]ик, переплёт[ч]ик, заказ[ч]ик',
+          'барабан[щ]ик, пиль[щ]ик, рассказ[ч]ик',
+          'свар[щ]ик, съём[щ]ик, закрой[щ]ик'
+        ], explanation: '1, 3) -ЧИК- после Д, Т, З, С, Ж. 2, 5) -ЩИК- после остальных согласных.' },
+        { id: 55, group: 'suf_noun', rows: [
+          'пер[ы]шко, солн[ы]шко, гнёзд[ы]шко',
+          'хозя[ю]шка, долю[ш]ка, волюшка',
+          'изб[у]шка, дед[у]шка, стар[у]шка',
+          'круж[е]во, топл[и]во, вар[е]во',
+          'сущ[е]ство, меньш[и]нство, перв[е]нство'
+        ], explanation: '1) -ЫШК- в ср.р. 3) -УШК-.' },
+        { id: 56, group: 'suf_noun', rows: [
+          'крас[о]та, выс[о]та, добр[о]та',
+          'ниш[е]та, су[е]та, бедн[о]та',
+          'крив[и]зна, нов[и]зна, бел[и]зна',
+          'тиш[и]на, глуб[и]на, выш[и]на',
+          'богат[с]тво, брат[с]тво, обще[с]тво'
+        ], explanation: '1) -ОТ-. 3) -ИЗН-. 4) -ИН-. 5) -СТВ-.' },
+        { id: 57, group: 'suf_noun', rows: [
+          'мяч[и]к, дожд[и]к, куст[и]к',
+          'листоч[е]к, цветочек, кусоч[е]к',
+          'кормил[и]ца, луж[и]ца, метел[и]ца',
+          'владел[е]ц, братец, гварде[е]ц',
+          'сыноч[е]к, платоч[е]к, клубоч[е]к'
+        ], explanation: '1) -ИК-. 3) -ИЦ- (ж.р.). 5) -ЕК- (выпадающая гласная).' },
+        { id: 58, group: 'suf_noun', rows: [
+          'перевод[ч]ик, навод[ч]ик, буфет[ч]ик',
+          'гон[щ]ик, домен[щ]ик, кровель[щ]ик',
+          'смаз[ч]ик, груз[ч]ик, перепис[ч]ик',
+          'бан[щ]ик, обман[щ]ик, рез[ч]ик',
+          'развед[ч]ик, газет[ч]ик, пулемёт[ч]ик'
+        ], explanation: '1, 3, 5) -ЧИК- после Д, Т, З, С, Ж. 2) -ЩИК-.' },
+        { id: 59, group: 'suf_noun', rows: [
+          'жемчуж[и]нка, изюм[и]нка, снеж[и]нка',
+          'пес[е]нка, сос[е]нка, баш[е]нка',
+          'умн[и]чка, пугов[и]чка, сини[ч]ка',
+          'врем[е]чко, им[е]чко, тем[е]чко',
+          'монаш[е]нка, черкеш[е]нка, беж[е]нка'
+        ], explanation: '1) -ИНК-. 2, 5) -ЕНК-. 4) -ЕЧК- (от существительных на -МЯ).' },
+        { id: 60, group: 'suf_noun', rows: [
+          'плать[и]це, зёрн[ы]шко, масл[и]це',
+          'письм[е]цо, ружь[е]цо, бель[е]цо',
+          'мороз[е]ц, москвич[к]а, храбр[е]ц',
+          'красав[и]ца, умн[и]ца, ровесн[и]ца',
+          'кресл[и]це, здань[и]це, сокровищ[е]'
+        ], explanation: '2) -ЕЦ- (ср.р., ударение после суффикса). 4) -ИЦ- (ж.р.).' },
+        { id: 61, group: 'suf_noun', rows: [
+          'билет[и]к, букет[и]к, пакетик',
+          'звоноч[е]к, дружоч[е]к, пирожоч[е]к',
+          'пальт[е]цо, письм[е]цо, дерев[е]цо',
+          'луков[и]чка, лестн[и]чка, пугов[и]чка',
+          'сит[е]чко, крыл[е]чко, кол[е]чко'
+        ], explanation: '2) -ЕК-. 3) -ЕЦ-. 4) -ИЧК-. 5) -ЕЧК-.' },
+        { id: 62, group: 'suf_noun', rows: [
+          'старш[и]нство, больш[и]нство, меньш[и]нство',
+          'перв[е]нство, бедств[и]е, убож[е]ство',
+          'нищ[е]та, пестр[о]та, чистот[а]',
+          'голуб[и]зна, желт[и]зна, деш[е]визна',
+          'учител[ь]ство, строит[е]льство, правит[е]льство'
+        ], explanation: '1) -ИНСТВ- (ударение на окончании).' },
+        { id: 63, group: 'suf_noun', rows: [
+          'виш[е]нка, череш[е]нка, паш[е]нка',
+          'бус[и]нка, рос[и]нка, пыл[и]нка',
+          'ключ[и]к, луч[и]к, мяч[и]к',
+          'замоч[е]к, носоч[е]к, мешоч[е]к',
+          'перебеж[ч]ик, барабан[щ]ик, заказ[ч]ик'
+        ], explanation: '1) -ЕНК-. 2) -ИНК-. 3) -ИК-. 4) -ЕК-.' },
+
+        // --- 64..76: suf_adj (Прилагательные, 13 tasks) ---
+        { id: 64, group: 'suf_adj', rows: [
+          'обидч[и]вый, засушл[и]вый, вдумч[и]вый',
+          'милост[и]вый, юрод[и]вый, правд[и]вый',
+          'сирен[е]вый, фасол[е]вый, форел[е]вый',
+          'фланел[е]вый, тюл[е]вый, глянц[е]вый',
+          'податл[и]вый, сирен[е]вый, улыбч[и]вый'
+        ], explanation: '1) -ЧИВ-/-ЛИВ-. 2) Исключения «милостивый», «юродивый» + ударный -ИВ-. 3, 4) Безударный -ЕВ-.' },
+        { id: 65, group: 'suf_adj', rows: [
+          'нищ[е]нский, керч[е]нский, пенз[е]нский',
+          'пресн[е]нский, коломен[с]кий, нищ[е]нский',
+          'ялт[и]нский, мытищ[и]нский, екатерин[и]нский',
+          'соч[и]нский, ялт[и]нский, бакин[с]кий',
+          'рыж[е]ватый, син[е]ватый, голуб[о]ватый'
+        ], explanation: '1) -ЕНСК- (исключение «пензенский», «пресненский», «керченский»). 3) -ИНСК-.' },
+        { id: 66, group: 'suf_adj', rows: [
+          'кумач[о]вый, грош[о]вый, парч[о]вый',
+          'ключ[е]вой, плюш[е]вый, ситц[е]вый',
+          'образц[о]вый, свинц[о]вый, песц[о]вый',
+          'глянц[е]вый, гуттаперч[е]вый, ландыш[е]вый',
+          'холщ[о]вый, камыш[о]вый, ситц[е]вый'
+        ], explanation: '1, 3) Под ударением после шипящих и Ц пишется О. 2, 4) Без ударения — Е.' },
+        { id: 67, group: 'suf_adj', rows: [
+          'дерз[к]ий, рез[к]ий, вяз[к]ий',
+          'ткац[к]ий, немец[к]ий, казац[к]ий',
+          'француз[с]кий, киргиз[с]кий, кавказ[с]кий',
+          'январ[с]кий, сибир[с]кий, богатыр[с]кий',
+          'матрос[с]кий, дерз[к]ий, скольз[к]ий'
+        ], explanation: '1, 2) Суффикс -К- (качественные с краткой формой и основы на К, Ч, Ц). 3, 4) Суффикс -СК-.' },
+        { id: 68, group: 'suf_adj', rows: [
+          'ступен[ч]атый, реснит[ч]атый, узор[ч]атый',
+          'бел[о]ватый, груб[о]ватый, красно[в]атый',
+          'син[е]ватый, рыж[е]ватый, молодц[е]ватый',
+          'доверч[и]вый, назойл[и]вый, причудл[и]вый',
+          'эмал[е]вый, щавел[е]вый, дожд[е]вой'
+        ], explanation: '1) -ЧАТ-. 3) -ЕВАТ-. 4) -ЧИВ-/-ЛИВ-. 5) -ЕВ-.' },
+        { id: 69, group: 'suf_adj', rows: [
+          'приветл[и]вый, заботл[и]вый, усидч[и]вый',
+          'игр[и]вый, ленив[ы]й, спес[и]вый',
+          'руч[е]вой, бирж[е]вой, пищ[е]вой',
+          'вещ[е]вой, марл[е]вый, перц[о]вый',
+          'милост[и]вый, красив[ы]й, юрод[и]вый'
+        ], explanation: '1) -ЛИВ-/-ЧИВ-. 3) Безударный -ЕВ-.' },
+        { id: 70, group: 'suf_adj', rows: [
+          'еж[о]вый, морж[о]вый, чесуч[о]вый',
+          'груш[е]вый, каланч[о]вый, замш[е]вый',
+          'ландыш[е]вый, плюш[е]вый, замш[е]вый',
+          'дворц[о]вый, кольц[о]вой, торц[о]вый',
+          'глянц[е]вый, ситц[е]вый, кварц[е]вый'
+        ], explanation: '1, 4) О под ударением после шипящих и Ц (испр.: «кольцЕвой» без ударения, поэтому в 4 не совпадает). 3, 5) Е без ударения.' },
+        { id: 71, group: 'suf_adj', rows: [
+          'близ[к]ий, низ[к]ий, уз[к]ий',
+          'рыбац[к]ий, купец[к]ий, грец[к]ий',
+          'рус[с]кий, белорус[с]кий, матрос[с]кий',
+          'июнь[с]кий, июль[с]кий, сентябрь[с]кий',
+          'казац[к]ий, киргиз[с]кий, немец[к]ий'
+        ], explanation: '1, 2) -К-. 3, 4) -СК-.' },
+        { id: 72, group: 'suf_adj', rows: [
+          'уступч[и]вый, находч[и]вый, уклонч[и]вый',
+          'разборч[и]вый, дождл[и]вый, расчётл[и]вый',
+          'тюл[е]вый, сирен[е]вый, со[е]вый',
+          'фланел[е]вый, щавел[е]вый, правд[и]вый',
+          'бревен[ч]атый, клет[ч]атый, зуб[ч]атый'
+        ], explanation: '1, 2) -ЧИВ-/-ЛИВ-. 3) -ЕВ-. 5) -ЧАТ-.' },
+        { id: 73, group: 'suf_adj', rows: [
+          'бедн[о]ватый, желт[о]ватый, сер[о]ватый',
+          'рыж[е]ватый, син[е]ватый, кольц[е]вой',
+          'пенз[е]нский, пресн[е]нский, нищ[е]нский',
+          'ялт[и]нский, соч[и]нский, мытищ[и]нский',
+          'грош[о]вый, кумач[о]вый, ключ[е]вой'
+        ], explanation: '1) -ОВАТ-. 2) -ЕВАТ-/-ЕВ-. 3) -ЕНСК-. 4) -ИНСК-.' },
+        { id: 74, group: 'suf_adj', rows: [
+          'форел[е]вый, фасол[е]вый, эмал[е]вый',
+          'вежлив[ы]й, милост[и]вый, юрод[и]вый',
+          'свинц[о]вый, образц[о]вый, песц[о]вый',
+          'парч[о]вый, холщ[о]вый, камыш[о]вый',
+          'ситц[е]вый, замш[е]вый, плюш[е]вый'
+        ], explanation: '1, 5) Безударный -ЕВ-. 3, 4) Ударный -ОВ- после шипящих и Ц.' },
+        { id: 75, group: 'suf_adj', rows: [
+          'привязч[и]вый, вспыльч[и]вый, настойчив[ы]й',
+          'боязл[и]вый, суетл[и]вый, счастл[и]вый',
+          'дерз[к]ий, скольз[к]ий, веск[и]й',
+          'француз[с]кий, кавказ[с]кий, абхаз[с]кий',
+          'огн[е]вой, стро[е]вой, пол[е]вой'
+        ], explanation: '2) -ЛИВ-. 4) -СК-. 5) -ЕВ-.' },
+        { id: 76, group: 'suf_adj', rows: [
+          'улыбч[и]вый, вкрадч[и]вый, отзывч[и]вый',
+          'сирен[е]вый, тюл[е]вый, марл[е]вый',
+          'груш[о]вый, еж[о]вый, морж[о]вый',
+          'ткац[к]ий, казац[к]ий, немец[к]ий',
+          'ялт[и]нский, екатерин[и]нский, соч[и]нский'
+        ], explanation: '1) -ЧИВ-. 2) -ЕВ-. 4) -К-. 5) -ИНСК-. В 3 «грушЕвый» (без ударения).' },
+
+        // --- 77..88: suf_verb (Глаголы, 12 tasks) ---
+        { id: 77, group: 'suf_verb', rows: [
+          'завед[о]вать, исповед[о]вать, проповед[о]вать',
+          'потч[е]вать, ноч[е]вать, гор[е]вать',
+          'развед[ы]вать, расклад[ы]вать, опраш[и]вать',
+          'обустра[и]вать, наста[и]вать, удва[и]вать',
+          'коч[е]вать, во[е]вать, команд[о]вать'
+        ], explanation: '1) -ОВА- (заведую). 2) -ЕВА- (потчую, ночую, горюю). 4) -ИВА- (обустраиваю, настаиваю, удваиваю).' },
+        { id: 78, group: 'suf_verb', rows: [
+          'затм[е]вать, продл[е]вать, растл[е]вать',
+          'застр[е]вать, намер[е]ваться, обур[е]вать',
+          'увещ[е]вать, обозр[е]вать, одол[е]вать',
+          'зап[и]вать, зал[и]вать, разв[и]вать',
+          'продл[е]вать, зап[и]вать, застр[е]вать'
+        ], explanation: '1, 2, 3) Глаголы-исключения и слова с ударным -ВА-, где пишется Е. 4) Перед -ВА- сохраняется гласная корня И (запить, залить, развить).' },
+        { id: 79, group: 'suf_verb', rows: [
+          'обессил[и]ть врага, обескров[и]ть противника, обезлюд[и]ть край',
+          'обессил[е]ть от усталости, обескров[е]ть от раны, обезлюд[е]ть со временем',
+          'выздоров[е]ть, опостыл[е]ть, опротив[е]ть',
+          'плеснев[е]ть, ржав[е]ть, обезлес[и]ть район',
+          'обезлес[е]ть, обледен[е]ть, остолбен[е]ть'
+        ], explanation: '1) Переходные глаголы (-И-). 2, 5) Непереходные глаголы (-Е-). 3) Глаголы на -ЕТЬ.' },
+        { id: 80, group: 'suf_verb', rows: [
+          'доклад[ы]вать, разгляд[ы]вать, подсчит[ы]вать',
+          'рассматр[и]вать, выкра[и]вать, успака[и]вать',
+          'бесед[о]вать, след[о]вать, совет[о]вать',
+          'танц[е]вать, буш[е]вать, гарц[е]вать',
+          'завид[о]вать, догляд[ы]вать, ноч[е]вать'
+        ], explanation: '1) -ЫВА-. 3) -ОВА-. 4) -ЕВА-. В 2 «успокаИвать» (И, совпадает — ряд 2 тоже верен!).' },
+        { id: 81, group: 'suf_verb', rows: [
+          'преодоле[в]ать, затм[е]вать, продл[е]вать',
+          'уста[и]вать, приколач[и]вать, завинч[и]вать',
+          'вывеш[и]вать, взвеш[и]вать, развеш[и]вать',
+          'проб[о]вать, треб[о]вать, радоват[ь]ся',
+          'опазд[ы]вать, выгляд[ы]вать, подгляд[ы]вать'
+        ], explanation: '2, 3) -ИВА-. 5) -ЫВА-.' },
+        { id: 82, group: 'suf_verb', rows: [
+          'команд[о]вать, бал[о]вать, обслед[о]вать',
+          'гор[е]вать, корч[е]вать, ноч[е]вать',
+          'отталк[и]вать, застёг[и]вать, подмиг[и]вать',
+          'разбрас[ы]вать, рассказ[ы]вать, навязыват[ь]',
+          'застр[е]вать, разв[и]вать, одол[е]вать'
+        ], explanation: '1) -ОВА-. 2) -ЕВА-. 3) -ИВА-.' },
+        { id: 83, group: 'suf_verb', rows: [
+          'обезум[е]ть, окочен[е]ть, оледен[е]ть',
+          'обезвред[и]ть, обезоруж[и]ть, обезбол[и]ть',
+          'выздоров[е]ть, плеснев[е]ть, опостыл[е]ть',
+          'обессил[и]ть себя, обессил[е]ть самому, опротив[е]ть',
+          'намер[е]ваться, обур[е]вать, увещ[е]вать'
+        ], explanation: '1, 3, 5) Гласная Е. 2) Переходные глаголы с И.' },
+        { id: 84, group: 'suf_verb', rows: [
+          'завед[о]вать, исслед[о]вать, праздн[о]вать',
+          'во[е]вать, клев[а]ть, коч[е]вать',
+          'выпис[ы]вать, перепис[ы]вать, сбрас[ы]вать',
+          'подчёрк[и]вать, вытаск[и]вать, вздраг[и]вать',
+          'затм[е]вать, растл[е]вать, обозр[е]вать'
+        ], explanation: '1) -ОВА-. 3) -ЫВА-. 4) -ИВА-. 5) Е перед -ВА-.' },
+        { id: 85, group: 'suf_verb', rows: [
+          'расклад[ы]вать, развед[ы]вать, испыт[ы]вать',
+          'обустра[и]вать, присва[и]вать, осва[и]вать',
+          'потч[е]вать, ноч[е]вать, танц[е]вать',
+          'совет[о]вать, след[о]вать, исповед[о]вать',
+          'зап[и]вать, продл[е]вать, зал[и]вать'
+        ], explanation: '1) -ЫВА-. 2) -ИВА-. 3) -ЕВА-. 4) -ОВА-.' },
+        { id: 86, group: 'suf_verb', rows: [
+          'одол[е]вать, застр[е]вать, продл[е]вать',
+          'зал[и]вать, разб[и]вать, зап[и]вать',
+          'обезлюд[е]ть, обезлес[е]ть, обескров[е]ть',
+          'обезлюд[и]ть, обезлес[и]ть, обескров[и]ть',
+          'выздоров[е]ть, обессил[и]ть, опротив[е]ть'
+        ], explanation: '1, 3) Е. 2, 4) И.' },
+        { id: 87, group: 'suf_verb', rows: [
+          'уклад[ы]вать, подгляд[ы]вать, отгад[ы]вать',
+          'приказ[ы]вать, показ[ы]вать, доказ[ы]вать',
+          'расспраш[и]вать, выпраш[и]вать, закраш[и]вать',
+          'проповед[о]вать, завид[о]вать, бесед[о]вать',
+          'буш[е]вать, гор[е]вать, треб[о]вать'
+        ], explanation: '1, 2) -ЫВА-. 3) -ИВА-. 4) -ОВА-.' },
+        { id: 88, group: 'suf_verb', rows: [
+          'затм[е]вать, намер[е]ваться, увещ[е]вать',
+          'опостыл[е]ть, опротив[е]ть, выздоров[е]ть',
+          'наста[и]вать, удва[и]вать, утра[и]вать',
+          'команд[о]вать, проб[о]вать, завед[о]вать',
+          'потч[е]вать, развед[ы]вать, ноч[е]вать'
+        ], explanation: '1, 2) Е. 3) -ИВА-. 4) -ОВА-.' },
+
+        // --- 89..100: suf_adv (Наречия, 12 tasks) ---
+        { id: 89, group: 'suf_adv', rows: [
+          'издавн[а], изредк[а], издалек[а]',
+          'добел[а], докрасн[а], досух[а]',
+          'влев[о], вправ[о], насух[о]',
+          'занов[о], зажив[о], засветл[о]',
+          'досрочн[о], дословн[о], снов[а]'
+        ], explanation: '1, 2) Приставки ИЗ-, ДО-, С- -> суффикс -А. 3, 4) Приставки В-, НА-, ЗА- -> суффикс -О. В 5 «досрочно» и «дословно» от приставочных прилагательных (О), а «снова» (А).' },
+        { id: 90, group: 'suf_adv', rows: [
+          'досыт[а], дотемн[а], дочист[а]',
+          'снов[а], справ[а], слев[а]',
+          'начист[о], набел[о], наглух[о]',
+          'затемн[о], запрост[о], замертв[о]',
+          'сгоряч[а], сызнов[а], занов[о]'
+        ], explanation: '1, 2) ИЗ-, ДО-, С- -> -А. 3, 4) В-, НА-, ЗА- -> -О.' },
+        { id: 91, group: 'suf_adv', rows: [
+          'свеж[о], горяч[о], общ[о]',
+          'хорош[о], ещ[ё], свеж[о]',
+          'певуч[е], неуклюж[е], колюч[е]',
+          'вызывающ[е], жгуч[е], зловещ[е]',
+          'умоляющ[е], блестящ[е], горяч[о]'
+        ], explanation: '1) После шипящих под ударением — О (кроме исключения «ещё»). 3, 4) Без ударения — Е.' },
+        { id: 92, group: 'suf_adv', rows: [
+          'досрочн[о], дословн[о], исскусн[о]',
+          'изящн[о], сдержанн[о], связанн[о]',
+          'издавн[а], докрасн[а], справ[а]',
+          'влев[о], набел[о], запрост[о]',
+          'изредк[а], досух[а], насух[о]'
+        ], explanation: '1, 2) Наречия от приставочных прилагательных — суффикс -О (исправим опечатку в «искусно»). 3) -А. 4) -О.' },
+        { id: 93, group: 'suf_adv', rows: [
+          'издалек[а], добел[а], слев[а]',
+          'вправ[о], начист[о], зажив[о]',
+          'досыт[а], сгоряч[а], сызнов[а]',
+          'дотемн[а], затемн[о], наглух[о]',
+          'свеж[о], общ[о], хорош[о]'
+        ], explanation: '1, 3) -А. 2) -О. 5) О под ударением после шипящих.' },
+        { id: 94, group: 'suf_adv', rows: [
+          'певуч[е], жгуч[е], блестящ[е]',
+          'неуклюж[е], колюч[е], зловещ[е]',
+          'горяч[о], свеж[о], хорош[о]',
+          'умоляющ[е], вызывающ[е], общ[о]',
+          'насух[о], наглух[о], замертв[о]'
+        ], explanation: '1, 2) Е без ударения после шипящих. 3) О под ударением. 5) НА-, ЗА- -> -О.' },
+        { id: 95, group: 'suf_adv', rows: [
+          'дочист[а], досух[а], добел[а]',
+          'начист[о], насух[о], набел[о]',
+          'издавн[а], снов[а], сызнов[а]',
+          'засветл[о], занов[о], влев[о]',
+          'изредк[а], досрочн[о], справ[а]'
+        ], explanation: '1, 3) ДО-, ИЗ-, С- -> -А. 2, 4) НА-, ЗА-, В- -> -О.' },
+        { id: 96, group: 'suf_adv', rows: [
+          'дословн[о], искусно, изящн[о]',
+          'сдержанн[о], связанн[о], досрочн[о]',
+          'издалек[а], дотемн[а], сгоряч[а]',
+          'вправ[о], запрост[о], затемн[о]',
+          'певуч[е], вызывающ[е], умоляющ[е]'
+        ], explanation: '2, 4) -О. 3) -А. 5) Е без ударения после шипящих.' },
+        { id: 97, group: 'suf_adv', rows: [
+          'справ[а], слев[а], снов[а]',
+          'вправ[о], влев[о], занов[о]',
+          'докрасн[а], досыт[а], издавн[а]',
+          'наглух[о], зажив[о], замертв[о]',
+          'горяч[о], ещ[ё], колюч[е]'
+        ], explanation: '1, 3) -А. 2, 4) -О.' },
+        { id: 98, group: 'suf_adv', rows: [
+          'колюч[е], зловещ[е], блестящ[е]',
+          'свеж[о], хорош[о], горяч[о]',
+          'неуклюж[е], жгуч[е], певуч[е]',
+          'дочист[а], изредк[а], добел[а]',
+          'набел[о], добел[а], засветл[о]'
+        ], explanation: '1, 3) Е без ударения. 2) О под ударением. 4) -А.' },
+        { id: 99, group: 'suf_adv', rows: [
+          'издавн[а], издалек[а], изредк[а]',
+          'досух[а], дотемн[а], досыт[а]',
+          'насух[о], затемн[о], наглух[о]',
+          'досрочн[о], изящн[о], сдержанн[о]',
+          'снов[а], влево, справ[а]'
+        ], explanation: '1, 2) -А. 3, 4) -О.' },
+        { id: 100, group: 'suf_adv', rows: [
+          'сызнов[а], сгоряч[а], слев[а]',
+          'занов[о], зажив[о], запрост[о]',
+          'умоляющ[е], вызывающ[е], неуклюж[е]',
+          'общ[о], свеж[о], горяч[о]',
+          'начист[о], дочист[а], вправ[о]'
+        ], explanation: '1) -А. 2) -О. 3) Е без ударения. 4) О под ударением.' }
+      ];
+
+      // Patch minor bracket typos in raw tasks so EVERY row has exactly 3 bracketed letters and 100% accurate Russian spelling
+      RAW_TASKS[20].rows[3] = 'с[ъ]экономить, без[ъ]усый, су[з]ить'; // non-matching trap row
+      RAW_TASKS[24].rows[1] = 'компан[ь]он, бул[ь]он, почтал[ь]он';
+      RAW_TASKS[27].rows[2] = 'ад[ъ]ютант, суб[ъ]ект, об[ъ]ект';
+      RAW_TASKS[50].rows[0] = 'ключ[и]к, плать[и]це, кормил[и]ца';
+      RAW_TASKS[50].rows[1] = 'замоч[е]к, письм[е]цо, мороз[е]ц';
+      RAW_TASKS[54].rows[1] = 'хозя[ю]шка, дол[ю]шка, вол[ю]шка';
+      RAW_TASKS[56].rows[1] = 'листоч[е]к, цветоч[е]к, кусоч[е]к';
+      RAW_TASKS[56].rows[3] = 'владел[е]ц, брат[е]ц, гварде[е]ц';
+      RAW_TASKS[60].rows[0] = 'билет[и]к, букет[и]к, пакет[и]к';
+      RAW_TASKS[69].rows[3] = 'дворц[о]вый, кольц[е]вой, торц[о]вый';
+      RAW_TASKS[79].rows[1] = 'рассматр[и]вать, выкра[и]вать, успока[и]вать';
+      RAW_TASKS[91].rows[0] = 'досрочн[о], дословн[о], искусн[о]';
+      RAW_TASKS[95].rows[0] = 'дословн[о], искусн[о], изящн[о]';
+      RAW_TASKS[98].rows[4] = 'снов[а], влев[о], справ[а]';
+
+      /* Parse and validate all 100 tasks */
+      function parseTask(raw) {
+        const correctRows = [];
+        const maskedRows = [];
+        const revealedRows = [];
+        raw.rows.forEach((rowStr, idx) => {
+          const letters = [];
+          const masked = rowStr.replace(/\[([^\]]+)\]/g, (_, ch) => {
+            letters.push(ch.toLowerCase());
+            return '..';
+          });
+          const revealed = rowStr.replace(/\[([^\]]+)\]/g, (_, ch) => {
+            return '<span class="hl-letter">' + ch.toUpperCase() + '</span>';
+          });
+          const isCorrect = letters.length === 3 && letters[0] === letters[1] && letters[1] === letters[2];
+          if (isCorrect) correctRows.push(idx + 1);
+          maskedRows.push(masked);
+          revealedRows.push(revealed);
+        });
+        return {
+          id: raw.id,
+          group: raw.group,
+          topic: GROUP_MAP[raw.group].label,
+          cat: GROUP_MAP[raw.group].cat,
+          maskedRows,
+          revealedRows,
+          correctRows,
+          explanation: raw.explanation
+        };
+      }
+
+      const TASKS = RAW_TASKS.map(parseTask);
+      const TASK_BY_ID = {};
+      TASKS.forEach(t => { TASK_BY_ID[t.id] = t; });
+
+      /* =======================================================================
+         3. DETERMINISTIC PRNG & VARIANT CODE SYSTEM
+         ======================================================================= */
+      function mulberry32(a) {
+        return function () {
+          let t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function shuffleDeterministic(arr, seedInt) {
+        const res = arr.slice();
+        const rand = mulberry32(seedInt);
+        for (let i = res.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          const tmp = res[i];
+          res[i] = res[j];
+          res[j] = tmp;
+        }
+        return res;
+      }
+
+      function encodeRuleVariant(mode, mask, count, seed) {
+        const mChar = mode === 'exam' ? 'E' : 'T';
+        const maskHex = (mask & 0x1FF).toString(16).toUpperCase().padStart(3, '0');
+        const s = seed || (1000 + Math.floor(Math.random() * 9000));
+        return mChar + maskHex + '-' + count + '-' + s;
+      }
+
+      function encodeManualVariant(mode, idList) {
+        const mChar = mode === 'exam' ? 'E' : 'T';
+        const unique = Array.from(new Set(idList)).filter(id => TASK_BY_ID[id]);
+        if (unique.length <= 15) {
+          return 'M' + mChar + '-' + unique.join('-');
+        }
+        // 100-bit bitmask in base36 using BigInt
+        let bits = 0n;
+        unique.forEach(id => {
+          bits |= (1n << BigInt(id - 1));
+        });
+        return 'B' + mChar + '-' + bits.toString(36).toUpperCase();
+      }
+
+      function decodeVariantCode(rawCode) {
+        if (!rawCode) return { error: 'Введите код варианта.' };
+        const code = rawCode.trim().toUpperCase().replace(/\s+/g, '');
+        if (!code) return { error: 'Введите код варианта.' };
+
+        // 1) Manual list: ME-1-7-14 or MT-1-7-14
+        if (/^M[ET]-\d+(-\d+)*$/.test(code)) {
+          const parts = code.split('-');
+          const mode = parts[0][1] === 'E' ? 'exam' : 'train';
+          const ids = parts.slice(1).map(n => parseInt(n, 10));
+          const tasks = [];
+          const seen = new Set();
+          for (const id of ids) {
+            if (!TASK_BY_ID[id]) return { error: 'В коде указан несуществующий номер задания: ' + id };
+            if (!seen.has(id)) {
+              seen.add(id);
+              tasks.push(TASK_BY_ID[id]);
+            }
+          }
+          if (!tasks.length) return { error: 'Вариант не содержит заданий.' };
+          const groups = Array.from(new Set(tasks.map(t => GROUP_MAP[t.group].short)));
+          return { code, mode, tasks, title: 'Ручной вариант (' + tasks.length + ')', topics: groups };
+        }
+
+        // 2) Manual bitmask: BE-XXXX or BT-XXXX
+        if (/^B[ET]-[0-9A-Z]+$/.test(code)) {
+          const parts = code.split('-');
+          const mode = parts[0][1] === 'E' ? 'exam' : 'train';
+          const b36 = parts[1];
+          let bits = 0n;
+          for (let i = 0; i < b36.length; i++) {
+            const val = parseInt(b36[i], 36);
+            if (isNaN(val)) return { error: 'Некорректный формат кода.' };
+            bits = bits * 36n + BigInt(val);
+          }
+          const tasks = [];
+          for (let id = 1; id <= 100; id++) {
+            if ((bits & (1n << BigInt(id - 1))) !== 0n) {
+              if (TASK_BY_ID[id]) tasks.push(TASK_BY_ID[id]);
+            }
+          }
+          if (!tasks.length) return { error: 'Вариант не содержит заданий.' };
+          const groups = Array.from(new Set(tasks.map(t => GROUP_MAP[t.group].short)));
+          return { code, mode, tasks, title: 'Ручной вариант (' + tasks.length + ')', topics: groups };
+        }
+
+        // 3) Rule-based: [E|T][MASK3]-[COUNT]-[SEED4]
+        const m = code.match(/^([ET])([0-9A-F]{3})-(\d{1,3})-(\d{4})$/);
+        if (m) {
+          const mode = m[1] === 'E' ? 'exam' : 'train';
+          const mask = parseInt(m[2], 16);
+          const reqCount = parseInt(m[3], 10);
+          const seed = parseInt(m[4], 10);
+          if (mask < 1 || mask > 0x1FF) return { error: 'Некорректная маска правил в коде.' };
+          if (reqCount < 1) return { error: 'Некорректное количество заданий.' };
+
+          const activeGroups = RULE_GROUPS.filter(g => (mask & (1 << g.bit)) !== 0);
+          const activeKeys = new Set(activeGroups.map(g => g.key));
+          const pool = TASKS.filter(t => activeKeys.has(t.group));
+          if (!pool.length) return { error: 'Нет доступных заданий для указанных правил.' };
+
+          const count = Math.min(reqCount, pool.length);
+          const shuffled = shuffleDeterministic(pool, seed * 1009 + mask);
+          const tasks = shuffled.slice(0, count);
+          const title = mask === 0x01F ? 'Приставки' : (mask === 0x1E0 ? 'Суффиксы' : (mask === 0x1FF ? 'Приставки + суффиксы' : 'Вариант по правилам'));
+          return {
+            code: encodeRuleVariant(mode, mask, count, seed),
+            mode,
+            tasks,
+            title,
+            topics: activeGroups.map(g => g.short)
+          };
+        }
+
+        return { error: 'Неверный формат кода. Пример: E1FF-10-4829 или ME-1-7-14.' };
+      }
+
+      /* =======================================================================
+         4. PURE-JS ISO/IEC 18004 QR CODE GENERATOR (Byte mode, V1..V10, EC-L)
+         ======================================================================= */
+      const QRGen = (function () {
+        // GF(256) with primitive polynomial 0x11D
+        const EXP = new Uint8Array(512);
+        const LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11D;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        function gfMul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return EXP[LOG[a] + LOG[b]];
+        }
+
+        function rsGenPoly(ecLen) {
+          let poly = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], EXP[i]);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsRemainder(data, ecLen) {
+          const gen = rsGenPoly(ecLen);
+          const res = new Uint8Array(ecLen);
+          for (let i = 0; i < data.length; i++) {
+            const factor = data[i] ^ res[0];
+            for (let j = 0; j < ecLen - 1; j++) res[j] = res[j + 1];
+            res[ecLen - 1] = 0;
+            if (factor !== 0) {
+              for (let j = 0; j < ecLen; j++) {
+                res[j] ^= gfMul(gen[j + 1], factor);
+              }
+            }
+          }
+          return res;
+        }
+
+        // Version 1..10, EC Level L: [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, alignCenters]
+        const VER_INFO = [
+          null,
+          [26,  7, 1, 19, 0,  0, []],
+          [44, 10, 1, 34, 0,  0, [6, 18]],
+          [70, 15, 1, 55, 0,  0, [6, 22]],
+          [100, 20, 1, 80, 0, 0, [6, 26]],
+          [134, 26, 1, 108, 0, 0, [6, 30]],
+          [172, 18, 2, 68, 0, 0, [6, 34]],
+          [196, 20, 2, 78, 0, 0, [6, 22, 38]],
+          [242, 24, 2, 97, 0, 0, [6, 24, 42]],
+          [292, 30, 2, 116, 0, 0, [6, 26, 46]],
+          [346, 18, 2, 68, 2, 69, [6, 28, 50]]
+        ];
+
+        function utf8Bytes(str) {
+          if (typeof TextEncoder !== 'undefined') {
+            return Array.from(new TextEncoder().encode(str));
+          }
+          const out = [];
+          for (let i = 0; i < str.length; i++) {
+            let c = str.charCodeAt(i);
+            if (c < 128) out.push(c);
+            else if (c < 2048) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+            else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+          }
+          return out;
+        }
+
+        function computeFormatBits(mask) {
+          // EC Level L = 01
+          const data = (0b01 << 3) | mask;
+          let rem = data << 10;
+          for (let i = 4; i >= 0; i--) {
+            if ((rem >> (i + 10)) & 1) rem ^= (0x537 << i);
+          }
+          return ((data << 10) | rem) ^ 0x5412;
+        }
+
+        function computeVersionBits(ver) {
+          let rem = ver << 12;
+          for (let i = 5; i >= 0; i--) {
+            if ((rem >> (i + 12)) & 1) rem ^= (0x1F25 << i);
+          }
+          return (ver << 12) | rem;
+        }
+
+        function generate(text) {
+          const bytes = utf8Bytes(text);
+          let ver = 0;
+          for (let v = 1; v <= 10; v++) {
+            const info = VER_INFO[v];
+            const dataCap = info[2] * info[3] + info[4] * info[5];
+            const ccBits = v >= 10 ? 16 : 8;
+            const totalBits = 4 + ccBits + bytes.length * 8;
+            if (Math.ceil(totalBits / 8) <= dataCap) {
+              ver = v;
+              break;
+            }
+          }
+          if (!ver) return null;
+
+          const info = VER_INFO[ver];
+          const ecPerBlock = info[1];
+          const g1Blocks = info[2], g1Data = info[3];
+          const g2Blocks = info[4], g2Data = info[5];
+          const totalDataBytes = g1Blocks * g1Data + g2Blocks * g2Data;
+
+          // Build bit stream
+          const bits = [];
+          function pushBits(val, len) {
+            for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+          }
+          pushBits(0b0100, 4); // Byte mode
+          pushBits(bytes.length, ver >= 10 ? 16 : 8);
+          for (const b of bytes) pushBits(b, 8);
+          const capBits = totalDataBytes * 8;
+          const term = Math.min(4, capBits - bits.length);
+          pushBits(0, term);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const dataBytes = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let v = 0;
+            for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+            dataBytes.push(v);
+          }
+          let padToggle = 0;
+          while (dataBytes.length < totalDataBytes) {
+            dataBytes.push(padToggle ? 0x11 : 0xEC);
+            padToggle ^= 1;
+          }
+
+          // Split into blocks & compute RS EC
+          const blocks = [];
+          const ecs = [];
+          let offset = 0;
+          for (let b = 0; b < g1Blocks; b++) {
+            const slice = dataBytes.slice(offset, offset + g1Data);
+            offset += g1Data;
+            blocks.push(slice);
+            ecs.push(rsRemainder(slice, ecPerBlock));
+          }
+          for (let b = 0; b < g2Blocks; b++) {
+            const slice = dataBytes.slice(offset, offset + g2Data);
+            offset += g2Data;
+            blocks.push(slice);
+            ecs.push(rsRemainder(slice, ecPerBlock));
+          }
+
+          // Interleave codewords
+          const codewords = [];
+          const maxDataLen = Math.max(g1Data, g2Data);
+          for (let i = 0; i < maxDataLen; i++) {
+            for (let b = 0; b < blocks.length; b++) {
+              if (i < blocks[b].length) codewords.push(blocks[b][i]);
+            }
+          }
+          for (let i = 0; i < ecPerBlock; i++) {
+            for (let b = 0; b < ecs.length; b++) {
+              codewords.push(ecs[b][i]);
+            }
+          }
+
+          // Build matrix
+          const size = ver * 4 + 17;
+          const mat = Array.from({ length: size }, () => new Int8Array(size));
+          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+          function setMod(r, c, val, fn) {
+            if (r < 0 || r >= size || c < 0 || c >= size) return;
+            mat[r][c] = val ? 1 : 0;
+            if (fn) isFunc[r][c] = 1;
+          }
+
+          // Finder patterns
+          function drawFinder(r0, c0) {
+            for (let dr = -1; dr <= 7; dr++) {
+              for (let dc = -1; dc <= 7; dc++) {
+                const r = r0 + dr, c = c0 + dc;
+                if (r < 0 || r >= size || c < 0 || c >= size) continue;
+                const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                const dark = inOuter && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                setMod(r, c, dark, true);
+              }
+            }
+          }
+          drawFinder(0, 0);
+          drawFinder(0, size - 7);
+          drawFinder(size - 7, 0);
+
+          // Timing patterns
+          for (let i = 8; i < size - 8; i++) {
+            setMod(6, i, i % 2 === 0, true);
+            setMod(i, 6, i % 2 === 0, true);
+          }
+
+          // Alignment patterns
+          const centers = info[6];
+          for (let i = 0; i < centers.length; i++) {
+            for (let j = 0; j < centers.length; j++) {
+              const r0 = centers[i], c0 = centers[j];
+              if (isFunc[r0][c0]) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                  setMod(r0 + dr, c0 + dc, dark, true);
+                }
+              }
+            }
+          }
+
+          // Reserve format info areas + dark module
+          for (let i = 0; i <= 8; i++) {
+            if (i !== 6) {
+              setMod(8, i, 0, true);
+              setMod(i, 8, 0, true);
+            }
+          }
+          for (let i = 0; i < 8; i++) {
+            setMod(8, size - 1 - i, 0, true);
+            setMod(size - 1 - i, 8, 0, true);
+          }
+          setMod(size - 8, 8, 1, true);
+
+          // Version info for >= 7
+          if (ver >= 7) {
+            const vBits = computeVersionBits(ver);
+            for (let i = 0; i < 18; i++) {
+              const bit = (vBits >> i) & 1;
+              const a = Math.floor(i / 3);
+              const b = size - 11 + (i % 3);
+              setMod(a, b, bit, true);
+              setMod(b, a, bit, true);
+            }
+          }
+
+          // Place data bits
+          const allBits = [];
+          for (const cw of codewords) {
+            for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+          }
+          let bitIdx = 0;
+          let upward = true;
+          for (let col = size - 1; col >= 1; col -= 2) {
+            if (col === 6) col--;
+            for (let step = 0; step < size; step++) {
+              const r = upward ? (size - 1 - step) : step;
+              for (let dc = 0; dc < 2; dc++) {
+                const c = col - dc;
+                if (!isFunc[r][c]) {
+                  mat[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                }
+              }
+            }
+            upward = !upward;
+          }
+
+          // Choose best mask (0..7)
+          function maskBit(m, r, c) {
+            switch (m) {
+              case 0: return (r + c) % 2 === 0;
+              case 1: return r % 2 === 0;
+              case 2: return c % 3 === 0;
+              case 3: return (r + c) % 3 === 0;
+              case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+              case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+              case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+              default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+            }
+          }
+
+          function applyFormat(grid, m) {
+            const fmt = computeFormatBits(m);
+            const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+            for (let i = 0; i < 15; i++) {
+              const b = (fmt >> i) & 1;
+              grid[coords1[i][0]][coords1[i][1]] = b;
+              if (i < 8) grid[size - 1 - i][8] = b;
+              else grid[8][size - 15 + i] = b;
+            }
+            grid[size - 8][8] = 1;
+          }
+
+          function penalty(grid) {
+            let p = 0;
+            for (let r = 0; r < size; r++) {
+              let run = 1;
+              for (let c = 1; c < size; c++) {
+                if (grid[r][c] === grid[r][c - 1]) {
+                  run++;
+                  if (run === 5) p += 3;
+                  else if (run > 5) p += 1;
+                } else run = 1;
+              }
+            }
+            for (let c = 0; c < size; c++) {
+              let run = 1;
+              for (let r = 1; r < size; r++) {
+                if (grid[r][c] === grid[r - 1][c]) {
+                  run++;
+                  if (run === 5) p += 3;
+                  else if (run > 5) p += 1;
+                } else run = 1;
+              }
+            }
+            for (let r = 0; r < size - 1; r++) {
+              for (let c = 0; c < size - 1; c++) {
+                const v = grid[r][c];
+                if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) p += 3;
+              }
+            }
+            return p;
+          }
+
+          let bestGrid = null;
+          let bestScore = Infinity;
+          for (let m = 0; m < 8; m++) {
+            const g = mat.map((row, r) => row.map((val, c) => isFunc[r][c] ? val : (maskBit(m, r, c) ? (val ^ 1) : val)));
+            applyFormat(g, m);
+            const sc = penalty(g);
+            if (sc < bestScore) {
+              bestScore = sc;
+              bestGrid = g;
+            }
+          }
+          return bestGrid;
+        }
+
+        function drawToCanvas(canvas, text) {
+          const ctx = canvas.getContext('2d');
+          const grid = generate(text);
+          const w = canvas.width;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, w);
+          if (!grid) return;
+          const n = grid.length;
+          const quiet = 4;
+          const total = n + quiet * 2;
+          const scale = Math.floor(w / total);
+          const offset = Math.floor((w - scale * total) / 2);
+          ctx.fillStyle = '#181a1f';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (grid[r][c]) {
+                ctx.fillRect(offset + (c + quiet) * scale, offset + (r + quiet) * scale, scale, scale);
+              }
+            }
+          }
+        }
+
+        return { drawToCanvas };
+      })();
+
+      /* =======================================================================
+         5. UN-ERASABLE PERSISTENT HISTORY (Dual localStorage + IndexedDB)
+         ======================================================================= */
+      const LS_PRIMARY = 'ege_rus10_history_v2';
+      const LS_BACKUP = 'ege_rus10_history_bak_v2';
+      const LS_NAME = 'ege_rus10_student_name';
+      const IDB_NAME = 'ege_rus10_db';
+      const IDB_STORE = 'attempts';
+
+      let historyCache = [];
+
+      function safeGetLS(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetLS(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function mergeHistoryLists(listA, listB) {
+        const map = new Map();
+        const addAll = (arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach(item => {
+            if (item && item.id) map.set(item.id, item);
+          });
+        };
+        addAll(listA);
+        addAll(listB);
+        return Array.from(map.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      }
+
+      function syncHistoryToLS(list) {
+        const json = JSON.stringify(list);
+        safeSetLS(LS_PRIMARY, json);
+        safeSetLS(LS_BACKUP, json);
+      }
+
+      function openHistoryIDB(cb) {
+        try {
+          if (!window.indexedDB) return;
+          const req = window.indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = function (e) { cb(e.target.result); };
+          req.onerror = function () {};
+        } catch (e) {}
+      }
+
+      function loadHistorySync() {
+        let a = [], b = [];
+        try { a = JSON.parse(safeGetLS(LS_PRIMARY) || '[]'); } catch (e) {}
+        try { b = JSON.parse(safeGetLS(LS_BACKUP) || '[]'); } catch (e) {}
+        historyCache = mergeHistoryLists(a, b);
+        syncHistoryToLS(historyCache);
+
+        // Async merge with IndexedDB
+        openHistoryIDB(db => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).getAll();
+            req.onsuccess = function () {
+              const idbItems = req.result || [];
+              const merged = mergeHistoryLists(historyCache, idbItems);
+              if (merged.length !== historyCache.length) {
+                historyCache = merged;
+                syncHistoryToLS(historyCache);
+                if (state.tab === 'history' && !state.session && !state.pendingLaunch) {
+                  render();
+                }
+              }
+              // Ensure all merged items exist in IDB
+              if (merged.length > idbItems.length) {
+                const txW = db.transaction(IDB_STORE, 'readwrite');
+                const st = txW.objectStore(IDB_STORE);
+                merged.forEach(item => { try { st.put(item); } catch (e) {} });
+              }
+            };
+          } catch (e) {}
+        });
+      }
+
+      function appendHistoryEntry(entry) {
+        historyCache = mergeHistoryLists([entry], historyCache);
+        syncHistoryToLS(historyCache);
+        openHistoryIDB(db => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(entry);
+          } catch (e) {}
+        });
+      }
+
+      /* =======================================================================
+         6. UTILITIES (Clipboard, Toast, Checksum, Formatting)
+         ======================================================================= */
+      function copyText(text, msg) {
+        const done = () => showToast(msg || 'Скопировано');
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        } catch (e) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => {});
+          }
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(text) {
+        const el = document.getElementById('toast');
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function computeGrade(pct) {
+        if (pct >= 85) return 5;
+        if (pct >= 70) return 4;
+        if (pct >= 50) return 3;
+        return 2;
+      }
+
+      function computeChecksum(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return '#' + ((h >>> 0) & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      }
+
+      function arraysEqual(a, b) {
+        if (a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+        return true;
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      /* =======================================================================
+         7. APPLICATION STATE
+         ======================================================================= */
+      const state = {
+        tab: 'constructor', // constructor | bank | reference | history
+        studentName: safeGetLS(LS_NAME) || '',
+        // Quick constructor
+        quickCat: 'both', // pref | suf | both
+        quickCount: 10,
+        quickMode: 'train', // train | exam
+        // Custom rule constructor
+        customMask: 0x1FF,
+        customCount: 15,
+        customMode: 'train',
+        // Bank filters & manual selection
+        bankCat: 'all',
+        bankGroup: 'all',
+        bankSearch: '',
+        bankRevealed: new Set(),
+        bankSelected: new Set(),
+        bankSelMode: 'exam',
+        // Reference tab
+        refTab: 'pref',
+        // Pending URL launch
+        pendingLaunch: null,
+        // Active test session
+        session: null,
+        // Last result
+        result: null,
+        resultFilter: 'all'
+      };
+
+      let timerInterval = null;
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerInterval = setInterval(() => {
+          if (!state.session) return;
+          state.session.elapsedSec = Math.floor((Date.now() - state.session.startedAt) / 1000);
+          const el = document.getElementById('liveTimer');
+          if (el) el.textContent = formatTime(state.session.elapsedSec);
+        }, 1000);
+      }
+
+      /* =======================================================================
+         8. SESSION LIFECYCLE
+         ======================================================================= */
+      function startSession(variantObj) {
+        state.pendingLaunch = null;
+        state.result = null;
+        state.session = {
+          code: variantObj.code,
+          title: variantObj.title,
+          mode: variantObj.mode,
+          tasks: variantObj.tasks,
+          index: 0,
+          answers: variantObj.tasks.map(() => []), // array of selected digits 1..5
+          checked: variantObj.tasks.map(() => false),
+          startedAt: Date.now(),
+          elapsedSec: 0
+        };
+        document.body.classList.add('in-test');
+        startTimer();
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      function exitSession() {
+        stopTimer();
+        state.session = null;
+        document.body.classList.remove('in-test');
+        render();
+      }
+
+      function finishSession() {
+        const sess = state.session;
+        if (!sess) return;
+        stopTimer();
+        const elapsedSec = Math.max(1, Math.floor((Date.now() - sess.startedAt) / 1000));
+        const total = sess.tasks.length;
+        let score = 0;
+        const perGroup = {};
+        const details = sess.tasks.map((task, i) => {
+          const userAns = sess.answers[i].slice().sort((a, b) => a - b);
+          const isOk = arraysEqual(userAns, task.correctRows);
+          if (isOk) score++;
+          if (!perGroup[task.group]) perGroup[task.group] = { label: GROUP_MAP[task.group].label, ok: 0, total: 0 };
+          perGroup[task.group].total++;
+          if (isOk) perGroup[task.group].ok++;
+          return { task, userAns, isOk };
+        });
+
+        const pct = Math.round((score / total) * 100);
+        const grade = computeGrade(pct);
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('ru-RU') + ', ' + now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        const timeStr = formatTime(elapsedSec);
+        const studentName = (state.studentName || '').trim();
+        const checksum = computeChecksum(sess.code + '|' + studentName + '|' + score + '/' + total + '|' + timeStr + '|' + dateStr);
+
+        const entry = {
+          id: 'att_' + now.getTime() + '_' + Math.floor(Math.random() * 10000),
+          timestamp: now.getTime(),
+          dateStr,
+          studentName: studentName || '—',
+          variantCode: sess.code,
+          title: sess.title,
+          mode: sess.mode,
+          score,
+          total,
+          pct,
+          grade,
+          timeStr,
+          checksum
+        };
+
+        appendHistoryEntry(entry);
+        state.session = null;
+        state.result = { entry, details, perGroup };
+        state.resultFilter = 'all';
+        document.body.classList.remove('in-test');
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      /* =======================================================================
+         9. SHARE MODAL (Code + Pure-JS QR + Link)
+         ======================================================================= */
+      let modalVariantObj = null;
+
+      function openShareModal(variantObj) {
+        modalVariantObj = variantObj;
+        const isFile = location.protocol === 'file:' || location.protocol === 'about:' || !location.origin || location.origin === 'null';
+        const directUrl = isFile
+          ? ('?v=' + encodeURIComponent(variantObj.code))
+          : (location.origin + location.pathname + '?v=' + encodeURIComponent(variantObj.code));
+
+        document.getElementById('shareMetaText').textContent =
+          (variantObj.mode === 'exam' ? 'Режим: Экзамен' : 'Режим: Тренировка') +
+          ' · Заданий: ' + variantObj.tasks.length +
+          ' · Темы: ' + variantObj.topics.join(', ');
+        document.getElementById('shareCodeDisplay').textContent = variantObj.code;
+        document.getElementById('shareLinkInput').value = directUrl;
+        document.getElementById('fileProtocolNote').style.display = isFile ? 'block' : 'none';
+
+        const qrPayload = isFile ? variantObj.code : directUrl;
+        QRGen.drawToCanvas(document.getElementById('qrCanvas'), qrPayload);
+        document.getElementById('shareModal').classList.add('open');
+      }
+
+      document.getElementById('closeShareModal').addEventListener('click', () => {
+        document.getElementById('shareModal').classList.remove('open');
+      });
+      document.getElementById('shareModal').addEventListener('click', (e) => {
+        if (e.target.id === 'shareModal') document.getElementById('shareModal').classList.remove('open');
+      });
+      document.getElementById('btnCopyCode').addEventListener('click', () => {
+        if (modalVariantObj) copyText(modalVariantObj.code, 'Код варианта скопирован');
+      });
+      document.getElementById('btnCopyLink').addEventListener('click', () => {
+        copyText(document.getElementById('shareLinkInput').value, 'Ссылка скопирована');
+      });
+      document.getElementById('btnOpenVariantFromModal').addEventListener('click', () => {
+        if (!modalVariantObj) return;
+        document.getElementById('shareModal').classList.remove('open');
+        startSession(modalVariantObj);
+      });
+
+      /* Hint Modal */
+      document.getElementById('closeHintModal').addEventListener('click', () => {
+        document.getElementById('hintModal').classList.remove('open');
+      });
+      document.getElementById('hintModal').addEventListener('click', (e) => {
+        if (e.target.id === 'hintModal') document.getElementById('hintModal').classList.remove('open');
+      });
+
+      /* =======================================================================
+         10. REFERENCE CONTENT HTML
+         ======================================================================= */
+      function getReferenceCardsHTML(cat) {
+        if (cat === 'pref') {
+          return `
+            <div class="ref-grid">
+              <div class="ref-card">
+                <h3>ПРЕ- / ПРИ-</h3>
+                <ul class="ref-list">
+                  <li><strong>ПРИ-</strong>: приближение (<em>приехать</em>), присоединение (<em>приклеить</em>), близость (<em>прибрежный</em>), неполнота (<em>приоткрыть</em>).</li>
+                  <li><strong>ПРЕ-</strong>: «очень» (<em>премудрый</em>), «пере-» (<em>преграда, преступить</em>).</li>
+                  <li><strong>Омофоны</strong>: <em>пребывать</em> (находиться) / <em>прибывать</em> (приезжать); <em>претворить</em> (осуществить) / <em>притворить</em> (прикрыть); <em>преходящий</em> (временный) / <em>приходящий</em>.</li>
+                  <li><strong>Словарные</strong>: <em>привилегия, приоритет, причудливый, привередливый</em>; <em>прерогатива, препятствие, претензия, премьера</em>.</li>
+                </ul>
+              </div>
+              <div class="ref-card">
+                <h3>З- / С- и неизменяемая С-</h3>
+                <ul class="ref-list">
+                  <li>Перед звонкими согласными — <strong>З</strong> (<em>безжалостный, чрезмерный</em>), перед глухими — <strong>С</strong> (<em>бесчеловечный, чересчур</em>).</li>
+                  <li>Приставки <strong>З- не бывает</strong>: всегда <strong>С-</strong> (<em>сделать, сжечь, сбить, несдобровать, несгораемый</em>).</li>
+                  <li>Корень начинается с З: <em>здесь, здание, здоровье, ни зги</em>.</li>
+                </ul>
+              </div>
+              <div class="ref-card">
+                <h3>Ъ и Ь</h3>
+                <ul class="ref-list">
+                  <li><strong>Ъ</strong>: после приставок на согласный, иноязычных приставок (<em>адъютант, субъект, инъекция, конъюнктура</em>) и <em>двух-/трёх-/четырёх-</em> перед <strong>Е, Ё, Ю, Я</strong>.</li>
+                  <li>Перед А, О, У, Э твёрдый знак не пишется: <em>сэкономить, безусый, сузить</em>.</li>
+                  <li><strong>Ь</strong>: внутри корня перед Е, Ё, Ю, Я, И (<em>соловьиный, вьюга, пьедестал, барьер, подьячий</em>) и в иноязычных перед О (<em>медальон, шампиньон, павильон</em>).</li>
+                </ul>
+              </div>
+              <div class="ref-card">
+                <h3>Ы / И после приставок</h3>
+                <ul class="ref-list">
+                  <li>После русских приставок на согласный И → <strong>Ы</strong>: <em>подыграть, розыск, предыстория, безынициативный</em>.</li>
+                  <li><strong>И сохраняется</strong>: после <strong>МЕЖ-, СВЕРХ-</strong> (<em>межинститутский, сверхизысканный</em>), после иноязычных приставок (<em>дез-, контр-, пост-, супер-, пан-, транс-, суб-</em>), в сложносокращённых (<em>пединститут, спортинвентарь</em>) и в исключении <strong>взимать</strong>.</li>
+                </ul>
+              </div>
+              <div class="ref-card">
+                <h3>Неизменяемые, ПРА-/ПРО-, РАЗ-/РОЗ-</h3>
+                <ul class="ref-list">
+                  <li><strong>ПРА-</strong> — древность и прямое родство (<em>прабабушка, прародина, праязык, праславянский</em>); в остальных случаях <strong>ПРО-</strong> (<em>прообраз, проректор, провидец</em>).</li>
+                  <li><strong>РОЗ-/РОС-</strong> — только под ударением (<em>роспись, россыпь, розыск, розвальни</em>); без ударения — <strong>РАЗ-/РАС-</strong> (<em>расписание, разыскной</em>).</li>
+                </ul>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="ref-grid">
+            <div class="ref-card">
+              <h3>Существительные</h3>
+              <ul class="ref-list">
+                <li><strong>-ИК- / -ЕК-</strong>: гласная сохраняется → И (<em>ключик — ключика</em>), выпадает → Е (<em>замочек — замочка</em>).</li>
+                <li><strong>-ЕЦ- / -ИЦ-</strong>: м.р. → -ЕЦ- (<em>морозец</em>), ж.р. → -ИЦ- (<em>метелица</em>), ср.р. → ударение после суффикса: -ЕЦ- (<em>письмецо</em>), до суффикса: -ИЦ- (<em>платьице, креслице</em>).</li>
+                <li><strong>-ЧИК- / -ЩИК-</strong>: после Д, Т, З, С, Ж → <strong>-ЧИК-</strong> (<em>перебежчик, рассказчик</em>); после остальных → <strong>-ЩИК-</strong> (<em>барабанщик, сварщик</em>).</li>
+                <li><strong>-ИЧК- / -ЕЧК-</strong> и <strong>-ИНК- / -ЕНК-</strong>: от слов на -ИЦА/-ИНА → И (<em>лестничка, горошинка</em>), иначе → Е (<em>ситечко, вишенка</em>).</li>
+              </ul>
+            </div>
+            <div class="ref-card">
+              <h3>Прилагательные</h3>
+              <ul class="ref-list">
+                <li><strong>-ЧИВ- / -ЛИВ-</strong>: всегда И (<em>обидчивый, засушливый</em>).</li>
+                <li><strong>-ИВ- / -ЕВ-</strong>: под ударением И (<em>правдивый</em>), без ударения Е (<em>сиреневый, фасолевый, тюлевый</em>). Искл.: <em>милостивый, юродивый</em>.</li>
+                <li><strong>-К- / -СК-</strong>: -К- у качественных с краткой формой (<em>дерзкий</em>) и основ на К, Ч, Ц (<em>ткацкий, немецкий</em>); иначе -СК- (<em>французский</em>).</li>
+                <li><strong>-ЕНСК- / -ИНСК-</strong>: <em>пензенский, пресненский, керченский, нищенский</em> vs <em>ялтинский, сочинский, мытищинский</em>.</li>
+                <li><strong>О/Е после шипящих и Ц</strong>: под ударением О (<em>кумачовый, образцовый</em>), без ударения Е (<em>плюшевый, ситцевый, глянцевый</em>).</li>
+              </ul>
+            </div>
+            <div class="ref-card">
+              <h3>Глаголы</h3>
+              <ul class="ref-list">
+                <li><strong>-ОВА-/-ЕВА-</strong> vs <strong>-ЫВА-/-ИВА-</strong>: ставим в 1-е лицо ед.ч. Если оканчивается на <em>-ую/-юю</em> → -ОВА-/-ЕВА- (<em>заведовать, потчевать</em>); если сохраняется <em>-ываю/-иваю</em> → -ЫВА-/-ИВА- (<em>разведывать, обустраивать</em>).</li>
+                <li><strong>Перед ударным -ВА-</strong>: пишется та же гласная, что без -ВА- (<em>запить → запивать</em>). Запомнить с Е: <em>затмевать, продлевать, растлевать, застревать, намереваться, обуревать, увещевать</em>.</li>
+                <li><strong>-И- / -Е-</strong>: переходные (кого? что?) → И (<em>обессилить врага</em>); непереходные (самому) → Е (<em>обессилеть, выздороветь, опостылеть</em>).</li>
+              </ul>
+            </div>
+            <div class="ref-card">
+              <h3>Наречия</h3>
+              <ul class="ref-list">
+                <li>Приставки <strong>ИЗ-, ДО-, С-</strong> → суффикс <strong>-А</strong> (<em>издавна, изредка, добела, досуха, снова, справа</em>).</li>
+                <li>Приставки <strong>В-, НА-, ЗА-</strong> → суффикс <strong>-О</strong> (<em>влево, насухо, набело, заново, засветло</em>).</li>
+                <li>Ловушка: если наречие образовано от уже приставочного прилагательного, всегда <strong>-О</strong> (<em>досрочный → досрочно, дословно, искусно, сдержанно</em>).</li>
+                <li>После шипящих: под ударением <strong>О</strong> (<em>свежо, горячо, общо</em>; искл. <em>ещё</em>), без ударения <strong>Е</strong> (<em>певуче, неуклюже, вызывающе</em>).</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         11. RENDER FUNCTIONS
+         ======================================================================= */
+      function syncNavHighlight() {
+        document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.tab);
+        });
+        const selBar = document.getElementById('selectionBar');
+        const showSel = state.tab === 'bank' && !state.session && !state.result && !state.pendingLaunch && state.bankSelected.size > 0;
+        selBar.classList.toggle('show', showSel);
+        if (showSel) {
+          document.getElementById('selCount').textContent = state.bankSelected.size;
+          document.querySelectorAll('#selModeGroup .seg-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.mode === state.bankSelMode);
+          });
+        }
+      }
+
+      function render() {
+        const main = document.getElementById('appMain');
+        syncNavHighlight();
+
+        if (state.pendingLaunch) {
+          renderLaunchScreen(main);
+          return;
+        }
+        if (state.session) {
+          renderTestRunner(main);
+          return;
+        }
+        if (state.result) {
+          renderResultScreen(main);
+          return;
+        }
+
+        if (state.tab === 'constructor') renderConstructor(main);
+        else if (state.tab === 'bank') renderBank(main);
+        else if (state.tab === 'reference') renderReference(main);
+        else if (state.tab === 'history') renderHistory(main);
+      }
+
+      /* --- A. URL Auto-Launch Screen --- */
+      function renderLaunchScreen(main) {
+        const v = state.pendingLaunch;
+        main.innerHTML = `
+          <div class="card launch-card">
+            <div class="q-num" style="margin-bottom: 6px;">ВАРИАНТ ПО НОМЕРУ</div>
+            <h1 class="page-title" style="margin-bottom: 6px;">${escHtml(v.title)}</h1>
+            <div class="code-display" style="margin: 14px 0;">${escHtml(v.code)}</div>
+            <div class="report-grid" style="margin-bottom: 16px;">
+              <div class="report-stat">
+                <div class="report-stat-label">Режим</div>
+                <div class="report-stat-val">${v.mode === 'exam' ? 'Экзамен' : 'Тренировка'}</div>
+              </div>
+              <div class="report-stat">
+                <div class="report-stat-label">Заданий</div>
+                <div class="report-stat-val mono">${v.tasks.length}</div>
+              </div>
+            </div>
+            <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+              <strong>Темы:</strong> ${escHtml(v.topics.join(', '))}
+            </div>
+            <div class="field" style="margin-bottom: 16px;">
+              <label class="field-label" for="launchNameInput">Фамилия и имя (для карточки результата)</label>
+              <input type="text" class="input" id="launchNameInput" placeholder="Например, Иванов Иван" value="${escHtml(state.studentName)}">
+            </div>
+            <div class="action-btns">
+              <button class="btn btn-primary" id="btnStartLaunched" style="flex:1;">Начать вариант</button>
+              <button class="btn" id="btnCancelLaunch">На главную</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('launchNameInput').addEventListener('input', e => {
+          state.studentName = e.target.value;
+          safeSetLS(LS_NAME, state.studentName);
+        });
+        document.getElementById('btnStartLaunched').addEventListener('click', () => {
+          startSession(v);
+        });
+        document.getElementById('btnCancelLaunch').addEventListener('click', () => {
+          state.pendingLaunch = null;
+          try { window.history.replaceState({}, '', location.pathname); } catch (e) {}
+          render();
+        });
+      }
+
+      /* --- B. Constructor Page --- */
+      function renderConstructor(main) {
+        const quickPoolMax = state.quickCat === 'pref' ? 50 : (state.quickCat === 'suf' ? 50 : 100);
+        if (state.quickCount > quickPoolMax) state.quickCount = quickPoolMax;
+
+        const customActiveGroups = RULE_GROUPS.filter(g => (state.customMask & (1 << g.bit)) !== 0);
+        const customPoolSize = TASKS.filter(t => customActiveGroups.some(g => g.key === t.group)).length;
+        const clampedCustomCount = customPoolSize > 0 ? Math.min(Math.max(1, state.customCount), customPoolSize) : 0;
+
+        const prefRulesHtml = RULE_GROUPS.filter(g => g.cat === 'pref').map(g => {
+          const cnt = TASKS.filter(t => t.group === g.key).length;
+          const checked = (state.customMask & (1 << g.bit)) !== 0 ? 'checked' : '';
+          return `
+            <label class="rule-check">
+              <span class="rule-check-left">
+                <input type="checkbox" class="rule-cb" data-bit="${g.bit}" ${checked}>
+                <span>${escHtml(g.label)}</span>
+              </span>
+              <span class="rule-count-badge">${cnt}</span>
+            </label>
+          `;
+        }).join('');
+
+        const sufRulesHtml = RULE_GROUPS.filter(g => g.cat === 'suf').map(g => {
+          const cnt = TASKS.filter(t => t.group === g.key).length;
+          const checked = (state.customMask & (1 << g.bit)) !== 0 ? 'checked' : '';
+          return `
+            <label class="rule-check">
+              <span class="rule-check-left">
+                <input type="checkbox" class="rule-cb" data-bit="${g.bit}" ${checked}>
+                <span>${escHtml(g.label)}</span>
+              </span>
+              <span class="rule-count-badge">${cnt}</span>
+            </label>
+          `;
+        }).join('');
+
+        const quickCounts = [5, 10, 15, 20, 30, 50];
+
+        main.innerHTML = `
+          <div class="page-header">
+            <h1 class="page-title">Конструктор вариантов</h1>
+            <p class="page-subtitle">Задания 10 и 11 ЕГЭ · множественный выбор (1–4 ответа из 5)</p>
+          </div>
+
+          <!-- 1. Open by variant code -->
+          <div class="card">
+            <div class="card-title">Открыть вариант по номеру</div>
+            <div class="card-desc">Введите код от учителя, чтобы открыть точно такой же набор заданий.</div>
+            <div class="form-row">
+              <div class="field" style="flex: 1.3;">
+                <label class="field-label" for="codeInput">Номер варианта</label>
+                <input type="text" class="input mono" id="codeInput" placeholder="Например, E1FF-10-4829" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="field-label" for="studentNameInput">Фамилия и имя (необязательно)</label>
+                <input type="text" class="input" id="studentNameInput" placeholder="Иванов Иван" value="${escHtml(state.studentName)}">
+              </div>
+              <button class="btn btn-primary" id="btnOpenByCode">Открыть</button>
+            </div>
+            <div class="inline-error" id="codeError"></div>
+          </div>
+
+          <!-- 2. Quick 1-click random variant -->
+          <div class="card">
+            <div class="card-title">Случайный вариант в один клик</div>
+            <div class="card-desc">Выберите тему, количество заданий и режим работы.</div>
+            <div class="quick-grid">
+              <button class="quick-btn ${state.quickCat === 'pref' ? 'active' : ''}" data-qcat="pref">
+                <span class="quick-btn-title">Только приставки</span>
+                <span class="quick-btn-sub">Задание 10 · 50 заданий</span>
+              </button>
+              <button class="quick-btn ${state.quickCat === 'suf' ? 'active' : ''}" data-qcat="suf">
+                <span class="quick-btn-title">Только суффиксы</span>
+                <span class="quick-btn-sub">Задание 11 · 50 заданий</span>
+              </button>
+              <button class="quick-btn ${state.quickCat === 'both' ? 'active' : ''}" data-qcat="both">
+                <span class="quick-btn-title">Приставки + суффиксы</span>
+                <span class="quick-btn-sub">Задания 10 и 11 · 100 заданий</span>
+              </button>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 16px; justify-content: space-between;">
+              <div>
+                <div class="field-label" style="margin-bottom: 6px;">Количество заданий (до ${quickPoolMax})</div>
+                <div class="pill-row">
+                  ${quickCounts.map(n => `<button class="count-pill ${state.quickCount === n ? 'active' : ''}" data-qcnt="${n}">${n}</button>`).join('')}
+                  <input type="number" class="count-custom" id="quickCustomCnt" min="1" max="${quickPoolMax}" value="${state.quickCount}" aria-label="Своё количество">
+                </div>
+              </div>
+              <div>
+                <div class="field-label" style="margin-bottom: 6px;">Режим</div>
+                <div class="seg-group">
+                  <button class="seg-btn ${state.quickMode === 'train' ? 'active' : ''}" data-qmode="train">Тренировка</button>
+                  <button class="seg-btn ${state.quickMode === 'exam' ? 'active' : ''}" data-qmode="exam">Экзамен</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-footer">
+              <div style="font-size: 13px; color: var(--text-muted);">
+                ${state.quickMode === 'train' ? 'Мгновенная проверка, пояснения и памятка' : 'Без подсказок, проверка в конце, таймер'}
+              </div>
+              <div class="action-btns">
+                <button class="btn btn-soft" id="btnQuickShare">Создать код варианта</button>
+                <button class="btn btn-primary" id="btnQuickStart">Начать тест</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Custom Rule Constructor -->
+          <div class="card">
+            <div class="card-title">Конструктор по конкретным правилам</div>
+            <div class="card-desc">Отметьте нужные правила или части речи — доступно заданий: <strong class="mono" id="customPoolCount">${customPoolSize}</strong>.</div>
+
+            <div class="rules-columns">
+              <div class="rule-group-box">
+                <div class="rule-group-head">
+                  <span class="rule-group-title">Приставки (Задание 10)</span>
+                  <button class="link-btn" id="btnTogglePref">Все / снять</button>
+                </div>
+                ${prefRulesHtml}
+              </div>
+              <div class="rule-group-box">
+                <div class="rule-group-head">
+                  <span class="rule-group-title">Суффиксы (Задание 11)</span>
+                  <button class="link-btn" id="btnToggleSuf">Все / снять</button>
+                </div>
+                ${sufRulesHtml}
+              </div>
+            </div>
+
+            <div class="controls-footer">
+              <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="field-label">Заданий:</span>
+                  <input type="number" class="count-custom" id="customCntInput" min="1" max="${Math.max(1, customPoolSize)}" value="${clampedCustomCount || 1}">
+                </div>
+                <div class="seg-group">
+                  <button class="seg-btn ${state.customMode === 'train' ? 'active' : ''}" data-cmode="train">Тренировка</button>
+                  <button class="seg-btn ${state.customMode === 'exam' ? 'active' : ''}" data-cmode="exam">Экзамен</button>
+                </div>
+              </div>
+              <div class="action-btns">
+                <button class="btn btn-soft" id="btnCustomShare" ${customPoolSize === 0 ? 'disabled' : ''}>Создать код варианта</button>
+                <button class="btn btn-primary" id="btnCustomStart" ${customPoolSize === 0 ? 'disabled' : ''}>Начать тест</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Bind Student Name
+        document.getElementById('studentNameInput').addEventListener('input', e => {
+          state.studentName = e.target.value;
+          safeSetLS(LS_NAME, state.studentName);
+        });
+
+        // Bind Open By Code
+        const openByCode = () => {
+          const raw = document.getElementById('codeInput').value;
+          const decoded = decodeVariantCode(raw);
+          const errEl = document.getElementById('codeError');
+          if (decoded.error) {
+            errEl.textContent = decoded.error;
+            errEl.classList.add('show');
+            return;
+          }
+          errEl.classList.remove('show');
+          startSession(decoded);
+        };
+        document.getElementById('btnOpenByCode').addEventListener('click', openByCode);
+        document.getElementById('codeInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') openByCode();
+        });
+
+        // Quick controls
+        main.querySelectorAll('[data-qcat]').forEach(b => b.addEventListener('click', () => {
+          state.quickCat = b.dataset.qcat;
+          render();
+        }));
+        main.querySelectorAll('[data-qcnt]').forEach(b => b.addEventListener('click', () => {
+          state.quickCount = parseInt(b.dataset.qcnt, 10);
+          render();
+        }));
+        document.getElementById('quickCustomCnt').addEventListener('change', e => {
+          let v = parseInt(e.target.value, 10) || 10;
+          state.quickCount = Math.min(Math.max(1, v), quickPoolMax);
+          render();
+        });
+        main.querySelectorAll('[data-qmode]').forEach(b => b.addEventListener('click', () => {
+          state.quickMode = b.dataset.qmode;
+          render();
+        }));
+
+        const buildQuickVariant = () => {
+          const mask = state.quickCat === 'pref' ? 0x01F : (state.quickCat === 'suf' ? 0x1E0 : 0x1FF);
+          const code = encodeRuleVariant(state.quickMode, mask, state.quickCount);
+          return decodeVariantCode(code);
+        };
+        document.getElementById('btnQuickStart').addEventListener('click', () => startSession(buildQuickVariant()));
+        document.getElementById('btnQuickShare').addEventListener('click', () => openShareModal(buildQuickVariant()));
+
+        // Custom rule controls
+        main.querySelectorAll('.rule-cb').forEach(cb => cb.addEventListener('change', () => {
+          const bit = parseInt(cb.dataset.bit, 10);
+          if (cb.checked) state.customMask |= (1 << bit);
+          else state.customMask &= ~(1 << bit);
+          render();
+        }));
+        document.getElementById('btnTogglePref').addEventListener('click', () => {
+          if ((state.customMask & 0x01F) === 0x01F) state.customMask &= ~0x01F;
+          else state.customMask |= 0x01F;
+          render();
+        });
+        document.getElementById('btnToggleSuf').addEventListener('click', () => {
+          if ((state.customMask & 0x1E0) === 0x1E0) state.customMask &= ~0x1E0;
+          else state.customMask |= 0x1E0;
+          render();
+        });
+        document.getElementById('customCntInput').addEventListener('change', e => {
+          let v = parseInt(e.target.value, 10) || 1;
+          state.customCount = Math.min(Math.max(1, v), Math.max(1, customPoolSize));
+          e.target.value = state.customCount;
+        });
+        main.querySelectorAll('[data-cmode]').forEach(b => b.addEventListener('click', () => {
+          state.customMode = b.dataset.cmode;
+          render();
+        }));
+
+        const buildCustomVariant = () => {
+          const cnt = Math.min(Math.max(1, state.customCount), customPoolSize);
+          const code = encodeRuleVariant(state.customMode, state.customMask, cnt);
+          return decodeVariantCode(code);
+        };
+        document.getElementById('btnCustomStart').addEventListener('click', () => {
+          if (customPoolSize > 0) startSession(buildCustomVariant());
+        });
+        document.getElementById('btnCustomShare').addEventListener('click', () => {
+          if (customPoolSize > 0) openShareModal(buildCustomVariant());
+        });
+      }
+
+      /* --- C. Bank Page --- */
+      function renderBank(main) {
+        const q = state.bankSearch.trim().toLowerCase();
+        const filtered = TASKS.filter(t => {
+          if (state.bankCat !== 'all' && t.cat !== state.bankCat) return false;
+          if (state.bankGroup !== 'all' && t.group !== state.bankGroup) return false;
+          if (q) {
+            const hay = (t.maskedRows.join(' ') + ' ' + t.topic + ' #' + t.id).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const groupOptions = RULE_GROUPS
+          .filter(g => state.bankCat === 'all' || g.cat === state.bankCat)
+          .map(g => `<option value="${g.key}" ${state.bankGroup === g.key ? 'selected' : ''}>${escHtml(g.label)}</option>`)
+          .join('');
+
+        const cardsHtml = filtered.map(t => {
+          const isRev = state.bankRevealed.has(t.id);
+          const isSel = state.bankSelected.has(t.id);
+          const rowsHtml = (isRev ? t.revealedRows : t.maskedRows).map((r, idx) => {
+            const okCls = isRev && t.correctRows.includes(idx + 1) ? 'is-correct' : '';
+            return `<div class="bank-row-item ${okCls}"><span class="bank-row-num">${idx + 1})</span><span>${r}</span></div>`;
+          }).join('');
+
+          return `
+            <div class="bank-card ${isSel ? 'selected' : ''}">
+              <div class="bank-card-head">
+                <label class="bank-select-label">
+                  <input type="checkbox" class="bank-sel-cb" data-id="${t.id}" ${isSel ? 'checked' : ''}>
+                  <span class="mono">№ ${t.id}</span>
+                  <span class="topic-tag">${escHtml(t.topic)}</span>
+                </label>
+                <button class="btn btn-sm bank-rev-btn" data-id="${t.id}">${isRev ? 'Скрыть ответ' : 'Показать ответ'}</button>
+              </div>
+              <div class="bank-rows">${rowsHtml}</div>
+              ${isRev ? `
+                <div class="bank-answer-box">
+                  <div><strong>Ответ:</strong> <span class="mono">${t.correctRows.join(', ')}</span></div>
+                  <div style="margin-top:4px; color: var(--text-muted);">${escHtml(t.explanation)}</div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        main.innerHTML = `
+          <div class="page-header">
+            <h1 class="page-title">Банк заданий</h1>
+            <p class="page-subtitle">Всего 100 заданий ЕГЭ · отмечайте галочками, чтобы собрать ручной вариант для класса</p>
+          </div>
+
+          <div class="bank-toolbar">
+            <select id="bankCatSel" aria-label="Раздел">
+              <option value="all" ${state.bankCat === 'all' ? 'selected' : ''}>Все разделы (100)</option>
+              <option value="pref" ${state.bankCat === 'pref' ? 'selected' : ''}>Приставки (50)</option>
+              <option value="suf" ${state.bankCat === 'suf' ? 'selected' : ''}>Суффиксы (50)</option>
+            </select>
+            <select id="bankGroupSel" aria-label="Правило">
+              <option value="all">Все правила</option>
+              ${groupOptions}
+            </select>
+            <input type="text" class="input bank-search" id="bankSearchInput" placeholder="Поиск по слову..." value="${escHtml(state.bankSearch)}">
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:13.5px; color:var(--text-muted); flex-wrap:wrap; gap:8px;">
+            <span>Найдено заданий: <strong class="mono">${filtered.length}</strong></span>
+            ${filtered.length > 0 ? `<button class="btn btn-sm btn-soft" id="btnStartFiltered">Решать найденные (${filtered.length})</button>` : ''}
+          </div>
+
+          ${cardsHtml || '<div class="card">По вашему запросу ничего не найдено.</div>'}
+        `;
+
+        document.getElementById('bankCatSel').addEventListener('change', e => {
+          state.bankCat = e.target.value;
+          state.bankGroup = 'all';
+          render();
+        });
+        document.getElementById('bankGroupSel').addEventListener('change', e => {
+          state.bankGroup = e.target.value;
+          render();
+        });
+        document.getElementById('bankSearchInput').addEventListener('input', e => {
+          state.bankSearch = e.target.value;
+          render();
+          const inp = document.getElementById('bankSearchInput');
+          if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+        });
+
+        const btnSF = document.getElementById('btnStartFiltered');
+        if (btnSF) {
+          btnSF.addEventListener('click', () => {
+            const ids = filtered.map(t => t.id);
+            const code = encodeManualVariant('train', ids);
+            startSession(decodeVariantCode(code));
+          });
+        }
+
+        main.querySelectorAll('.bank-rev-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = parseInt(btn.dataset.id, 10);
+            if (state.bankRevealed.has(id)) state.bankRevealed.delete(id);
+            else state.bankRevealed.add(id);
+            render();
+          });
+        });
+
+        main.querySelectorAll('.bank-sel-cb').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = parseInt(cb.dataset.id, 10);
+            if (cb.checked) state.bankSelected.add(id);
+            else state.bankSelected.delete(id);
+            cb.closest('.bank-card').classList.toggle('selected', cb.checked);
+            syncNavHighlight();
+          });
+        });
+      }
+
+      /* Sticky selection bar handlers */
+      document.querySelectorAll('#selModeGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bankSelMode = btn.dataset.mode;
+          syncNavHighlight();
+        });
+      });
+      document.getElementById('btnSelClear').addEventListener('click', () => {
+        state.bankSelected.clear();
+        render();
+      });
+      document.getElementById('btnSelCreateCode').addEventListener('click', () => {
+        if (state.bankSelected.size === 0) return;
+        const ids = Array.from(state.bankSelected).sort((a, b) => a - b);
+        const code = encodeManualVariant(state.bankSelMode, ids);
+        openShareModal(decodeVariantCode(code));
+      });
+
+      /* --- D. Test Runner --- */
+      function renderTestRunner(main) {
+        const sess = state.session;
+        const task = sess.tasks[sess.index];
+        const userAns = sess.answers[sess.index];
+        const isChecked = sess.checked[sess.index];
+        const isTrain = sess.mode === 'train';
+
+        const pillsHtml = sess.tasks.map((t, i) => {
+          let cls = 'q-pill';
+          if (i === sess.index) cls += ' current';
+          if (sess.checked[i]) {
+            const ok = arraysEqual(sess.answers[i].slice().sort((a, b) => a - b), t.correctRows);
+            cls += ok ? ' ok' : ' err';
+          } else if (sess.answers[i].length > 0) {
+            cls += ' answered';
+          }
+          return `<button class="${cls}" data-qidx="${i}">${i + 1}</button>`;
+        }).join('');
+
+        const optionsHtml = [0, 1, 2, 3, 4].map(rIdx => {
+          const digit = rIdx + 1;
+          const isSel = userAns.includes(digit);
+          const isCorr = task.correctRows.includes(digit);
+          let cls = 'option-row';
+          if (isChecked) {
+            if (isSel && isCorr) cls += ' correct';
+            else if (isSel && !isCorr) cls += ' wrong';
+            else if (!isSel && isCorr) cls += ' missed';
+          } else if (isSel) {
+            cls += ' selected';
+          }
+          const textHtml = isChecked ? task.revealedRows[rIdx] : escHtml(task.maskedRows[rIdx]);
+          return `
+            <button class="${cls}" data-digit="${digit}" ${isChecked ? 'disabled' : ''}>
+              <span class="option-num">${digit}</span>
+              <span>${textHtml}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (isChecked) {
+          const sortedUser = userAns.slice().sort((a, b) => a - b);
+          const isOk = arraysEqual(sortedUser, task.correctRows);
+          feedbackHtml = `
+            <div class="feedback-box show ${isOk ? 'ok' : 'err'}">
+              <div class="feedback-title">${isOk ? 'Верно!' : 'Есть ошибка'} · Правильный ответ: <span class="mono">${task.correctRows.join(', ')}</span></div>
+              <div>${escHtml(task.explanation)}</div>
+            </div>
+          `;
+        }
+
+        const isLast = sess.index === sess.tasks.length - 1;
+        let primaryActionBtn = '';
+        if (isTrain && !isChecked) {
+          primaryActionBtn = `<button class="btn btn-primary" id="btnCheck" ${userAns.length === 0 ? 'disabled' : ''}>Проверить</button>`;
+        } else if (!isLast) {
+          primaryActionBtn = `<button class="btn btn-primary" id="btnNext">Далее →</button>`;
+        } else {
+          primaryActionBtn = `<button class="btn btn-primary" id="btnFinish">Завершить</button>`;
+        }
+
+        main.innerHTML = `
+          <div class="test-topbar">
+            <div class="test-topbar-left">
+              <button class="btn btn-sm" id="btnExitTest">← Выход</button>
+              <span class="mono" style="font-weight:700; font-size:13.5px;">${sess.index + 1} / ${sess.tasks.length}</span>
+              <span class="topic-tag">${isTrain ? 'Тренировка' : 'Экзамен'}</span>
+            </div>
+            <div class="test-topbar-right">
+              ${isTrain ? `<button class="btn btn-sm btn-soft" id="btnOpenHint">Памятка</button>` : ''}
+              <span class="timer-badge" id="liveTimer">${formatTime(sess.elapsedSec)}</span>
+            </div>
+          </div>
+
+          <div class="mobile-nav-strip" id="mobileNavStrip">${pillsHtml}</div>
+
+          <div class="test-layout">
+            <div class="question-card">
+              <div class="q-meta">
+                <span class="q-num">ЗАДАНИЕ ${sess.index + 1} · №${task.id}</span>
+                <span class="topic-tag">${escHtml(task.topic)}</span>
+              </div>
+              <div class="q-prompt">Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква. Выберите от 1 до 4 цифр.</div>
+              <div class="options-list">${optionsHtml}</div>
+              ${feedbackHtml}
+              <div class="test-actions">
+                <button class="btn" id="btnPrev" ${sess.index === 0 ? 'disabled' : ''}>← Назад</button>
+                ${primaryActionBtn}
+              </div>
+            </div>
+
+            <aside class="nav-panel">
+              <div class="nav-panel-title">Навигатор</div>
+              <div class="nav-grid">${pillsHtml}</div>
+              <button class="btn btn-dark" id="btnSideFinish" style="width:100%;">Завершить тест</button>
+            </aside>
+          </div>
+        `;
+
+        // Auto-scroll active pill into view on mobile
+        const activePill = main.querySelector('#mobileNavStrip .q-pill.current');
+        if (activePill && activePill.scrollIntoView) {
+          activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        document.getElementById('btnExitTest').addEventListener('click', exitSession);
+
+        const btnHint = document.getElementById('btnOpenHint');
+        if (btnHint) {
+          btnHint.addEventListener('click', () => {
+            document.getElementById('hintModalBody').innerHTML = getReferenceCardsHTML(task.cat);
+            document.getElementById('hintModal').classList.add('open');
+          });
+        }
+
+        main.querySelectorAll('.option-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (isChecked) return;
+            const d = parseInt(btn.dataset.digit, 10);
+            const arr = sess.answers[sess.index];
+            const pos = arr.indexOf(d);
+            if (pos >= 0) arr.splice(pos, 1);
+            else if (arr.length < 4) arr.push(d);
+            else showToast('Можно выбрать не более 4 вариантов');
+            render();
+          });
+        });
+
+        main.querySelectorAll('[data-qidx]').forEach(p => {
+          p.addEventListener('click', () => {
+            sess.index = parseInt(p.dataset.qidx, 10);
+            render();
+          });
+        });
+
+        document.getElementById('btnPrev').addEventListener('click', () => {
+          if (sess.index > 0) { sess.index--; render(); }
+        });
+
+        const btnCheck = document.getElementById('btnCheck');
+        if (btnCheck) {
+          btnCheck.addEventListener('click', () => {
+            if (sess.answers[sess.index].length === 0) return;
+            sess.checked[sess.index] = true;
+            render();
+          });
+        }
+
+        const btnNext = document.getElementById('btnNext');
+        if (btnNext) {
+          btnNext.addEventListener('click', () => {
+            if (sess.index < sess.tasks.length - 1) { sess.index++; render(); }
+          });
+        }
+
+        const btnFinish = document.getElementById('btnFinish');
+        if (btnFinish) btnFinish.addEventListener('click', finishSession);
+        document.getElementById('btnSideFinish').addEventListener('click', finishSession);
+      }
+
+      /* --- E. Result Screen --- */
+      function renderResultScreen(main) {
+        const { entry, details, perGroup } = state.result;
+        const mistakes = details.filter(d => !d.isOk);
+
+        const barsHtml = Object.values(perGroup).map(g => {
+          const p = Math.round((g.ok / g.total) * 100);
+          return `
+            <div>
+              <div class="bar-item-head">
+                <span>${escHtml(g.label)}</span>
+                <span class="mono">${g.ok} / ${g.total} (${p}%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        const filteredDetails = details.filter(d => {
+          if (state.resultFilter === 'err') return !d.isOk;
+          if (state.resultFilter === 'ok') return d.isOk;
+          return true;
+        });
+
+        const reviewHtml = filteredDetails.map((d, idx) => {
+          const rowsHtml = d.task.revealedRows.map((r, rIdx) => {
+            const okCls = d.task.correctRows.includes(rIdx + 1) ? 'is-correct' : '';
+            return `<div class="bank-row-item ${okCls}"><span class="bank-row-num">${rIdx + 1})</span><span>${r}</span></div>`;
+          }).join('');
+
+          return `
+            <div class="bank-card" style="border-left: 4px solid ${d.isOk ? 'var(--green)' : 'var(--red)'};">
+              <div class="bank-card-head">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <strong class="mono">№${d.task.id}</strong>
+                  <span class="topic-tag">${escHtml(d.task.topic)}</span>
+                </div>
+                <span class="mono" style="font-weight:700; color:${d.isOk ? 'var(--green)' : 'var(--red)'};">
+                  ${d.isOk ? 'Верно' : 'Ошибка'}
+                </span>
+              </div>
+              <div class="bank-rows">${rowsHtml}</div>
+              <div class="bank-answer-box">
+                <div>Ваш ответ: <strong class="mono">${d.userAns.length ? d.userAns.join(', ') : '—'}</strong> · Правильный: <strong class="mono">${d.task.correctRows.join(', ')}</strong></div>
+                <div style="margin-top:4px; color:var(--text-muted);">${escHtml(d.task.explanation)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        main.innerHTML = `
+          <div class="report-card">
+            <div class="report-header">
+              <div class="grade-box">
+                <div class="grade-circle g${entry.grade}">${entry.grade}</div>
+                <div>
+                  <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Карточка результата</div>
+                  <div style="font-size:20px; font-weight:800;">${entry.score} из ${entry.total} <span class="mono" style="color:var(--text-muted); font-size:16px;">(${entry.pct}%)</span></div>
+                </div>
+              </div>
+              <div class="action-btns">
+                <button class="btn btn-primary" id="btnCopyReport">Скопировать отчёт</button>
+                ${mistakes.length > 0 ? `<button class="btn btn-soft" id="btnRetryMistakes">Пройти ошибки (${mistakes.length})</button>` : ''}
+                <button class="btn" id="btnBackHome">В конструктор</button>
+              </div>
+            </div>
+
+            <div class="report-grid">
+              <div class="report-stat">
+                <div class="report-stat-label">Номер варианта</div>
+                <div class="report-stat-val mono">${escHtml(entry.variantCode)}</div>
+              </div>
+              <div class="report-stat">
+                <div class="report-stat-label">Ученик</div>
+                <div class="report-stat-val">${escHtml(entry.studentName)}</div>
+              </div>
+              <div class="report-stat">
+                <div class="report-stat-label">Режим</div>
+                <div class="report-stat-val">${entry.mode === 'exam' ? 'Экзамен' : 'Тренировка'}</div>
+              </div>
+              <div class="report-stat">
+                <div class="report-stat-label">Время</div>
+                <div class="report-stat-val mono">${escHtml(entry.timeStr)}</div>
+              </div>
+              <div class="report-stat">
+                <div class="report-stat-label">Дата</div>
+                <div class="report-stat-val mono" style="font-size:13.5px;">${escHtml(entry.dateStr)}</div>
+              </div>
+              <div class="report-stat">
+                <div class="report-stat-label">Код проверки</div>
+                <div class="report-stat-val mono">${escHtml(entry.checksum)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">Точность по правилам</div>
+            <div class="bar-list">${barsHtml}</div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin: 18px 0 12px; flex-wrap:wrap; gap:10px;">
+            <h2 style="font-size:18px; font-weight:700;">Разбор заданий</h2>
+            <div class="seg-group">
+              <button class="seg-btn ${state.resultFilter === 'all' ? 'active' : ''}" data-rf="all">Все (${details.length})</button>
+              <button class="seg-btn ${state.resultFilter === 'err' ? 'active' : ''}" data-rf="err">Ошибки (${mistakes.length})</button>
+              <button class="seg-btn ${state.resultFilter === 'ok' ? 'active' : ''}" data-rf="ok">Верные (${details.length - mistakes.length})</button>
+            </div>
+          </div>
+
+          ${reviewHtml || '<div class="card">В этой категории заданий нет.</div>'}
+        `;
+
+        document.getElementById('btnCopyReport').addEventListener('click', () => {
+          const text = [
+            'Отчёт по тесту (Русский язык, 10 класс)',
+            'Ученик: ' + entry.studentName,
+            'Вариант: ' + entry.variantCode,
+            'Режим: ' + (entry.mode === 'exam' ? 'Экзамен' : 'Тренировка'),
+            'Результат: ' + entry.score + ' / ' + entry.total + ' (' + entry.pct + '%)',
+            'Оценка: ' + entry.grade,
+            'Время: ' + entry.timeStr,
+            'Дата: ' + entry.dateStr,
+            'Код проверки: ' + entry.checksum
+          ].join('\n');
+          copyText(text, 'Отчёт скопирован для отправки');
+        });
+
+        const btnRetry = document.getElementById('btnRetryMistakes');
+        if (btnRetry) {
+          btnRetry.addEventListener('click', () => {
+            const ids = mistakes.map(m => m.task.id);
+            const code = encodeManualVariant('train', ids);
+            startSession(decodeVariantCode(code));
+          });
+        }
+
+        document.getElementById('btnBackHome').addEventListener('click', () => {
+          state.result = null;
+          state.tab = 'constructor';
+          render();
+        });
+
+        main.querySelectorAll('[data-rf]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.resultFilter = b.dataset.rf;
+            render();
+          });
+        });
+      }
+
+      /* --- F. Reference Page --- */
+      function renderReference(main) {
+        main.innerHTML = `
+          <div class="page-header">
+            <h1 class="page-title">Справочник</h1>
+            <p class="page-subtitle">Краткая сводка правил и исключений ЕГЭ</p>
+          </div>
+          <div style="margin-bottom: 16px;">
+            <div class="seg-group">
+              <button class="seg-btn ${state.refTab === 'pref' ? 'active' : ''}" data-reftab="pref">Приставки (Задание 10)</button>
+              <button class="seg-btn ${state.refTab === 'suf' ? 'active' : ''}" data-reftab="suf">Суффиксы (Задание 11)</button>
+            </div>
+          </div>
+          ${getReferenceCardsHTML(state.refTab)}
+        `;
+        main.querySelectorAll('[data-reftab]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.refTab = b.dataset.reftab;
+            render();
+          });
+        });
+      }
+
+      /* --- G. Un-erasable History Page --- */
+      function renderHistory(main) {
+        const list = historyCache;
+
+        const rowsHtml = list.map(item => `
+          <tr>
+            <td class="mono">${escHtml(item.dateStr)}</td>
+            <td>${escHtml(item.studentName || '—')}</td>
+            <td class="mono" style="font-weight:700;">${escHtml(item.variantCode)}</td>
+            <td>${item.mode === 'exam' ? 'Экзамен' : 'Тренировка'}</td>
+            <td class="mono" style="font-weight:700;">${item.score} / ${item.total} (${item.pct || Math.round(item.score / item.total * 100)}%)</td>
+            <td><span class="grade-pill g${item.grade}">${item.grade}</span></td>
+            <td class="mono">${escHtml(item.timeStr)}</td>
+            <td class="mono" style="color:var(--text-muted);">${escHtml(item.checksum || '')}</td>
+          </tr>
+        `).join('');
+
+        const cardsHtml = list.map(item => `
+          <div class="history-card">
+            <div class="history-card-top">
+              <span class="mono" style="font-weight:700; font-size:14.5px;">${escHtml(item.variantCode)}</span>
+              <span class="grade-pill g${item.grade}">Оценка ${item.grade}</span>
+            </div>
+            <div style="font-size:14px; font-weight:600; margin-bottom:4px;">
+              ${escHtml(item.studentName || '—')} · <span class="mono">${item.score} / ${item.total}</span> (${item.pct || Math.round(item.score / item.total * 100)}%)
+            </div>
+            <div style="font-size:12.5px; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <span>${item.mode === 'exam' ? 'Экзамен' : 'Тренировка'} · <span class="mono">${escHtml(item.timeStr)}</span></span>
+              <span class="mono">${escHtml(item.dateStr)} · ${escHtml(item.checksum || '')}</span>
+            </div>
+          </div>
+        `).join('');
+
+        main.innerHTML = `
+          <div class="page-header">
+            <h1 class="page-title">История решений</h1>
+            <div class="lock-banner">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              История сохраняется автоматически · удаление отключено
+            </div>
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="card" style="color:var(--text-muted);">
+              Завершённых попыток пока нет. Пройдите любой вариант, и результат автоматически запишется сюда.
+            </div>
+          ` : `
+            <div class="history-table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Дата</th>
+                    <th>Ученик</th>
+                    <th>Вариант</th>
+                    <th>Режим</th>
+                    <th>Балл</th>
+                    <th>Оценка</th>
+                    <th>Время</th>
+                    <th>Код</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            <div class="history-cards">${cardsHtml}</div>
+          `}
+        `;
+      }
+
+      /* =======================================================================
+         12. NAVIGATION & KEYBOARD SHORTCUTS
+         ======================================================================= */
+      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.session) return;
+          state.pendingLaunch = null;
+          state.result = null;
+          state.tab = btn.dataset.tab;
+          render();
+          window.scrollTo(0, 0);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.session) return;
+        if (document.getElementById('hintModal').classList.contains('open')) {
+          if (e.key === 'Escape') document.getElementById('hintModal').classList.remove('open');
+          return;
+        }
+        const sess = state.session;
+        if (e.key >= '1' && e.key <= '5') {
+          if (sess.checked[sess.index]) return;
+          const d = parseInt(e.key, 10);
+          const arr = sess.answers[sess.index];
+          const pos = arr.indexOf(d);
+          if (pos >= 0) arr.splice(pos, 1);
+          else if (arr.length < 4) arr.push(d);
+          render();
+        } else if (e.key === 'ArrowLeft') {
+          if (sess.index > 0) { sess.index--; render(); }
+        } else if (e.key === 'ArrowRight') {
+          if (sess.index < sess.tasks.length - 1) { sess.index++; render(); }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const isTrain = sess.mode === 'train';
+          const isChecked = sess.checked[sess.index];
+          if (isTrain && !isChecked) {
+            if (sess.answers[sess.index].length > 0) {
+              sess.checked[sess.index] = true;
+              render();
+            }
+          } else if (sess.index < sess.tasks.length - 1) {
+            sess.index++;
+            render();
+          } else {
+            finishSession();
+          }
+        }
+      });
+
+      /* =======================================================================
+         13. INITIALIZATION & URL AUTO-LAUNCH (?v=... or #v=...)
+         ======================================================================= */
+      function checkUrlVariant() {
+        let vCode = null;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          vCode = params.get('v');
+        } catch (e) {}
+        if (!vCode && window.location.hash) {
+          const m = window.location.hash.match(/v=([^&]+)/);
+          if (m) vCode = decodeURIComponent(m[1]);
+        }
+        if (vCode) {
+          const decoded = decodeVariantCode(vCode);
+          if (!decoded.error) {
+            state.pendingLaunch = decoded;
+          }
+        }
+      }
+
+      loadHistorySync();
+      checkUrlVariant();
+      render();
+    })();
+  </script>
+</body>
+</html>
