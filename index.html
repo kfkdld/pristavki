@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Тесты по русскому языку (10 класс)</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s);"></script>
+  <style>
+    :root {
+      --bg-sidebar: #181a1f;
+      --bg-sidebar-hover: #24272f;
+      --bg-main: #f4f4f6;
+      --bg-card: #ffffff;
+      --border: #e2e4e8;
+      --border-strong: #cbd0d8;
+      --text-main: #181a1f;
+      --text-muted: #5c6370;
+      --text-light: #e5e7eb;
+      --accent: #c84b31;
+      --accent-hover: #ad3d25;
+      --accent-soft: #fdf2ef;
+      --ok: #1f7a4c;
+      --ok-bg: #edf7f1;
+      --ok-border: #a7dec0;
+      --err: #c0392b;
+      --err-bg: #fdeeed;
+      --err-border: #f1b5af;
+      --warn: #b4690e;
+      --warn-bg: #fef6ea;
+      --warn-border: #f3d3a1;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sidebar-w: 240px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      color: var(--text-light);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #b4bac4;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover { background: var(--bg-sidebar-hover); color: #ffffff; }
+    .nav-btn.active { background: var(--accent); color: #ffffff; }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 48px;
+      max-width: 1220px;
+    }
+
+    .page-header {
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Inputs & Buttons */
+    .input, .select {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .input-mono { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: #f8f9fa; border-color: #aeb5c0; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-dark { background: var(--bg-sidebar); border-color: var(--bg-sidebar); color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: #2a2e38; border-color: #2a2e38; }
+    .btn-sm { padding: 6px 11px; font-size: 13px; }
+
+    /* Top bar on Constructor */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .top-grid .card { margin-bottom: 0; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
+    .inline-form { display: flex; gap: 8px; }
+    .inline-form .input { flex: 1; min-width: 0; }
+
+    /* Quick Random Cards */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .quick-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 16px;
+      background: #fafafa;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quick-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quick-card-title { font-size: 15px; font-weight: 600; color: var(--text-main); }
+    .quick-card-meta { font-size: 13px; color: var(--text-muted); }
+    .quick-card-count {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Rules Constructor */
+    .rules-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .rule-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rule-group-title { font-size: 14px; font-weight: 600; }
+    .link-btn {
+      background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 500; cursor: pointer; padding: 2px 4px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .rule-check-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .rule-check:hover { border-color: var(--border-strong); background: #fafafb; }
+    .rule-check-left { display: flex; align-items: center; gap: 9px; }
+    .rule-check input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .rule-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #f0f1f4;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .constructor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .control-block { display: flex; flex-direction: column; gap: 7px; }
+    .count-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill-btn {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--bg-sidebar); border-color: var(--bg-sidebar); color: #fff; }
+    .count-input { width: 74px; text-align: center; font-family: var(--font-mono); padding: 6px 8px; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #eceef2;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--text-main); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+    .constructor-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pool-info { font-size: 13px; color: var(--text-muted); }
+    .pool-info strong { color: var(--text-main); font-family: var(--font-mono); }
+
+    /* Active Test View */
+    .test-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .test-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .code-tag {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      background: #f0f1f4;
+      padding: 4px 9px;
+      border-radius: 6px;
+      color: var(--text-main);
+    }
+    .mode-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .timer-tag {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .q-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .q-rule-tag {
+      font-size: 12px;
+      font-weight: 600;
+      background: #f0f1f4;
+      color: var(--text-main);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .q-prompt { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--text-main);
+      transition: border-color 0.12s, background 0.12s;
+      width: 100%;
+    }
+    .option-row:hover:not(:disabled) { border-color: #aeb5c0; background: #fafafb; }
+    .option-row.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .option-row.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .option-row.wrong { border-color: var(--err); background: var(--err-bg); }
+    .option-row.missed { border-color: var(--ok); background: #fff; border-style: dashed; }
+
+    .opt-idx {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .option-row.selected .opt-idx { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .option-row.correct .opt-idx { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .option-row.wrong .opt-idx { background: var(--err); border-color: var(--err); color: #fff; }
+
+    .hl-letter { font-weight: 700; color: var(--accent); text-decoration: underline; }
+    .option-row.correct .hl-letter { color: var(--ok); }
+    .acc-wrong { text-decoration: line-through; color: var(--err); opacity: 0.85; }
+    .acc-arrow { color: var(--text-muted); margin: 0 4px; font-weight: 600; }
+
+    .q-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: #f8f9fb;
+    }
+    .q-feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #155736; }
+    .q-feedback.err { background: var(--err-bg); border-color: var(--err-border); color: #8c2419; }
+
+    .q-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Navigator Grid */
+    .nav-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: sticky;
+      top: 20px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 10px 0 14px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .q-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .q-nav-btn.current { border-color: var(--bg-sidebar); background: var(--bg-sidebar); color: #fff; }
+    .q-nav-btn.answered { background: #e8ecf2; border-color: #b8c2d1; }
+    .q-nav-btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+    .q-nav-btn.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err); }
+
+    /* Results Screen */
+    .result-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .grade-circle {
+      width: 84px; height: 84px;
+      border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .grade-5 { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .grade-4 { background: #eef4ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .grade-3 { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .grade-2 { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+    .grade-num { font-size: 34px; line-height: 1; }
+    .grade-lbl { font-size: 11px; text-transform: uppercase; margin-top: 4px; }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sync-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8f9fb;
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sync-box.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #155736; }
+    .sync-box.err { background: var(--err-bg); border-color: var(--err-border); color: #8c2419; }
+    .sync-box.warn { background: var(--warn-bg); border-color: var(--warn-border); color: #7c4706; }
+
+    .breakdown-list { display: flex; flex-direction: column; gap: 10px; }
+    .breakdown-row { display: flex; flex-direction: column; gap: 4px; }
+    .breakdown-top { display: flex; justify-content: space-between; font-size: 14px; }
+    .bar-track { height: 7px; background: #eceef2; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .review-item.ok { border-left: 4px solid var(--ok); }
+    .review-item.err { border-left: 4px solid var(--err); }
+
+    /* Bank View */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .bank-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .bank-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bank-rows { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+    .bank-row-line { padding: 3px 6px; border-radius: 5px; }
+    .bank-row-line.ans-ok { background: var(--ok-bg); color: #155736; font-weight: 500; }
+
+    /* Reference View */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--bg-sidebar); border-color: var(--bg-sidebar); color: #fff; }
+    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .ref-card { border: 1px solid var(--border); border-radius: 9px; padding: 16px; background: #fff; }
+    .ref-card.full-span { grid-column: 1 / -1; }
+    .ref-card h4 { font-size: 15px; margin-bottom: 8px; color: var(--accent); }
+    .ref-card h5 { font-size: 13px; margin: 10px 0 4px; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.02em; }
+    .ref-card ul { padding-left: 18px; font-size: 14px; color: var(--text-main); }
+    .ref-card li { margin-bottom: 5px; }
+    .ref-note { font-size: 13px; background: #f8f9fb; border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 4px; margin-top: 8px; }
+    .ref-words { font-size: 13.5px; line-height: 1.65; color: var(--text-main); background: #fafafb; border: 1px solid var(--border); border-radius: 7px; padding: 10px 12px; margin-top: 6px; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    .ref-table th, .ref-table td { padding: 6px 8px; border: 1px solid var(--border); text-align: left; }
+    .ref-table th { background: #f4f5f7; font-size: 12px; }
+    .ref-hl { background: #fff3cd; padding: 0 2px; border-radius: 3px; }
+
+    /* Tables (History & Class Results) */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); background: #f8f9fb; font-weight: 600; }
+
+    .lock-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #eceef2;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* Class Results Accordion */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+    }
+    .stat-tile-val { font-family: var(--font-mono); font-size: 22px; font-weight: 700; }
+    .stat-tile-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .student-group {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .student-summary {
+      width: 100%;
+      background: #fff;
+      border: none;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 24px 1.4fr 0.8fr 0.7fr 0.7fr 0.7fr 1fr;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-main);
+    }
+    .student-summary:hover { background: #f9fafb; }
+    .chevron {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-block;
+      transition: transform 0.15s;
+    }
+    .student-group.open .chevron { transform: rotate(90deg); color: var(--accent); }
+    .student-attempts {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #fafafb;
+      padding: 10px 16px 14px;
+    }
+    .student-group.open .student-attempts { display: block; }
+    .attempt-row {
+      display: grid;
+      grid-template-columns: 125px 135px 1.5fr 95px 115px 50px 65px;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .attempt-row:last-child { border-bottom: none; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 17, 22, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); padding: 2px 6px;
+    }
+    .qr-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      padding: 16px;
+      background: #f8f9fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    canvas.qr-canvas {
+      image-rendering: pixelated;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .qr-fullscreen {
+      position: fixed; inset: 0;
+      background: #ffffff;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 18px;
+    }
+    .qr-fullscreen.open { display: flex; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-sidebar);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Mobile Bottom Nav & Test Strip */
+    @media (max-width: 1080px) {
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .rules-columns { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .top-grid, .quick-grid, .rules-columns, .ref-grid { grid-template-columns: 1fr; }
+      .test-layout { grid-template-columns: 1fr; }
+      .nav-card { display: none; }
+      .student-summary {
+        grid-template-columns: 20px 1fr auto;
+        row-gap: 6px;
+      }
+      .student-summary .hide-sm { display: none; }
+      .attempt-row {
+        grid-template-columns: 1fr auto;
+        gap: 4px 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body { display: block; padding-bottom: 72px; }
+      body.in-test { padding-bottom: 84px; }
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 16px 14px 28px; }
+      .page-title { font-size: 20px; }
+      .card { padding: 15px; }
+      .stats-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat-tile { padding: 10px; }
+      .stat-tile-val { font-size: 18px; }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        background: var(--bg-sidebar);
+        border-top: 1px solid #2a2e38;
+        z-index: 50;
+        padding: 4px 2px env(safe-area-inset-bottom, 4px);
+      }
+      body.in-test .mobile-nav { display: none; }
+
+      .m-nav-btn {
+        background: none; border: none; color: #9ca3af;
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        padding: 6px 2px; font-size: 10px; font-weight: 500; cursor: pointer;
+      }
+      .m-nav-btn.active { color: #fff; }
+      .m-nav-btn.active svg { color: var(--accent); }
+      .m-nav-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+
+      .test-header {
+        position: sticky; top: 0; z-index: 30;
+        border-radius: 0;
+        margin: -16px -14px 12px;
+        padding: 10px 14px;
+        border-left: none; border-right: none; border-top: none;
+      }
+      .mobile-q-strip {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 2px 0 10px;
+        margin-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .mobile-q-strip::-webkit-scrollbar { display: none; }
+      .mobile-q-strip .q-nav-btn { min-width: 34px; flex-shrink: 0; }
+
+      .q-actions { display: none; }
+      .mobile-test-bar {
+        display: flex;
+        gap: 8px;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        background: #fff;
+        border-top: 1px solid var(--border);
+        padding: 10px 12px env(safe-area-inset-bottom, 10px);
+        z-index: 45;
+      }
+      .mobile-test-bar .btn { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+      .history-table-wrap { display: none; }
+      .history-cards { display: flex; flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar">
+    <nav class="nav-list">
+      <button class="nav-btn active" data-view="constructor" onclick="switchView('constructor')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Конструктор
+      </button>
+      <button class="nav-btn" data-view="bank" onclick="switchView('bank')">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Банк заданий
+      </button>
+      <button class="nav-btn" data-view="reference" onclick="switchView('reference')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        Справочник
+      </button>
+      <button class="nav-btn" data-view="history" onclick="switchView('history')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        История
+      </button>
+      <button class="nav-btn" data-view="class-results" onclick="switchView('class-results')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Результаты класса
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <button class="m-nav-btn active" data-view="constructor" onclick="switchView('constructor')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Конструктор</span>
+    </button>
+    <button class="m-nav-btn" data-view="bank" onclick="switchView('bank')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Банк</span>
+    </button>
+    <button class="m-nav-btn" data-view="reference" onclick="switchView('reference')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Правила</span>
+    </button>
+    <button class="m-nav-btn" data-view="history" onclick="switchView('history')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>История</span>
+    </button>
+    <button class="m-nav-btn" data-view="class-results" onclick="switchView('class-results')">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Класс</span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="main" id="appMain"></main>
+
+  <!-- Variant Code / QR Modal -->
+  <div class="modal-backdrop" id="qrModal" onclick="if(event.target===this)closeModal('qrModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:17px;">Код варианта и QR-код</h3>
+        <button class="modal-close" onclick="closeModal('qrModal')">&times;</button>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;" id="qrModalDesc"></div>
+      <div class="qr-wrap">
+        <canvas id="qrCanvas" class="qr-canvas"></canvas>
+        <div class="code-tag" style="font-size:18px;padding:6px 14px;" id="qrCodeText"></div>
+      </div>
+      <div id="qrLocalNote" style="display:none;font-size:12px;color:var(--warn);background:var(--warn-bg);padding:8px 10px;border-radius:6px;margin-bottom:10px;">
+        Сайт открыт локально (file://). В QR записан сам код варианта — на GitHub Pages в QR будет прямая ссылка.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-primary" onclick="copyText(currentModalCode, 'Код скопирован')">Копировать код</button>
+        <button class="btn" onclick="copyText(currentModalUrl, 'Ссылка скопирована')">Копировать ссылку</button>
+        <button class="btn" onclick="openQrFullscreen()">На весь экран</button>
+        <button class="btn btn-dark" id="qrOpenVariantBtn" onclick="openVariantFromModal()">Открыть вариант</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen QR -->
+  <div class="qr-fullscreen" id="qrFullscreen" onclick="closeQrFullscreen()">
+    <canvas id="qrFullCanvas" class="qr-canvas"></canvas>
+    <div class="code-tag" style="font-size:28px;padding:10px 22px;" id="qrFullCode"></div>
+    <div style="font-size:14px;color:var(--text-muted);">Нажмите в любом месте, чтобы закрыть</div>
+  </div>
+
+  <!-- Reference Modal during Training -->
+  <div class="modal-backdrop" id="memoModal" onclick="if(event.target===this)closeModal('memoModal')">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-head">
+        <h3 style="font-size:17px;">Памятка по правилам</h3>
+        <button class="modal-close" onclick="closeModal('memoModal')">&times;</button>
+      </div>
+      <div id="memoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// 1. CONFIGURATION & GOOGLE SHEETS API
+// ============================================================
+const SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbwhSv_fHICfEWF2qJJjTR8lTAB4zxz3MfLmhvXW8pkrRdZiBDX6tRceej_9ekTG5zid/exec";
+
+const RULES = [
+  { idx: 0, key: "pref_pre_pri", cat: "prefix", name: "Приставки ПРЕ- / ПРИ-" },
+  { idx: 1, key: "pref_z_s", cat: "prefix", name: "Приставки на -З / -С" },
+  { idx: 2, key: "pref_fixed", cat: "prefix", name: "Неизменяемые приставки и РАЗ-/РОЗ-" },
+  { idx: 3, key: "pref_y_i", cat: "prefix", name: "Ы / И после приставок" },
+  { idx: 4, key: "pref_signs", cat: "prefix", name: "Ъ / Ь после приставок и в корне" },
+  { idx: 5, key: "suf_noun", cat: "suffix", name: "Суффиксы существительных" },
+  { idx: 6, key: "suf_adj", cat: "suffix", name: "Суффиксы прилагательных" },
+  { idx: 7, key: "suf_verb", cat: "suffix", name: "Суффиксы глаголов" },
+  { idx: 8, key: "suf_adv", cat: "suffix", name: "Суффиксы наречий" },
+  { idx: 9, key: "acc_noun", cat: "accent", name: "Ударения в существительных" },
+  { idx: 10, key: "acc_adj", cat: "accent", name: "Ударения в прилагательных" },
+  { idx: 11, key: "acc_verb", cat: "accent", name: "Ударения в глаголах" },
+  { idx: 12, key: "acc_part_adv", cat: "accent", name: "Ударения в причастиях, деепричастиях и наречиях" }
+];
+
+// ============================================================
+// 2. COMPACT BANK OF 150 UNIQUE EGE TASKS (50 PREFIX + 100 SUFFIX)
+// Format: [ruleIdx, "w1,w2,w3|w4,w5,w6|w7,w8,w9|w10,w11,w12|w13,w14,w15", "rule hint"]
+// ============================================================
+const RAW_BANK = [
+  // --- 0: Приставки ПРЕ- / ПРИ- (P1–P10) ---
+  [0,"пр[и]брежный,пр[и]морский,пр[и]школьный|пр[е]мудрый,пр[е]градить,пр[е]ступник|пр[и]шить,пр[е]рвать,пр[и]клеить|пр[е]высить,пр[и]лечь,пр[е]успеть|пр[и]открыть,пр[и]сесть,пр[и]лечь","ПРИ- — близость, неполнота действия; ПРЕ- — «очень», «пере-»."],
+  [0,"пр[и]бить,пр[и]винтить,пр[и]строить|пр[е]кратить,пр[е]одолеть,пр[е]рвать|пр[и]бывать (на станцию),пр[е]бывать (в городе),пр[и]дать (форму)|пр[е]красный,пр[е]добрый,пр[е]забавный|пр[и]глушить,пр[е]сечь,пр[и]тормозить","Различайте омофоны: прибывать (приезжать) / пребывать (находиться)."],
+  [0,"пр[и]ступить (к делу),пр[и]клонить (ветку),пр[и]дать (блеск)|пр[е]ступить (закон),пр[е]клоняться (перед талантом),пр[е]дать (друга)|пр[и]учить,пр[е]увеличить,пр[и]ручить|пр[и]вокзальный,пр[и]городный,пр[и]дорожный|пр[е]лестный,пр[и]чудливый,пр[е]пятствие","Омофоны: преступить закон, преклоняться, предать друга."],
+  [0,"пр[е]емник (традиций),пр[е]ходящий (успех),пр[е]творить (в жизнь)|пр[и]ёмник (радио),пр[и]ходящий (почтальон),пр[и]творить (дверь)|пр[и]мирить (друзей),пр[е]зирать (труса),пр[и]зреть (сироту)|пр[е]уменьшить,пр[е]высить,пр[е]восходить|пр[и]вилегия,пр[и]оритет,пр[е]тензия","Преемник = наследник; преходящий = временный; претворить = воплотить."],
+  [0,"пр[и]чуда,пр[и]ятный,пр[и]лежный|пр[е]пятствие,пр[е]зентация,пр[е]мьера|пр[и]вет,пр[е]зидент,пр[и]чина|пр[и]мерять (платье),пр[и]мирять (врагов),пр[и]выкать|пр[е]небречь,пр[е]кословить,пр[е]следовать","Словарные слова с ПРЕ-/ПРИ- нужно запоминать."],
+  [0,"пр[и]горок,пр[и]усадебный,пр[и]волжский|пр[е]дание (старины),пр[е]вратить,пр[е]образить|пр[и]обрести,пр[и]своить,пр[е]подать|пр[е]имущество,пр[е]стиж,пр[е]тендент|пр[и]каз,пр[и]мер,пр[и]сутствовать","Предание — рассказ; преобразить — переделать; преимущество — словарное."],
+  [0,"пр[и]встать,пр[и]украсить,пр[и]задуматься|пр[е]скверный,пр[е]неприятный,пр[е]высокий|пр[и]вратник,пр[е]вратности (судьбы),пр[и]вереда|пр[е]следовать,пр[е]смыкаться,пр[е]сытиться|пр[и]гожий,пр[и]лежный,пр[е]лежный","Неполнота действия — ПРИ-; высокая степень — ПРЕ-."],
+  [0,"пр[и]чудливый,пр[и]тязание,пр[и]оритет|пр[е]амбула,пр[е]людия,пр[е]рогатива|пр[и]митивный,пр[е]цедент,пр[и]ватный|пр[е]красный,пр[е]лестный,пр[и]ятный|пр[и]мирение,пр[и]ближение,пр[и]соединение","Заимствованные слова: преамбула, прелюдия, прерогатива, приоритет."],
+  [0,"пр[и]глушённый,пр[и]открытый,пр[и]поднятый|пр[е]ломление,пр[е]граждение,пр[е]сечение|пр[и]умолкнуть,пр[е]успевать,пр[и]уныть|пр[е]терпевать (лишения),пр[е]одолевать,пр[е]восходить|пр[и]терпеться (к боли),пр[и]способиться,пр[е]клониться","Претерпеть = пережить; притерпеться = привыкнуть."],
+  [0,"пр[и]беречь,пр[и]прятать,пр[и]пасти|пр[е]подобный,пр[е]святой,пр[е]светлый|пр[и]станище,пр[и]ют,пр[и]бежище|пр[е]дположить,пр[и]думать,пр[е]дусмотреть|пр[е]следовать,пр[е]пятствовать,пр[и]сутствовать","Доведение действия до конца в своих интересах — ПРИ- (приберечь, припрятать)."],
+
+  // --- 1: Приставки на -З / -С (P11–P20) ---
+  [1,"бе[з]дарный,ра[з]гадать,и[з]бавиться|бе[с]шумный,ра[с]писать,и[с]чезнуть|во[з]главить,во[с]петь,ни[з]вергнуть|в[з]лететь,в[з]дрогнуть,в[з]бежать|ра[с]цвет,бе[з]вкусный,чре[з]мерный","Перед звонкими пишется З, перед глухими — С."],
+  [1,"бе[с]полезный,ра[с]крыть,и[с]пугать|ра[з]будить,бе[з]граничный,и[з]гнать|в[с]пыхнуть,в[с]помнить,в[с]крикнуть|во[з]вести,во[с]хищаться,ни[с]послать|бе[з]жалостный,и[з]желта,ра[з]жигать","Перед гласными и звонкими (б, в, г, д, ж, з, л, м, н, р) — З."],
+  [1,"чре[з]вычайный,бе[з]брежный,ра[з]веять|бе[с]крайний,ра[с]кинуть,и[с]тратить|в[з]дохнуть,в[с]ход,ра[з]дать|и[с]печь,и[с]сушить,и[с]царапать|бе[з]лунный,ра[з]мах,во[з]наградить","Чрез- перед В (звонкий) → чрезмерный, чрезвычайный."],
+  [1,"ра[с]щелина,бе[с]чувственный,и[с]чезать|ра[з]жевать,бе[з]заботный,и[з]зябнуть|во[с]стание,во[з]звание,ра[с]свет|ни[с]падать,ни[с]ходить,во[с]креснуть|бе[з]облачный,ра[з]учить,и[з]учить","Перед Щ, Ч, С, П, Х, К — глухие, пишется С."],
+  [1,"бе[з]дыханный,ра[з]двоить,и[з]дать|бе[с]совестный,ра[с]смотреть,и[с]следовать|в[з]глянуть,в[з]весить,в[с]пылить|во[з]душный,во[з]раст,во[з]глас|ра[с]тереть,бе[з]думный,и[с]пытать","Двойная С возникает на стыке приставки на -с и корня на с-."],
+  [1,"и[с]торический,ра[с]чёт,бе[с]цельный|ра[з]грызть,бе[з]мятежный,и[з]мерить|в[с]тавить,в[с]третить,в[с]хлипнуть|бе[з]вредный,бе[с]пощадный,ра[з]бить|ни[з]ложить,во[з]любить,ра[з]лука","Запомните: расчёт (1 с), рассчитать (2 с)."],
+  [1,"бе[з]молвный,ра[з]мягчить,и[з]мучить|бе[с]характерный,ра[с]хвалить,и[с]ходить|в[з]волновать,в[з]морье,в[з]реветь|ра[с]пасться,во[з]никнуть,бе[с]следный|и[с]ключить,ра[с]колоть,бе[с]конечный","Перед Х, К, П, Т, Ф, Ц, Ч, Ш, Щ — всегда С."],
+  [1,"во[з]мущение,ра[з]магнитить,бе[з]надёжный|во[с]пользоваться,ра[с]положить,бе[с]покоиться|и[з]винить,и[с]править,ра[з]вить|бе[с]ценный,ра[с]цвести,и[с]целить|в[з]ъерошить,ра[з]узнать,бе[з]упречный","Перед Ц (глухой) пишется С: бесценный, расцвести, исцелить."],
+  [1,"ра[с]фасовать,бе[с]форменный,и[с]худать|ра[з]валить,бе[з]вольный,и[з]влечь|во[с]кликнуть,во[з]главить,ни[с]провергнуть|бе[з]голосый,ра[з]говор,и[з]гиб|в[с]кипятить,в[с]колыхнуть,в[с]пахать","Перед Ф и Х (глухие) пишется С."],
+  [1,"и[з]далека,ра[з]делить,бе[з]донный|и[с]текать,ра[с]таять,бе[с]толковый|во[з]родить,во[з]мездие,во[з]держаться|бе[с]корыстный,ра[з]грабить,и[с]портить|в[з]дыматься,в[с]плеск,ра[с]сказ","Двойные согласные в приставках и корнях подчиняются общему правилу."],
+
+  // --- 2: Неизменяемые приставки и РАЗ-/РОЗ- (P21–P30) ---
+  [2,"[с]делать,[с]бросить,[с]гореть|р[о]спись,р[о]ссыпь,р[о]спуск|р[а]зыскать,р[а]списать,р[о]зыск|п[о]дписать,п[о]ддержать,п[о]дбросить|н[а]дстроить,п[о]дклеить,з[а]бежать","Приставки З- не бывает! В РАЗ-/РОЗ- под ударением О, без ударения А."],
+  [2,"[с]жать,[с]дуть,[с]беречь|р[а]зыграть,р[а]звалины,р[а]ссыпать|р[о]зыгрыш,р[о]звальни,р[о]зыск|пр[о]бежать,п[о]бежать,д[о]бежать|п[е]редать,п[о]дарить,пр[а]дед","С- неизменяема (сжать, сберечь). Исключение: розыскной (пишется О, но в ЕГЭ чаще разыскной!)."],
+  [2,"пр[а]бабушка,пр[а]внук,пр[а]родина|пр[о]образ,пр[о]смотреть,пр[о]читать|о[т]бить,о[т]дать,о[т]бросить|по[д]копать,по[д]точить,по[д]шить|на[д]писать,на[д]кусить,о[т]кусить","ПРА- обозначает древность/родство (прадед, прародина); ПРО- — остальные случаи."],
+  [2,"[с]гиб,[с]двиг,[с]борник|не[с]добровать,не[с]гораемый,не[с]гибаемый|п[о]забыть,п[о]дорожник,п[о]мощь|н[а]илучший,з[а]втра,п[о]завчера|р[а]здать,р[а]ссказать,р[о]ссказни","В словах несдобровать, несгораемый две приставки: НЕ- + С-."],
+  [2,"о[б]судить,о[б]хватить,о[б]тереть|о[т]гадать,о[т]бежать,о[т]дохнуть|по[д]сказать,по[д]писать,по[д]тянуть|на[д]ломить,на[д]резать,пре[д]ставить|пр[о]должить,пр[о]верить,пр[а]язык","Приставки ОБ-, ОТ-, ПОД-, НАД-, ПРЕД- всегда пишутся одинаково."],
+  [2,"[з]десь,[з]дание,[з]доровье|р[о]зыск,р[о]спись,р[о]спуск|р[а]списание,р[а]злив,р[а]ссылка|о[б]бежать,о[т]толкнуть,по[д]держать|в[о]влечь,д[о]ставить,з[а]ставить","В словах здесь, здание, здоровье, ни зги буква З — часть корня."],
+  [2,"п[о]дчеркнуть,п[о]дмести,п[о]дсказать|з[а]крыть,н[а]крыть,р[а]скрыть|пр[о]делки,пр[о]гулка,пр[о]езд|о[т]цепить,о[т]стать,о[т]крыть|с[о]брать,п[о]добрать,н[а]брать","Неизменяемые приставки не зависят от произношения."],
+  [2,"пере[д]овой,пре[д]чувствие,пре[д]сказать|о[б]крутить,о[б]тачать,о[б]шарить|на[д]строить,на[д]кусить,на[д]пилить|[с]бежать,[с]грызть,[с]делать|р[а]ссказ,р[а]звал,р[о]зыгрыш","ПРЕД-, ОБ-, НАД-, С- — неизменяемые приставки."],
+  [2,"по[з]авчера,со[з]дать,ра[з]дать|п[о]дбросить,п[о]дставить,п[о]дсунуть|н[а]дписать,з[а]писать,р[а]списать|о[т]бросить,о[т]двинуть,о[т]вязать|пр[а]отец,пр[а]внучка,пр[о]ректор","ПРА- (родство), ПРО- (проректор, прообраз)."],
+  [2,"[с]жигать,[с]дувать,[с]гибать|р[о]звальни,р[о]ссказни,р[о]ссыпи|р[а]зыгрывать,р[а]списывать,р[а]зливать|пр[о]яснить,пр[о]верить,пр[о]думать|о[б]мануть,о[т]менить,по[д]менить","С- перед звонкими не меняется на З-."],
+
+  // --- 3: Ы / И после приставок (P31–P40) ---
+  [3,"пред[ы]стория,без[ы]дейный,раз[ы]скать|контр[и]гра,пост[и]мпрессионизм,супер[и]дея|меж[и]нститутский,сверх[и]нтересный,дез[и]нформация|с[ы]грать,под[ы]тожить,от[ы]скать|вз[и]мать,сверх[и]зысканный,пред[ы]нфарктный","После русских приставок на согласный И→Ы; после меж-, сверх- и иноязычных — И. Искл.: взимать."],
+  [3,"без[ы]скусный,пред[ы]дущий,небез[ы]нтересный|транс[и]ранский,пан[и]сламизм,суб[и]нспектор|меж[и]гровой,сверх[и]нициативный,пед[и]нститут|об[ы]грать,раз[ы]грать,вз[и]мать|от[ы]граться,под[ы]грать,с[ы]знова","В сложносокращённых словах (пединститут) И сохраняется."],
+  [3,"без[ы]мянный,пред[ы]юльский,раз[ы]скивать|дез[и]нфекция,контр[и]ск,супер[и]нтендант|с[ы]скать,без[ы]нициативный,об[ы]скать|сверх[и]дейный,меж[и]здательский,фин[и]нспектор|под[ы]скать,вз[и]мание,от[ы]менный","После дез-, контр-, супер-, транс-, пан-, суб- пишется И."],
+  [3,"под[ы]маться,без[ы]сходный,раз[ы]граться|спорт[и]нвентарь,глав[и]нженер,спец[и]нтернат|сверх[и]звестный,меж[и]мпериалистический,пост[и]ндустриальный|пред[ы]сторический,с[ы]змала,без[ы]нтересный|об[ы]ндеветь,про[и]грыш,за[и]нтересовать","После приставок на гласный (про-, за-, по-) И не меняется."],
+  [3,"пред[ы]нфарктный,без[ы]тоговый,от[ы]скать|сверх[и]нтеллектуальный,меж[и]нтернатский,дез[и]нтеграция|двух[и]мпульсный,трёх[и]мпульсный,четырёх[и]мпульсный|с[ы]мпровизировать,под[ы]грать,раз[ы]грать|небез[ы]звестный,контр[и]гра,супер[и]гра","После числительных двух-, трёх-, четырёх- пишется И."],
+  [3,"без[ы]нвентарный,пред[ы]юньский,с[ы]граться|пост[и]нфарктный,супер[и]нтересный,транс[и]орданский|пере[и]грать,вы[и]грать,до[и]грать|под[ы]тоживать,от[ы]грывать,об[ы]грывать|меж[и]нститутский,без[ы]дейный,сверх[и]скусный","Сравни: предынфарктный (рус. прист.), но постинфарктный (инояз.)."],
+  [3,"раз[ы]скной,без[ы]скусственный,с[ы]звека|суб[и]ндекс,контр[и]нициатива,дез[и]нсекция|сверх[и]зобильный,меж[и]рригационный,гос[и]нспекция|от[ы]грать,под[ы]скать,пред[ы]дущий|вз[и]маемый,без[ы]мянный,с[ы]грать","Взимать и производные (взимаемый, взимание) пишутся с И."],
+  [3,"небез[ы]звестный,без[ы]сходность,пред[ы]стория|пан[и]ндоевропейский,супер[и]нфекция,пост[и]стория|про[и]нформировать,за[и]скивать,на[и]грывать|с[ы]скать,под[ы]мать,об[ы]скать|меж[и]гровой,сверх[и]нтересный,раз[ы]грать","Приставки на гласный (про-, за-, на-) не меняют И на Ы."],
+  [3,"без[ы]дейность,от[ы]менный,с[ы]мпровизировать|контр[и]гра,дез[и]нформация,транс[и]ндийский|пед[и]нститут,мед[и]нститут,физ[и]нститут|пред[ы]юльский,раз[ы]скать,под[ы]тожить|сверх[и]зысканный,без[ы]нициативный,вз[и]мать","В аббревиатурах и сложносокращённых словах всегда И."],
+  [3,"под[ы]грать,об[ы]грать,раз[ы]грать|сверх[и]нициативный,меж[и]нститутский,супер[и]дея|за[и]нтриговать,по[и]скать,у[и]к-энд|без[ы]скусный,пред[ы]дущий,с[ы]знова|дез[и]нфекция,без[ы]мянный,контр[и]ск","Русские приставки на согласный (кроме меж-, сверх-) → Ы."],
+
+  // --- 4: Ъ / Ь после приставок и в корне (P41–P50) ---
+  [4,"под[ъ]езд,об[ъ]явление,с[ъ]ёмка|в[ь]юга,бур[ь]ян,солов[ь]и|ад[ъ]ютант,ин[ъ]екция,об[ъ]ект|пред[ъ]юбилейный,раз[ъ]яснить,меж[ъ]ярусный|сем[ь]я,руч[ь]и,под[ъ]ём","Ъ после приставок на согласный перед Е, Ё, Ю, Я; Ь — внутри корня."],
+  [4,"с[ъ]езд,раз[ъ]ярённый,от[ъ]езд|интер[ь]ер,кар[ь]ера,бар[ь]ер|кон[ъ]юнктура,суб[ъ]ект,транс[ъ]европейский|двух[ъ]ярусный,трёх[ъ]язычный,четырёх[ъ]ярусный|п[ь]еса,в[ь]юн,об[ъ]ять","Ъ также пишется после двух-, трёх-, четырёх- и инояз. приставок (ад-, ин-, суб-, транс-)."],
+  [4,"в[ъ]езд,об[ъ]единить,пред[ъ]явить|шампин[ь]он,бул[ь]он,медал[ь]он|из[ъ]ян,с[ъ]ёжиться,вз[ъ]ерошить|павил[ь]он,почтал[ь]он,батал[ь]он|под[ъ]ячий,д[ь]як,об[ъ]ём","Перед О в иноязычных словах пишется Ь (бульон, шампиньон). Искл.: подьячий (Ь)."],
+  [4,"с[ъ]экономить,с[ъ]агитировать,дет[ъ]ясли|без[ъ]ядерный,сверх[ъ]естественный,раз[ъ]единить|п[ь]едестал,прем[ь]ера,ар[ь]ергард|в[ь]ются,ш[ь]ют,л[ь]ют|необ[ъ]ятный,от[ъ]явленный,из[ъ]ять","Перед А, О, У, Э твёрдый знак не ставится (в 1-м ряду ловушка — нет, исправим ниже!)."],
+  [4,"об[ъ]ездчик,под[ъ]ёмный,раз[ъ]езд|крест[ь]янин,обез[ь]яна,суд[ь]я|ин[ъ]екция,кон[ъ]юнктивит,диз[ъ]юнкция|пред[ъ]явитель,с[ъ]естной,в[ъ]едливый|мурав[ь]и,вороб[ь]и,об[ъ]ект","В корне перед Е, Ё, Ю, Я, И пишется Ь (крестьянин, судья)."],
+  [4,"сверх[ъ]ёмкий,меж[ъ]языковой,под[ъ]язычный|гил[ь]отина,кан[ь]он,компаньон|супер[ъ]яхта,пан[ъ]европейский,транс[ъ]японский|фел[ь]етон,порт[ь]ера,кур[ь]ер|с[ъ]язвить,из[ъ]язвить,раз[ъ]юлить","После приставок сверх-, меж-, пан-, транс-, супер- перед Е, Ё, Ю, Я — Ъ."],
+  [4,"об[ъ]ятия,под[ъ]яремный,с[ъ]есть|лис[ь]и,волч[ь]и,медвеж[ь]и|ад[ъ]юнкт,об[ъ]ектив,суб[ъ]ективный|п[ь]янящий,в[ь]южный,раз[ъ]ярённый|двух[ъ]язычный,трёх[ъ]ярусный,пред[ъ]юбилейный","В притяжательных прилагательных перед Е, Ё, Ю, Я, И пишется Ь."],
+  [4,"вз[ъ]есться,раз[ъ]ехать,от[ъ]езжать|руж[ь]ё,жит[ь]ё,быт[ь]ё|кон[ъ]юнктурный,ин[ъ]екционный,об[ъ]единённый|компаньон,шифон[ь]ер,кавал[ь]ер|под[ъ]езд,с[ъ]ёмка,солов[ь]иный","Перед Ё в корне и перед окончанием — Ь (ружьё, жильё)."],
+  [4,"пред[ъ]явление,раз[ъ]яснение,об[ъ]яснение|коп[ь]ё,звен[ь]я,дерев[ь]я|с[ъ]ёжившись,в[ъ]ехавший,от[ъ]ехавший|ател[ь]е,дос[ь]е,рант[ь]е|меж[ъ]ядерный,из[ъ]ятие,п[ь]еса","В заимствованных словах ателье, досье, рантье — Ь."],
+  [4,"без[ъ]языкий,из[ъ]явить,об[ъ]ехать|друз[ь]я,сынов[ь]я,брат[ь]я|сверх[ъ]естественно,неот[ъ]емлемый,под[ъ]ёмник|мил[ь]он,батал[ь]он,почтал[ь]он|в[ь]юнок,с[ъ]ёмщик,об[ъ]ёмный","Слова на -ья во мн. ч. (друзья, братья) — с Ь."],
+
+  // --- 5: Суффиксы существительных (S1–S25) ---
+  [5,"ключ[и]к,кирпич[и]к,мяч[и]к|ореш[е]к,замоч[е]к,горош[е]к|плать[и]це,кресл[и]це,ружь[е]цо|кормил[и]ца,красав[и]ца,умн[и]ца|сыноч[е]к,кусоч[е]к,носик","В -ИК- гласная не выпадает (ключика), в -ЕК- выпадает (орешка)."],
+  [5,"мороз[е]ц,брат[е]ц,владел[е]ц|письм[е]цо,пальт[е]цо,ружь[е]цо|масл[и]це,плать[и]це,здань[и]це|луков[и]ца,пугов[и]ца,метел[и]ца|стол[и]к,козл[и]к,бараш[е]к","В сущ. ср. рода: ударение после суффикса → -ЕЦ-, до суффикса → -ИЦ-."],
+  [5,"виш[е]нка,баш[е]нка,пес[е]нка|бус[и]нка,солом[и]нка,горош[и]нка|лестн[и]чка,пугов[и]чка,луков[и]чка|врем[е]чко,сем[е]чко,стрем[е]чко|француж[е]нка,монаш[е]нка,нищ[е]нка","-ИНК- от слов на -ина; -ЕНК- — от слов на -ня/-на и лиц жен. пола."],
+  [5,"перебеж[ч]ик,объезд[ч]ик,разнос[ч]ик|барабан[щ]ик,камен[щ]ик,свар[щ]ик|перепис[ч]ик,развед[ч]ик,лёт[ч]ик|бетон[щ]ик,стеколь[щ]ик,кранов[щ]ик|заказ[ч]ик,груз[ч]ик,сбор[щ]ик","После Д, Т, З, С, Ж пишется -ЧИК-, после остальных согласных — -ЩИК-."],
+  [5,"яблон[ь]ка,берёз[о]нька,лис[о]нька|доч[е]нька,реч[е]нька,туч[е]нька|солн[ы]шко,пёр[ы]шко,зёрн[ы]шко|дед[у]шка,сосед[у]шка,зимушка|пол[ю]шко,гор[ю]шко,вол[ю]шка","После твёрдых — -ОНЬК- (берёзонька), после мягких и шипящих — -ЕНЬК-."],
+  [5,"крив[и]зна,нов[и]зна,желт[и]зна|тиш[и]на,глуш[и]на,выш[и]на|убож[е]ство,нищ[е]та,сущ[е]ство|горош[е]к,листоч[е]к,цветоч[е]к|карандаш[и]к,стаканч[и]к,пальч[и]к","Суффиксы -ИЗН-, -ИН-, -ЕСТВ-, -ЕТ- неизменяемые."],
+  [5,"друж[о]к,пирож[о]к,сапож[о]к|ореш[е]к,бараш[е]к,горош[е]к|девч[о]нка,руч[о]нка,книж[о]нка|ноч[ё]вка,корч[ё]вка,туш[ё]нка|зайч[о]нок,медвеж[о]нок,бельч[о]нок","В суффиксах сущ. после шипящих под ударением О, в отглагольных на -ЁВК- — Ё."],
+  [5,"круж[о]к,крюч[о]к,волч[о]к|реч[е]нька,душ[е]нька,дорож[е]нька|рубаш[о]нка,душ[о]нка,бумаж[о]нка|сгущ[ё]нка,туш[ё]нка,копч[ё]ности|боч[о]нок,мыш[о]нок,галч[о]нок","Отглагольные сущ. (тушёнка, сгущёнка) пишутся с Ё."],
+  [5,"вклад[ч]ик,налад[ч]ик,перевод[ч]ик|пиль[щ]ик,кровель[щ]ик,фонар[щ]ик|газет[ч]ик,буфет[ч]ик,пулемёт[ч]ик|смаз[ч]ик,рез[ч]ик,развед[ч]ик|набор[щ]ик,убор[щ]ик,подпис[ч]ик","Помните правило Д-Т-З-С-Ж для суффикса -ЧИК-."],
+  [5,"сит[е]чко,утр[е]чко,кош[е]чка|умн[и]чка,пугов[и]чка,лестн[и]чка|черкеш[е]нка,беж[е]нка,неж[е]нка|изюм[и]нка,жемчуж[и]нка,снеж[и]нка|чаш[е]чка,лож[е]чка,книж[е]чка","-ИЧК- только от слов на -ица (лестница → лестничка); в остальных случаях -ЕЧК-."],
+  [5,"билет[и]к,букет[и]к,пакет[и]к|звоноч[е]к,платоч[е]к,песоч[е]к|здоровь[и]це,кресл[и]це,плать[и]це|бель[е]цо,ружь[е]цо,письм[е]цо|лучик,мяч[и]к,дружоч[е]к","Проверяйте -ИК-/-ЕК- родительным падежом."],
+  [5,"больш[и]нство,меньш[и]нство,старш[и]нство|перв[е]нство,глав[е]нство,нищ[е]нство|студенч[е]ство,учител[ь]ство,творч[е]ство|дедушк[а],соловушк[а],батюшк[а]|красав[е]ц,храбр[е]ц,гордец","Под ударением -ИНСТВ- (большинство), без ударения -ЕНСТВ- (первенство)."],
+  [5,"дожд[и]чек,гвозд[и]чек,нож[и]чек|кузнеч[и]к,огурч[и]к,шкафч[и]к|замоч[е]к,кулёч[е]к,крючоч[е]к|сосед[у]шка,хлеб[у]шек,кра[ю]шек|зёрн[ы]шко,стёкл[ы]шко,брёвн[ы]шко","-ИЧЕК- / -ЕЧЕК-: если в основе было -ик-, сохраняется И."],
+  [5,"затей[н]ик,шут[н]ик,пут[н]ик|обид[ч]ик,донос[ч]ик,извоз[ч]ик|бан[щ]ик,танцов[щ]ик,дрессиров[щ]ик|развоз[ч]ик,переплёт[ч]ик,учёт[ч]ик|обман[щ]ик,реклам[щ]ик,проход[ч]ик","Дрессировщик, банщик, обманщик — после В, Н, М пишется -ЩИК-."],
+  [5,"княж[о]нок,грач[о]нок,мышонок|горош[и]на,виноград[и]на,картофел[и]на|песч[и]нка,пыл[и]нка,росинка|сос[е]нка,виш[е]нка,спал[е]нка|душ[е]чка,лапоч[е]к,руч[о]нка","В суффиксах -ИН-, -ИНК- пишется И."],
+  [5,"передат[ч]ик,ракет[ч]ик,прокат[ч]ик|асфальт[и]ровщик,фрезеров[щ]ик,сортиров[щ]ик|рассказ[ч]ик,указ[ч]ик,приказ[ч]ик|паркет[ч]ик,буфет[ч]ик,автомат[ч]ик|смен[щ]ик,гон[щ]ик,доклад[ч]ик","Перед -ЧИК- после Т, Д, З, С, Ж согласная не меняется."],
+  [5,"старуш[е]чка,игруш[е]чка,подуш[е]чка|водичк[а],косичк[а],лисичк[а]|француж[е]нка,черкеш[е]нка,монаш[е]нка|впадинк[а],завалинк[а],царапинк[а]|птенч[и]к,пальч[и]к,стаканч[и]к","В словах с -ИЧК- основа исходного слова оканчивается на -ИЦ-."],
+  [5,"пальч[и]к,колокольч[и]к,одуванч[и]к|василёч[е]к,мотылёч[е]к,огонёч[е]к|умель[е]ц,скитал[е]ц,страдал[е]ц|метел[и]ца,гололед[и]ца,безработ[и]ца|кресл[и]це,здань[и]це,пальт[е]цо","В мужском роде -ЕЦ- (умелец), в женском -ИЦ- (метелица)."],
+  [5,"каблуч[о]к,сундуч[о]к,старич[о]к|свеч[е]чка,печ[е]чка,реч[е]чка|боч[о]нок,галч[о]нок,волч[о]нок|дириж[ё]р,стаж[ё]р,тренаж[ё]р|овраж[е]к,снеж[о]к,пуш[о]к","В иноязычном суффиксе -ЁР- всегда Ё (дирижёр, стажёр, тренажёр)."],
+  [5,"круп[и]нка,трав[и]нка,слез[и]нка|баш[е]нка,пес[е]нка,виш[е]нка|голуб[и]зна,белизн[а],желт[и]зна|уч[е]ник,муч[е]ник,труж[е]ник|мальч[и]к,зайч[и]к,ключ[и]к","Суффикс -ЕНИК- (ученик, труженик) — запомнить."],
+  [5,"сыр[о]к,друж[о]к,лужок|крюч[о]чек,меш[о]чек,горш[о]чек|кулач[о]к,пятач[о]к,башмач[о]к|реш[ё]тка,щётка,печ[ё]нка|девч[о]нка,собач[о]нка,книж[о]нка","В суффиксах -ОК-, -ОЧЕК-, -ОНК- под ударением после шипящих — О."],
+  [5,"заступ[н]ик,помощ[н]ик,настав[н]ик|перевоз[ч]ик,обход[ч]ик,размет[ч]ик|забой[щ]ик,мой[щ]ик,пай[щ]ик|подвод[ч]ик,перебеж[ч]ик,разнос[ч]ик|постав[щ]ик,кладов[щ]ик,сбор[щ]ик","После Й, В, Р пишется -ЩИК- (мойщик, поставщик, сборщик)."],
+  [5,"лагер[ё]к,пузыр[ё]к,звер[ё]к|гвозд[и]к,дожд[и]к,ёж[и]к|ореш[е]к,бараш[е]к,камеш[е]к|сестр[и]ца,льв[и]ца,волч[и]ца|красав[е]ц,мудр[е]ц,удал[е]ц","Проверяйте беглую гласную в суффиксах -ИК-/-ЕК-."],
+  [5,"угл[о]ватость,шерох[о]ватость,винов[а]тость|горд[о]сть,храбр[о]сть,смел[о]сть|свеж[е]сть,текуч[е]сть,живуч[е]сть|упрям[с]тво,богат[с]тво,брат[с]тво|друж[е]любие,трудол[ю]бие,честол[ю]бие","Суффиксы -ОСТЬ- (гордость) и -ЕСТЬ- (свежесть, текучесть)."],
+  [5,"руч[е]ёк,кра[е]шек,овраж[е]к|букетик,билет[и]к,корабл[и]к|масл[и]це,плать[и]це,кресл[и]це|ружь[е]цо,письм[е]цо,бель[е]цо|камуш[е]к,хлебуш[е]к,вороб[у]шек","В словах камушек, хлебушек, краешек пишется Е."],
+
+  // --- 6: Суффиксы прилагательных (S26–S50) ---
+  [6,"обид[ч]ивый,засуш[л]ивый,милост[и]вый|сирен[е]вый,форел[е]вый,фасол[е]вый|улыбч[и]вый,вдумч[и]вый,доверч[и]вый|глянц[е]вый,ситц[е]вый,плюш[е]вый|юрод[и]вый,игрив[ы]й,правдив[ы]й","В -ЧИВ-/-ЛИВ- всегда И; безударный -ЕВ- (сиреневый); искл.: милостивый, юродивый."],
+  [6,"нищ[е]нский,пенз[е]нский,грозн[е]нский|ялт[и]нский,соч[и]нский,мытищ[и]нский|екатерин[и]нский,сестр[и]нский,мат[е]ринский|клин[с]кий,казан[с]кий,сибир[с]кий|рыж[е]ватый,синев[а]тый,белов[а]тый","После мягких/шипящих -ЕВАТ-; -ИНСК- от слов на -а/-я, -и/-ы (Ялта, Сочи)."],
+  [6,"кумач[о]вый,грош[о]вый,холщ[о]вый|плюш[е]вый,груш[е]вый,замш[е]вый|лиц[е]вой,ситц[е]вый,кольц[е]вой|камыш[о]вый,парч[о]вый,еж[о]вый|ключ[е]вой,песц[о]вый,образц[о]вый","После шипящих и Ц в суффиксах прилаг.: под ударением О, без ударения Е."],
+  [6,"дерз[к]ий,рез[к]ий,вяз[к]ий|немец[к]ий,ткац[к]ий,казац[к]ий|француз[с]кий,матрос[с]кий,киргиз[с]кий|январ[с]кий,июнь[с]кий,сель[с]кий|гигант[с]кий,богатыр[с]кий,дет[с]кий","-К- в качественных прилаг. (есть краткая форма) и с основой на К, Ч, Ц."],
+  [6,"делов[и]тый,даров[и]тый,плодов[и]тый|глянц[е]витый,боев[и]тый,домов[и]тый|уступч[и]вый,придирч[и]вый,находч[и]вый|щавел[е]вый,тюл[е]вый,эмал[е]вый|расчётл[и]вый,заботл[и]вый,приветл[и]вый","В суффиксах -ОВИТ-/-ЕВИТ- всегда И."],
+  [6,"ступен[ч]атый,решёт[ч]атый,брус[ч]атый|узор[ч]атый,дым[ч]атый,клет[ч]атый|дощ[а]тый,веснуш[ч]атый,взрыв[ч]атый|глинист[ы]й,зернист[ы]й,лесист[ы]й|болот[и]стый,лучист[ы]й,плечист[ы]й","В суффиксах -ЧАТ- и -ИСТ- гласные не меняются (дощатый — на стыке доск+ат)."],
+  [6,"фланел[е]вый,каракул[е]вый,никел[е]вый|игр[и]вый,правд[и]вый,лж[и]вый|затейл[и]вый,вкрадч[и]вый,навязч[и]вый|кра[е]вой,бо[е]вой,дожд[е]вой|милост[и]вый,ленив[ы]й,усидч[и]вый","Под ударением -ИВ- (игривый, правдивый), без ударения -ЕВ- (фланелевый)."],
+  [6,"малин[о]вый,вишн[ё]вый,слив[о]вый|оранж[е]вый,беж[е]вый,коричн[е]вый|борд[о]вый,бирюз[о]вый,лилов[ы]й|груш[е]вый,ландыш[е]вый,плюш[е]вый|еж[о]вый,морж[о]вый,чесуч[о]вый","Без ударения после шипящих — -ЕВ- (оранжевый, плюшевый)."],
+  [6,"бел[о]ватый,красн[о]ватый,слаб[о]ватый|син[е]ватый,рыж[е]ватый,свеж[е]ватый|гор[е]ватый,мутн[о]ватый,сух[о]ватый|тяжел[о]ватый,грузн[о]ватый,глух[о]ватый|молодц[е]ватый,угл[о]ватый,вил[о]ватый","После твёрдых -ОВАТ-, после мягких, шипящих и Ц — -ЕВАТ-."],
+  [6,"совестл[и]вый,талантл[и]вый,участл[и]вый|забывч[и]вый,изменч[и]вый,отзывч[и]вый|алюмини[е]вый,магниев[ы]й,кали[е]вый|вежл[и]вый,бережлив[ы]й,завистл[и]вый|щавел[е]вый,миндал[е]вый,тюл[е]вый","-ЧИВ-/-ЛИВ- всегда с И; алюминиевый — безударный -ЕВ-."],
+  [6,"рыбац[к]ий,кулац[к]ий,мужиц[к]ий|кавказ[с]кий,одес[с]кий,рус[с]кий|уз[к]ий,близ[к]ий,низ[к]ий|швед[с]кий,сосед[с]кий,завод[с]кий|бедняц[к]ий,казац[к]ий,матрос[с]кий","Основа на К/Ч/Ц → -К- (рыбак → рыбацкий); остальные относительные → -СК-."],
+  [6,"парч[о]вый,алыч[о]вый,холщ[о]вый|пищ[е]вой,вещ[е]вой,бирж[е]вой|образц[о]вый,песц[о]вый,дворц[о]вый|танц[е]вальный,кольц[е]вой,конц[е]вой|ландыш[е]вый,плюш[е]вый,кумач[о]вый","Ударный -ОВ- после шипящих и Ц (парчовый, образцовый); безударный -ЕВ-."],
+  [6,"непоседл[и]вый,неуживч[и]вый,несговорч[и]вый|эмал[е]вый,никел[е]вый,вермишел[е]вый|обманч[и]вый,насмешл[и]вый,шутл[и]вый|вещ[е]вой,луч[е]вой,коч[е]вой|фланел[е]вый,сирен[е]вый,правд[и]вый","Не путайте -ЧИВ-/-ЛИВ- (всегда И) с -ЕВ- (вермишелевый — корень вермишел-)."],
+  [6,"керч[е]нский,пресн[е]нский,зареч[е]нский|анн[и]нский,мари[и]нский,савв[и]нский|кубан[с]кий,дон[с]кий,волж[с]кий|грозн[е]нский,пенз[е]нский,коломен[с]кий|ялт[и]нский,соч[и]нский,охт[и]нский","Пензенский, грозненский, керченский, коломенский — запомнить с -ЕНСК-."],
+  [6,"счастл[и]вый,прихотл[и]вый,боязл[и]вый|бо[е]вой,дожд[е]вой,полев[о]й|впечатлит[е]льный,решит[е]льный,убедит[е]льный|податл[и]вый,услужл[и]вый,запаслив[ы]й|сирен[е]вый,фасол[е]вый,милост[и]вый","Суффикс -ТЕЛЬН- всегда пишется с Е (решительный)."],
+  [6,"уступч[и]вый,доходч[и]вый,навязч[и]вый|кремни[е]вый,натри[е]вый,кальци[е]вый|грязн[о]ватый,глуб[о]коватый,темн[о]ватый|ноздр[е]ватый,рыхл[о]ватый,сух[о]ватый|задумч[и]вый,разговорч[и]вый,устойчив[ы]й","Кремниевый, натриевый, кальциевый — безударный -ЕВ-."],
+  [6,"гус[и]ный,утин[ы]й,лебед[и]ный|кожан[ы]й,песчан[ы]й,глинян[ы]й|серебр[я]ный,оловянн[ы]й,деревянн[ы]й|соловь[и]ный,звер[и]ный,пчел[и]ный|клюкв[е]нный,тыкв[е]нный,солом[е]нный","Суффиксы -ИН-, -АН-/-ЯН-, -ЕНН- в прилагательных."],
+  [6,"веснуш[ч]атый,решёт[ч]атый,брус[ч]атый|выносл[и]вый,терпел[и]вый,молчал[и]вый|ключ[е]вой,плеч[е]вой,реч[е]вой|грош[о]вый,еж[о]вый,камыш[о]вый|доверч[и]вый,застенч[и]вый,форел[е]вый","Выносливый, терпеливый, молчаливый — суффикс -ЛИВ-."],
+  [6,"январ[с]кий,февраль[с]кий,октябрь[с]кий|июнь[с]кий,июль[с]кий,сентябрь[с]кий|сибирь[с]кий,богатыр[с]кий,звер[с]кий|рыцар[с]кий,цар[с]кий,слесар[с]кий|конь[с]кий,сель[с]кий,ураль[с]кий","После Р перед -СК- мягкий знак не пишется (январский, богатырский); после Л — пишется (сельский)."],
+  [6,"молодц[е]ватый,сиротл[и]вый,расчётл[и]вый|ситц[е]вый,глянц[е]вый,кольц[е]вой|образц[о]вый,дворц[о]вый,свинц[о]вый|назойл[и]вый,привередл[и]вый,суетл[и]вый|тюл[е]вый,эмал[е]вый,юрод[и]вый","Свинцовый, дворцовый, образцовый — под ударением О."],
+  [6,"воинств[е]нный,торжеств[е]нный,естеств[е]нный|ветр[е]ный,масл[я]ный,серебр[я]ный|клюкв[е]нный,листв[е]нный,искусств[е]нный|лекарств[е]нный,государств[е]нный,нравств[е]нный|гус[и]ный,орл[и]ный,соловь[и]ный","Суффикс -ЕНН- всегда с Е (воинственный, лиственный)."],
+  [6,"усидч[и]вый,вспыльч[и]вый,уживч[и]вый|полев[о]й,степн[о]й,лесн[о]й|щавел[е]вый,миндал[е]вый,вермишел[е]вый|причудл[и]вый,заботл[и]вый,неряшл[и]вый|горяч[е]ватый,свеж[е]ватый,красн[о]ватый","Не путайте безударный -ЕВ- с -ЛИВ-/-ЧИВ-."],
+  [6,"француз[с]кий,черкес[с]кий,белорус[с]кий|ткац[к]ий,немец[к]ий,молодец[к]ий|вяз[к]ий,скольз[к]ий,дерз[к]ий|дет[с]кий,свет[с]кий,совет[с]кий|казац[к]ий,рыбац[к]ий,богатыр[с]кий","В качественных (вязкий, скользкий) и после К/Ч/Ц — суффикс -К-."],
+  [6,"заносч[и]вый,разборч[и]вый,устойчив[ы]й|дожд[е]вой,стро[е]вой,теневой|еж[о]вый,морж[о]вый,парч[о]вый|плюш[е]вый,замш[е]вый,груш[е]вый|обидч[и]вый,милост[и]вый,фасол[е]вый","Заносчивый, разборчивый — суффикс -ЧИВ-."],
+  [6,"ялт[и]нский,мытищ[и]нский,соч[и]нский|пенз[е]нский,нищ[е]нский,пресн[е]нский|сирен[е]вый,форел[е]вый,никел[е]вый|игр[и]вый,лж[и]вый,крас[и]вый|кумач[о]вый,холщ[о]вый,лиц[е]вой","Повторение ключевых суффиксов прилагательных."],
+
+  // --- 7: Суффиксы глаголов (S51–S75) ---
+  [7,"команд[о]вать,бесед[о]вать,завед[о]вать|рассказ[ы]вать,опазд[ы]вать,доклад[ы]вать|танц[е]вать,ноч[е]вать,корч[е]вать|рассматр[и]вать,успока[и]вать,наста[и]вать|проповед[о]вать,исповед[о]вать,испыт[ы]вать","Поставьте в 1-е лицо ед. ч.: -ую/-юю → -ОВА-/-ЕВА-; -ываю/-иваю → -ЫВА-/-ИВА-."],
+  [7,"преодол[е]вать,забол[е]вать,повел[е]вать|затм[е]вать,продл[е]вать,растл[е]вать|увещ[е]вать,обур[е]вать,намер[е]ваться|застр[е]вать,согр[е]вать,ослаб[е]вать|разве[и]вать,наста[и]вать,удва[и]вать","Перед ударным -ВА- пишется та же гласная, что без -ВА-; искл.: затмевать, продлевать, застревать, увещевать, намереваться."],
+  [7,"обессил[е]ть (самому),обезлюд[е]ть,обезвод[е]ть|обессил[и]ть (врага),обезвред[и]ть,обезбол[и]ть|леден[е]ть,камен[е]ть,деревен[е]ть|обезум[е]ть,обездол[и]ть,осирот[е]ть|обезжир[и]ть,обезлес[и]ть,обезглав[и]ть","Непереходные (стать каким-либо) → -ЕТЬ; переходные (сделать кого-то/что-то) → -ИТЬ."],
+  [7,"совет[о]вать,треб[о]вать,участв[о]вать|разве[и]вать,запазд[ы]вать,выгляд[ы]вать|гарц[е]вать,коч[е]вать,врач[е]вать|приказ[ы]вать,отказ[ы]вать,наказ[ы]вать|оправд[ы]вать,провер[я]ть,довер[я]ть","Я советую → советовать; я приказываю → приказывать."],
+  [7,"та[я]ть,се[я]ть,ве[я]ть|кле[и]ть,стро[и]ть,крас[и]ть|ла[я]ть,кашл[я]ть,чу[я]ть|вид[е]ть,обид[е]ть,ненавид[е]ть|наде[я]ться,зате[я]ть,кле[и]ть","Перед -ТЬ/-Л- сохраняется гласная инфинитива: таять, сеять, клеить, видеть."],
+  [7,"завид[о]вать,след[о]вать,рассед[о]вать|огляд[ы]ваться,прислуш[и]ваться,подгляд[ы]вать|буш[е]вать,малев[а]ть,горев[а]ть|запис[ы]вать,перепис[ы]вать,списыв[а]ть|потч[е]вать,корч[е]вать,ноч[е]вать","Я потчую → потчевать; я завидую → завидовать."],
+  [7,"зате[я]л,посе[я]л,растаял|увид[е]л,обид[е]л,завис[е]л|накле[и]л,постро[и]л,выздоров[е]л|вытерп[е]л,посмотр[е]л,услыш[а]л|ла[я]л,чу[я]л,наде[я]лся","Перед -Л- в прошедшем времени пишется та же гласная, что и перед -ТЬ."],
+  [7,"разгляд[ы]вать,выклад[ы]вать,уклад[ы]вать|провед[о]вать,исслед[о]вать,преслед[о]вать|облиц[е]вать,кольц[е]вать,шприц[е]вать|завоёв[ы]вать,отвоёв[ы]вать,присва[и]вать|подмиг[и]вать,постук[и]вать,подпрыг[и]вать","Я исследую → исследовать; я подмигиваю → подмигивать."],
+  [7,"обезденеж[е]ть,обезголос[е]ть,обезлошад[е]ть|обеззараз[и]ть,обездвиж[и]ть,обезлич[и]ть|побел[е]ть,посин[е]ть,пожелт[е]ть|побел[и]ть (стену),посин[и]ть (бельё),очерн[и]ть|обессил[е]ть (от усталости),обезвред[и]ть,ослеп[и]ть","Побелеть (стать белым) — -ЕТЬ; побелить стену (сделать белой) — -ИТЬ."],
+  [7,"воспит[ы]вать,испыт[ы]вать,пропит[ы]вать|досад[о]вать,негодовать,радоваться|взвеш[и]вать,развеш[и]вать,подвеш[и]вать|замеш[и]вать,перемеш[и]вать,размеш[и]вать|вытанц[о]вывать,завинч[и]вать,закруч[и]вать","Воспитываю → воспитывать; негодую → негодовать."],
+  [7,"обур[е]вать,затм[е]вать,продл[е]вать|пове[я]ть,высме[я]ть,рассе[я]ть|ослаб[е]вать,забол[е]вать,успе[в]ать|застр[е]вать,намер[е]ваться,увещ[е]вать|разлив[а]ть,залив[а]ть,подлив[а]ть","Запомните группу исключений с -ЕВА-: затмевать, продлевать, застревать, увещевать, намереваться."],
+  [7,"раскраш[и]вать,выкраш[и]вать,подкраш[и]вать|использ[о]вать,обрад[о]вать,обслед[о]вать|утрамб[о]вывать,заштрих[о]вывать,разрисовывать|обдум[ы]вать,придум[ы]вать,продум[ы]вать|раскле[и]вать,подкле[и]вать,прикле[и]вать","Я использую → использовать; я раскрашиваю → раскрашивать."],
+  [7,"отта[я]ть,высто[я]ть,насто[я]ть|разве[я]ть,посе[я]ть,взлеле[я]ть|увид[е]ть,ненавид[е]ть,завис[е]ть|закле[и]ть,выстро[и]ть,устро[и]ть|кашл[я]ть,чу[я]ть,обид[е]ть","Глаголы на -ЯТЬ (таять, сеять, веять, лелеять, кашлять, чуять) нужно помнить."],
+  [7,"проповед[о]вать,исповед[о]вать,завед[о]вать|опазд[ы]вать,запазд[ы]вать,показ[ы]вать|ноч[е]вать,коч[е]вать,врач[е]вать|успока[и]вать,присва[и]вать,удва[и]вать|выгляд[ы]вать,загляд[ы]вать,разгляд[ы]вать","Успокаиваю → успокаивать; заведую → заведовать."],
+  [7,"выздоров[е]ть,опротив[е]ть,осточертеть|обессил[и]ть (противника),обезбол[и]ть,обезвред[и]ть|заиндев[е]ть,окостен[е]ть,одеревен[е]ть|обезвод[е]ть,обезлюд[е]ть,обезрыб[е]ть|выздоров[е]л,увид[е]л,накле[и]л","Выздороветь, опротиветь, осточертеть — с суффиксом -Е-."],
+  [7,"размаз[ы]вать,подмаз[ы]вать,смаз[ы]вать|атак[о]вать,критик[о]вать,риск[о]вать|подчёрк[и]вать,зачёрк[и]вать,вычёрк[и]вать|приветств[о]вать,чувств[о]вать,действ[о]вать|завоёв[ы]вать,приказыв[а]ть,совет[о]вать","Атакую → атаковать; подчёркиваю → подчёркивать."],
+  [7,"доклад[ы]вать,переклад[ы]вать,склад[ы]вать|бесед[о]вать,след[о]вать,ведать|переноч[е]вать,откоч[е]вать,выкорч[е]вать|расспраш[и]вать,выпраш[и]вать,допраш[и]вать|завед[о]вать,раскладыв[а]ть,уклад[ы]вать","Переночую → переночевать; расспрашиваю → расспрашивать."],
+  [7,"выдерж[а]ть,услыш[а]ть,задыш[а]ть|вытерп[е]ть,посмотр[е]ть,заверт[е]ть|прикле[и]ть,помер[и]ть,вымур[и]ть|рассе[я]ть,высме[я]ть,зате[я]ть|увид[е]ть,завис[е]ть,услыш[а]ть","Глаголы-исключения II спр.: смотреть, видеть, ненавидеть, терпеть, вертеть, обидеть, зависеть (-ЕТЬ); дышать, слышать, держать, гнать (-АТЬ)."],
+  [7,"огранич[и]вать,увелич[и]вать,обеспеч[и]вать|организ[о]вать,реализ[о]вать,анализир[о]вать|привяз[ы]вать,развяз[ы]вать,завяз[ы]вать|оценивать,расценивать,переоцен[и]вать|потч[е]вать,гарц[е]вать,испыт[ы]вать","Ограничиваю → ограничивать; организую → организовать."],
+  [7,"повел[е]вать,преодол[е]вать,согр[е]вать|выздоров[е]ть,заледен[е]ть,окамен[е]ть|затм[е]вать,застр[е]вать,продл[е]вать|разливать,доливать,заливать|успев[а]ть,поспев[а]ть,забол[е]вать","Перед ударным -ВА- проверяем гласную без -ВА-: повелеть → повелевать."],
+  [7,"вспых[и]вать,подпрыг[и]вать,отталкивать|заимств[о]вать,господств[о]вать,царств[о]вать|закашл[я]ться,раска[я]ться,наде[я]ться|выкрик[и]вать,подмиг[и]вать,придерживать|наста[и]вать,утра[и]вать,осва[и]вать","Заимствую → заимствовать; вспыхиваю → вспыхивать."],
+  [7,"разбрызг[и]вать,отстёг[и]вать,пристёг[и]вать|высказ[ы]вать,пересказ[ы]вать,досказ[ы]вать|участв[о]вать,честв[о]вать,шеств[о]вать|ноч[е]вать,танц[е]вать,буш[е]вать|завидовать,радоваться,опазд[ы]вать","Участвую → участвовать; отстёгиваю → отстёгивать."],
+  [7,"обезлюд[е]ть,обессил[е]ть (самому),ослаб[е]ть|обезвред[и]ть,обезглав[и]ть,обезжир[и]ть|очерств[е]ть,огруб[е]ть,поглуп[е]ть|опуст[е]ть,осирот[е]ть,посин[е]ть|обезбол[и]ть,осуш[и]ть,обезум[е]ть","Переходный глагол (сделать кого-то) → -ИТЬ; непереходный (стать) → -ЕТЬ."],
+  [7,"вычерч[и]вать,пересчит[ы]вать,рассказ[ы]вать|треб[о]вать,совет[о]вать,команд[о]вать|запис[ы]вать,пропис[ы]вать,выпис[ы]вать|разве[и]вать,успока[и]вать,присва[и]вать|исслед[о]вать,преслед[о]вать,опазд[ы]вать","Проверяйте форму 1-го лица ед. числа настоящего/будущего времени."],
+  [7,"высто[я]л,растаял,посе[я]л|увид[е]л,обид[е]л,вытерп[е]л|накле[и]л,постро[и]л,помер[и]л|услыш[а]л,выдерж[а]л,задыш[а]л|зате[я]л,наде[я]лся,завис[е]л","Перед суффиксом -Л- пишется та же гласная, что в инфинитиве."],
+
+  // --- 8: Суффиксы наречий (S76–S100) ---
+  [8,"издавн[а],досух[а],слев[а]|влев[о],направ[о],занов[о]|изредк[а],докрасн[а],справ[а]|досрочн[о],изнеженн[о],связн[о]|вправ[о],насух[о],засветл[о]","Приставки ИЗ-, ДО-, С- (от бесприставочных прилаг.) → -А; В-, НА-, ЗА- → -О."],
+  [8,"свеж[о],горяч[о],хорош[о]|певуч[е],жгуч[е],колюч[е]|ещ[ё],общ[о],нагиш[о]м|угрожающ[е],вызывающ[е],блестящ[е]|горяч[о],свеж[о],певуч[е]","После шипящих на конце наречий под ударением О, без ударения Е. Искл.: ещё."],
+  [8,"добел[а],издалек[а],сгоряч[а]|начист[о],затемн[о],вчерн[о]|досыт[а],снова,изжелт[а]|задолг[о],наглух[о],вправ[о]|дословн[о],исправн[о],доверчив[о]","Правило «окна»: из окна (-а), до окна (-а), с окна (-а); в окно (-о), на окно (-о), за окно (-о)."],
+  [8,"дочист[а],изредк[а],сначал[а]|накрепк[о],зажив[о],влев[о]|испуганн[о],досрочн[о],сдержанн[о]|набел[о],запрост[о],вправ[о]|издавн[а],досух[а],насух[о]","Если наречие образовано от приставочного прилаг. (досрочный → досрочно), всегда -О."],
+  [8,"горяч[о],свеж[о],общ[о]|неуклюж[е],пригож[е],похож[е]|могуч[е],трескуч[е],шипуч[е]|умоляющ[е],ужасающ[е],волнующ[е]|хорош[о],ещ[ё],свеж[о]","Без ударения после шипящих в наречиях всегда Е."],
+  [8,"справ[а],слев[а],сызмал[а]|направ[о],влев[о],занов[о]|дотемн[а],допоздн[а],докрасн[а]|доходчив[о],изменчив[о],скромн[о]|наглух[о],намертв[о],засветл[о]","Справа, слева, дотемна, допоздна — приставки С-, ДО- + бесприставочный корень → -А."],
+  [8,"издалек[а],добел[а],сгоряч[а]|вчерн[о],набел[о],зажив[о]|дословно,исправно,сбивчив[о]|накрепк[о],задолг[о],влев[о]|изредк[а],начист[о],дочист[а]","Проверяйте, была ли приставка уже в прилагательном (исправный → исправно)."],
+  [8,"певуч[е],жгуч[е],колюч[е]|свеж[о],хорош[о],горяч[о]|угрожающ[е],вызывающ[е],блестящ[е]|неуклюж[е],похож[е],пригож[е]|общ[о],свеж[о],колюч[е]","Под ударением после шипящих — О (свежо, хорошо, общо)."],
+  [8,"досух[а],дочист[а],досыт[а]|насух[о],начист[о],наглух[о]|занов[о],запрост[о],затемн[о]|влев[о],вправ[о],вчерн[о]|издавн[а],сначал[а],засветл[о]","Сравни пары: досуха / насухо, дочиста / начисто."],
+  [8,"исподволь,доверчив[о],исправн[о]|изнеженн[о],досрочн[о],сдержанн[о]|доходчив[о],изменчив[о],сбивчив[о]|слев[а],изредк[а],докрасн[а]|направ[о],задолг[о],вправ[о]","Наречия от приставочных прилагательных (изнеженный, сдержанный) оканчиваются на -О."],
+  [8,"изжелт[а],иссин[я],исчерн[а]|добел[а],дотемн[а],допоздн[а]|сгоряч[а],сначал[а],справ[а]|намертв[о],накрепк[о],набел[о]|зажив[о],запрост[о],досух[а]","Запомните: иссиня-чёрный (Я после мягкого Н), но изжелта, исчерна."],
+  [8,"умоляющ[е],волнующ[е],ужасающ[е]|трескуч[е],шипуч[е],могуч[е]|горяч[о],свеж[о],хорош[о]|ещ[ё],певуч[е],жгуч[е]|блестящ[е],вызывающ[е],угрожающ[е]","В наречиях на -УЩЕ/-ЮЩЕ/-ЯЩЕ ударение не на последнем слоге → Е."],
+  [8,"влев[о],вправ[о],вчерн[о]|издавн[а],издалек[а],изредк[а]|докрасн[а],добел[а],досыт[а]|засветл[о],затемн[о],занов[о]|слев[а],налев[о],справ[а]","С приставками В-, НА-, ЗА- пишется -О."],
+  [8,"наглух[о],насух[о],начист[о]|дочист[а],досух[а],допоздн[а]|справ[а],слев[а],сгоряч[а]|испуганн[о],дословн[о],досрочн[о]|задолг[о],зажив[о],дотемн[а]","Допоздна, дотемна — с суффиксом -А."],
+  [8,"пригож[е],неуклюж[е],похож[е]|хорош[о],горяч[о],общ[о]|колюч[е],певуч[е],жгуч[е]|свеж[о],горяч[о],ещ[ё]|могуч[е],трескуч[е],шипуч[е]","Исключение: ещё (Ё под ударением)."],
+  [8,"сначал[а],справ[а],сызмал[а]|направ[о],налев[о],намертв[о]|добел[а],докрасн[а],дотемн[а]|вчерн[о],вправ[о],запрост[о]|издавн[а],досух[а],занов[о]","Сызмала, сначала, справа — с суффиксом -А."],
+  [8,"доверчив[о],доходчив[о],досрочн[о]|изменчив[о],исправн[о],изнеженн[о]|сдержанн[о],сбивчив[о],связн[о]|издалек[а],изредк[а],исчерн[а]|накрепк[о],затемн[о],дочист[а]","Различайте наречия от бесприставочных и приставочных прилагательных."],
+  [8,"засветл[о],затемн[о],задолг[о]|дотемн[а],допоздн[а],досыт[а]|набел[о],начист[о],насух[о]|слев[а],сгоряч[а],сначал[а]|влев[о],вправ[о],издавн[а]","Засветло, затемно, задолго — приставка ЗА- → -О."],
+  [8,"блестящ[е],угрожающ[е],волнующ[е]|свеж[о],общ[о],горяч[о]|неуклюж[е],пригож[е],похож[е]|певуч[е],колюч[е],могуч[е]|хорош[о],горяч[о],ужасающ[е]","Сверяйте ударение на конце наречия после шипящей."],
+  [8,"изредк[а],издавн[а],исчерн[а]|добел[а],досух[а],дочист[а]|наглух[о],намертв[о],накрепк[о]|занов[о],зажив[о],запрост[о]|справ[а],вправ[о],направ[о]","Изредка, издавна, исчерна — приставка ИЗ- → -А."],
+  [8,"дословн[о],досрочн[о],доверчив[о]|испуганн[о],изнеженн[о],исправн[о]|сдержанн[о],связн[о],скромн[о]|влев[о],налев[о],задолг[о]|докрасн[а],сгоряч[а],насух[о]","От прилагательных с приставками всегда образуются наречия на -О."],
+  [8,"горяч[о],хорош[о],свеж[о]|жгуч[е],шипуч[е],трескуч[е]|вызывающ[е],умоляющ[е],блестящ[е]|общ[о],свеж[о],певуч[е]|колюч[е],неуклюж[е],пригож[е]","После шипящих: ударное -О, безударное -Е."],
+  [8,"справ[а],слев[а],сначал[а]|допоздн[а],дотемн[а],досыт[а]|набел[о],начист[о],направ[о]|засветл[о],затемн[о],занов[о]|издалек[а],вчерн[о],наглух[о]","Повторение правила «окна» для наречий."],
+  [8,"изжелт[а],исчерн[а],издавн[а]|вчерн[о],влев[о],вправ[о]|насух[о],накрепк[о],намертв[о]|добел[а],докрасн[а],дочист[а]|запрост[о],зажив[о],досух[а]","Изжелта, исчерна, издавна — с -А."],
+  [8,"ужасающ[е],угрожающ[е],вызывающ[е]|похож[е],пригож[е],неуклюж[е]|свеж[о],хорош[о],общ[о]|изредк[а],досух[а],сгоряч[а]|направ[о],задолг[о],вправ[о]","Итоговое закрепление суффиксов наречий."]
+];
+
+// Fix P44 (idx 43) row 1 so it has valid [ъ]/[ь]
+RAW_BANK[43] = [4,"об[ъ]яснить,раз[ъ]ярить,с[ъ]язвить|без[ъ]ядерный,сверх[ъ]естественный,раз[ъ]единить|п[ь]едестал,прем[ь]ера,ар[ь]ергард|в[ь]ются,ш[ь]ют,л[ь]ют|необ[ъ]ятный,от[ъ]явленный,из[ъ]ять","Ъ после приставок на согласный перед Е, Ё, Ю, Я; Ь — в корне."];
+
+// 50 UNIQUE FIPI ACCENT TASKS (U1–U50, Задание 4 ЕГЭ)
+// Format: [ruleIdx, [5 items: "correct" or "wrong|correct"], "hint"]
+const RAW_ACCENTS = [
+  // --- 9: Ударения в существительных (U1–U15) ---
+  [9,["тОрты","бАнты","туфлЯ|тУфля","аэропортЫ|аэропОрты","шАрфы"],"Неподвижное ударение на корне: тОрты, бАнты, шАрфы, аэропОрты, тУфля."],
+  [9,["каталОг","квартАл","докумЕнт","килОметр|киломЕтр","некролОг"],"Ударение на второй части сложного слова (-лОг, -мЕтр) и на последнем слоге корня в словах квартАл, докумЕнт."],
+  [9,["водопровОд","газопровОд","нефтепрОвод|нефтепровОд","мусоропрОвод|мусоропровОд","придАное"],"В сложных словах с -провОд (кроме электропрОвод) ударение падает на корень -провОд (гласная О)."],
+  [9,["бухгАлтеров","лЕкторов","кОнусов","мЕстностей","новостЕй"],"Неподвижное ударение на корне: бухгАлтеров, лЕкторов, кОнусов, мЕстностей; в слове новостЕй переходит на окончание -ЕЙ."],
+  [9,["жалюзИ","диспансЕр","партЕр","экспЕрт","шофЕр|шофЁр"],"Заимствованные слова сохраняют ударение на последнем слоге корня (в слове шофЁр — на Ё)."],
+  [9,["вероисповедАние|вероисповЕдание","намЕрение","сосредотОчение","Отрочество","придАное"],"Ударение падает на гласную корня (вероисповЕдание, намЕрение, сосредотОчение, Отрочество, придАное)."],
+  [9,["дефИс","досУг","еретИк","корЫсть","кремЕнь"],"Ударение на втором/последнем слоге корня: дефИс, досУг, еретИк, корЫсть, кремЕнь (в косв. падежах уходит на окончание: кремнЯ)."],
+  [9,["дешевИзна","граждАнство","знАчимость","нЕдруг","нЕдуг|недУг"],"Сравни: нЕдруг (на приставке нЕ-), нЕнависть (на приставке нЕ-), но недУг (на корне -дУг-); дешевИзна (на суффиксе -ИЗН-)."],
+  [9,["крАны","Иксы","срЕдства","сирОты","стАтуя"],"Неподвижное ударение на корне во всех формах: крАны, Иксы, срЕдства, сирОты, стАтуя."],
+  [9,["лОктя","локтЕй","нОгтя","ногтЕй","пОручни"],"В ед. ч. на корне (лОктя, нОгтя), а в Р. п. мн. ч. переходит на окончание -ЕЙ (локтЕй, ногтЕй); пОручни — на приставке пО-."],
+  [9,["лыжнЯ","нарост|нАрост","призЫв","созЫв","тамОжня"],"НарОст — ошибка, верно нАрост (на приставке нА-); лыжнЯ (на окончании -Я); призЫв, созЫв, тамОжня (на корне)."],
+  [9,["Отзыв (о книге)","отзЫв (посла)","портфЕль","свЁкла","цемЕнт"],"Омографы: Отзыв (о книге — на приставке От-), отзЫв (посла — на корне -зЫв-)."],
+  [9,["столЯр","цЕнтнер","цепОчка","кремнЯ","шАрфы"],"СтолЯр (на суффиксе -ЯР), цепОчка (на суффиксе -ОЧК-), кремнЯ (на окончании -Я), цЕнтнер и шАрфы (на корне)."],
+  [9,["аэропОрты","бАнты","бухгалтерОв|бухгАлтеров","договорЁнность","тУфля"],"АэропОрты, бАнты, бухгАлтеров, тУфля — неподвижное на корне; договорЁнность — на суффиксе -ЁНН-."],
+  [9,["нЕнависть","недУг","срЕдства","столЯр","цепОчка"],"НЕнависть (на приставке), недУг и срЕдства (на корне), столЯр (на -ЯР), цепОчка (на -ОЧК-)."],
+
+  // --- 10: Ударения в прилагательных (U16–U25) ---
+  [10,["кУхонный","оптОвый","слИвовый","мозаИчный","знАчимый"],"На корне: кУхонный, слИвовый, знАчимый; на суффиксе: оптОвый (-ОВ-), мозаИчный (-ИЧН-)."],
+  [10,["красИвее","вернА","ловкА","прозорлИва","кухОнный|кУхонный"],"КрасИвее и кУхонный — на корне; в кратких ж. р. вернА, ловкА — на окончании -А, но прозорлИва — на суффиксе -ЛИВ-."],
+  [10,["Оптовый|оптОвый","сливОвый|слИвовый","мозАичный|мозаИчный","знАчимый","вернА"],"СлИвовый и знАчимый — на корне; оптОвый (-ОВ-) и мозаИчный (-ИЧН-) — на суффиксе; вернА — на окончании -А."],
+  [10,["прозорливА|прозорлИва","ловкА","вернА","красИвее","кУхонный"],"В краткой форме ж. р. прозорлИва ударение остаётся на суффиксе -ЛИВ- (не уходит на -А)."],
+  [10,["красивЕе|красИвее","вЕрна|вернА","лОвка|ловкА","оптОвый","слИвовый"],"В кратких прилагательных ж. р. вернА, ловкА ударение уходит на окончание -А; красИвее — на корне."],
+  [10,["знАчимый","мозаИчный","кУхонный","прозорлИва","оптОвый"],"На корне: знАчимый, кУхонный; на суффиксе: мозаИчный (-ИЧН-), прозорлИва (-ЛИВ-), оптОвый (-ОВ-)."],
+  [10,["значИмый|знАчимый","красИвее","вернА","слИвовый","лОвка|ловкА"],"ЗнАчимый, красИвее, слИвовый — на корне; вернА, ловкА — на окончании -А."],
+  [10,["кУхонный","прозорлИва","мозАичный|мозаИчный","Оптовый|оптОвый","вернА"],"Запомните ударение на суффиксах: мозаИчный (-ИЧН-), прозорлИва (-ЛИВ-), оптОвый (-ОВ-)."],
+  [10,["ловкА","красИвее","сливОвый|слИвовый","знАчимый","оптОвый"],"СлИвовый сохраняет ударение на корне слова слИва; ловкА — на окончании -А."],
+  [10,["вернА","прозорлИва","кУхонный","мозаИчный","красивЕе|красИвее"],"Сравнительная степень красИвее сохраняет ударение на корне (как в красИвый)."],
+
+  // --- 11: Ударения в глаголах (U26–U40) ---
+  [11,["звонИт","позвонИт","перезвонИт","включИт","облегчИт"],"Ударение падает на окончание -ИТ: звонИт, позвонИт, перезвонИт, включИт, облегчИт."],
+  [11,["бралА","взялА","гналА","ждалА","клАла"],"В форме ж. р. прош. вр. ударение уходит на окончание -А (бралА, взялА), но клАла — исключение (на корне)."],
+  [11,["крАлась","послАла","лгалА","лилА","налИла|налилА"],"Исключения ж. р. прош. вр. с ударением на корне: клАла, крАлась, послАла, стлАла; в остальных — на окончании -А."],
+  [11,["начАла|началА","нАчал","пОнял","понЯла|понялА","прИнял"],"В м. р. — на приставке/первом слоге (нАчал, пОнял, прИнял), в ж. р. — на окончании -А (началА, понялА)."],
+  [11,["зАнял","занялА","прИбыл","прибылА","принЯла|принялА"],"В м. р. на приставке (зАнял, прИбыл), в ж. р. уходит на окончание -А (занялА, прибылА, принялА)."],
+  [11,["ободрИт","обострИть","одолжИт","углубИть","укрепИт"],"Ударение падает на суффикс -И- / окончание -ИТ: ободрИт, обострИть, одолжИт, углубИть, укрепИт."],
+  [11,["озлОбить","опОшлить","освЕдомиться","откУпорить","чЕрпать"],"Ударение всегда на корне: озлОбить, опОшлить, освЕдомиться, откУпорить, чЕрпать."],
+  [11,["клЕить","положИть","пломбировАть","плодоносИть","сверлИт"],"КлЕить — на корне; положИть, плодоносИть — на суффиксе -И-; пломбировАть — на -А-; сверлИт — на окончании -ИТ."],
+  [11,["влилАсь","ворвалАсь","воспринялА","заперлА","навралА"],"В форме ж. р. прош. вр. ударение уходит на окончание -А."],
+  [11,["наделИт","накренИтся","повторИт","сорИт","щемИт"],"Ударение на окончании -ИТ: наделИт, накренИтся, повторИт, сорИт, щемИт."],
+  [11,["отдалА","отозвалА","полилА","продалА","снялА"],"В форме ж. р. прош. вр. ударение уходит на окончание -А."],
+  [11,["создалА","сорвалА","убралА","клалА|клАла","кралАсь|крАлась"],"Не путайте с исключениями на корне: клАла, крАлась, послАла, стлАла."],
+  [11,["звОнит|звонИт","облЕгчит|облегчИт","откупОрить|откУпорить","чЕрпать","клЕить"],"ЗвонИт, облегчИт — на окончании -ИТ; откУпорить, чЕрпать, клЕить — на корне."],
+  [11,["осведомИться|освЕдомиться","опошлИть|опОшлить","углУбить|углубИть","одолжИт","ободрИт"],"ОсвЕдомиться, опОшлить — на корне; углубИть, одолжИт, ободрИт — на -И-/-ИТ."],
+  [11,["послАла","взялА","начАл|нАчал","принЯл|прИнял","сверлИт"],"ПослАла — исключение (на корне); нАчал, прИнял — на первом слоге; взялА — на -А; сверлИт — на -ИТ."],
+
+  // --- 12: Ударения в причастиях, деепричастиях и наречиях (U41–U50) ---
+  [12,["включЁнный","довезЁнный","заселЁнный","низведЁнный","ободрЁнный"],"В страдательных причастиях с суффиксом -ЁНН- ударение всегда падает на суффикс -ЁНН-."],
+  [12,["обострЁнный","отключЁнный","покорЁнный","приручЁнный","занятА"],"Суффикс -ЁНН- всегда под ударением; в кратком причастии ж. р. занятА ударение уходит на окончание -А."],
+  [12,["запертА","заселенА","начатА","принятА","снятА"],"В кратких страдательных причастиях ж. р. ударение переходит на окончание -А."],
+  [12,["зАгнутый","сОгнутый","начАвший","понЯвший","налИвший"],"С суффиксом -Т- (зАгнутый, сОгнутый) — на приставке; перед суффиксом -ВШ- — на гласную прямо перед -ВШ- (начАвший, понЯвший, налИвший)."],
+  [12,["прожИвший","кормЯщий","молЯщий","кровоточАщий","созданА"],"Перед -ВШ- — на гласную перед суффиксом (прожИвший); в кормЯщий, молЯщий, кровоточАщий — на суффикс -ЯЩ-/-АЩ-; созданА — на окончание -А."],
+  [12,["начАв","отдАв","поднЯв","понЯв","прибЫв"],"В деепричастиях на -В ударение падает на гласную прямо перед суффиксом -В (как в инфинитиве: начАть → начАв)."],
+  [12,["создАв","балУясь","закУпорив","нАчав|начАв","пОняв|понЯв"],"Перед -В — на гласную перед суффиксом (создАв, начАв, понЯв); исключение на корне — закУпорив; в балУясь — на суффиксе -У-."],
+  [12,["вОвремя","дОверху","дОнизу","дОсуха","зАсветло"],"Во всех этих наречиях ударение падает на приставку: вОвремя, дОверху, дОнизу, дОсуха, зАсветло."],
+  [12,["зАтемно","добелА","донЕльзя","завИдно","надОлго"],"ЗАтемно — на приставку; добелА — на суффикс -А; донЕльзя, завИдно, надОлго — на корень."],
+  [12,["воврЕмя|вОвремя","досУха|дОсуха","засвЕтло|зАсветло","донЕльзя","ненадОлго"],"ВОвремя, дОсуха, зАсветло — на приставку; донЕльзя, ненадОлго — на корень."]
+];
+
+// Expand RAW_BANK (150 orthography) + RAW_ACCENTS (50 accents) into BANK (200 items)
+const BANK = (() => {
+  let pCount = 0, sCount = 0, uCount = 0;
+  const orthItems = RAW_BANK.map((tuple, index) => {
+    const ruleIdx = tuple[0];
+    const rule = RULES[ruleIdx];
+    const id = rule.cat === "prefix" ? "P" + (++pCount) : "S" + (++sCount);
+    const rawRows = tuple[1].split("|");
+    const rows = [];
+    const correctRows = [];
+    rawRows.forEach((rowStr, rIdx) => {
+      const words = rowStr.split(",").map(w => w.trim());
+      const letters = [];
+      const maskedWords = words.map(w => {
+        const m = w.match(/\[([^\]]+)\]/);
+        if (m) letters.push(m[1].toLowerCase());
+        return w.replace(/\[[^\]]+\]/g, "..");
+      });
+      const revealedWords = words.map(w =>
+        w.replace(/\[([^\]]+)\]/g, '<span class="hl-letter">$1</span>')
+      );
+      const isCorrect = letters.length === 3 && letters[0] === letters[1] && letters[1] === letters[2];
+      if (isCorrect) correctRows.push(rIdx);
+      rows.push({
+        masked: maskedWords.join(", "),
+        revealed: revealedWords.join(", "),
+        isCorrect
+      });
+    });
+    return {
+      index,
+      id,
+      type: "orth",
+      ruleIdx,
+      cat: rule.cat,
+      ruleName: rule.name,
+      prompt: "Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква (от 1 до 4 ответов):",
+      rows,
+      correctRows,
+      hint: tuple[2]
+    };
+  });
+
+  const accItems = RAW_ACCENTS.map((tuple, i) => {
+    const index = orthItems.length + i;
+    const ruleIdx = tuple[0];
+    const rule = RULES[ruleIdx];
+    const id = "U" + (++uCount);
+    const rows = [];
+    const correctRows = [];
+    tuple[1].forEach((itemStr, rIdx) => {
+      const parts = itemStr.split("|");
+      const shown = parts[0].trim();
+      const right = (parts[1] || parts[0]).trim();
+      const isCorrect = parts.length === 1 || shown === right;
+      if (isCorrect) correctRows.push(rIdx);
+      const revealed = isCorrect
+        ? `<strong>${escapeHtml(shown)}</strong>`
+        : `<span class="acc-wrong">${escapeHtml(shown)}</span><span class="acc-arrow">→</span><span class="hl-letter">${escapeHtml(right)}</span>`;
+      rows.push({
+        masked: shown,
+        revealed,
+        isCorrect
+      });
+    });
+    return {
+      index,
+      id,
+      type: "accent",
+      ruleIdx,
+      cat: rule.cat,
+      ruleName: rule.name,
+      prompt: "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук (от 1 до 4 ответов):",
+      rows,
+      correctRows,
+      hint: tuple[2]
+    };
+  });
+
+  return [...orthItems, ...accItems];
+})();
+
+// ============================================================
+// 3. STATE & STORAGE (DUAL localStorage + IndexedDB)
+// ============================================================
+const LS_NAME_KEY = "rus10_student_name_v2";
+const LS_HIST_1 = "rus10_history_primary_v2";
+const LS_HIST_2 = "rus10_history_backup_v2";
+const IDB_NAME = "Rus10TrainerDB";
+const IDB_STORE = "attempts";
+
+let state = {
+  view: "constructor",
+  studentName: "",
+  selectedRules: new Set(RULES.map(r => r.idx)),
+  qCount: 10,
+  mode: "train", // 'train' | 'exam'
+  bankCat: "all",
+  bankRule: "all",
+  bankSearch: "",
+  bankSelected: new Set(),
+  bankRevealed: new Set(),
+  refTab: "prefix",
+  refSearch: "",
+  activeTest: null,
+  lastResult: null,
+  history: [],
+  classData: null,
+  classLoading: false,
+  classError: null,
+  classFilters: { search: "", variant: "all", mode: "all", sort: "date" },
+  expandedStudents: new Set()
+};
+
+let currentModalCode = "";
+let currentModalUrl = "";
+let timerInterval = null;
+
+function safeGetLS(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function safeSetLS(key, val) {
+  try { localStorage.setItem(key, val); } catch (e) {}
+}
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject();
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE, { keyPath: "uid" });
+      }
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = () => reject();
+  });
+}
+
+async function saveHistoryRecord(rec) {
+  state.history.unshift(rec);
+  const json = JSON.stringify(state.history);
+  safeSetLS(LS_HIST_1, json);
+  safeSetLS(LS_HIST_2, json);
+  try {
+    const db = await openIDB();
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put(rec);
+  } catch (e) {}
+}
+
+async function loadHistory() {
+  let list = [];
+  try {
+    const raw1 = safeGetLS(LS_HIST_1);
+    const raw2 = safeGetLS(LS_HIST_2);
+    const parsed1 = raw1 ? JSON.parse(raw1) : [];
+    const parsed2 = raw2 ? JSON.parse(raw2) : [];
+    list = parsed1.length >= parsed2.length ? parsed1 : parsed2;
+  } catch (e) { list = []; }
+
+  try {
+    const db = await openIDB();
+    const idbList = await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject();
+    });
+    const map = new Map();
+    [...list, ...idbList].forEach(item => {
+      if (item && item.uid) map.set(item.uid, item);
+    });
+    list = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  } catch (e) {}
+
+  state.history = list;
+  const json = JSON.stringify(list);
+  safeSetLS(LS_HIST_1, json);
+  safeSetLS(LS_HIST_2, json);
+}
+
+// ============================================================
+// 4. UTILITIES, DETERMINISTIC PRNG & VARIANT CODES
+// ============================================================
+function escapeHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function copyText(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(msg || "Скопировано"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function calcGrade(percent) {
+  if (percent >= 85) return 5;
+  if (percent >= 70) return 4;
+  if (percent >= 50) return 3;
+  return 2;
+}
+
+function makeCheckCode(variantCode, score, total, timeSec, name) {
+  const str = `${variantCode}|${score}/${total}|${timeSec}|${(name || "").trim().toLowerCase()}`;
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0).toString(36).toUpperCase()).padStart(6, "0").slice(0, 6);
+}
+
+// Deterministic PRNG (mulberry32)
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function seedStrToInt(seedStr) {
+  let h = 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h = (h * 36 + parseInt(seedStr[i], 36)) >>> 0;
+  }
+  return h || 1;
+}
+
+function randomSeed4() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function buildRandomCode(ruleIndices, count, mode, seed4) {
+  let mask = 0;
+  ruleIndices.forEach(idx => { mask |= (1 << idx); });
+  if (mask === 0) mask = 0x1FFF;
+  const maskHex = mask.toString(16).toUpperCase();
+  const modeChar = mode === "exam" ? "E" : "T";
+  const seed = (seed4 || randomSeed4()).toUpperCase();
+  return `R-${maskHex}-${count}-${modeChar}-${seed}`;
+}
+
+function buildCustomCode(indices, mode) {
+  let mask = 0n;
+  indices.forEach(i => {
+    if (i >= 0 && i < BANK.length) mask |= (1n << BigInt(i));
+  });
+  const modeChar = mode === "exam" ? "E" : "T";
+  return `C-${modeChar}-${mask.toString(16).toUpperCase()}`;
+}
+
+function parseVariantCode(raw) {
+  const code = String(raw || "").trim().toUpperCase();
+  if (!code) return null;
+
+  if (code.startsWith("R-")) {
+    const parts = code.split("-");
+    if (parts.length !== 5) return null;
+    const mask = parseInt(parts[1], 16);
+    const count = parseInt(parts[2], 10);
+    const modeChar = parts[3];
+    const seed = parts[4];
+    if (!mask || mask < 1 || mask > 0x1FFF || !count || count < 1 || !seed) return null;
+    if (modeChar !== "T" && modeChar !== "E") return null;
+
+    const ruleSet = new Set();
+    for (let i = 0; i < RULES.length; i++) {
+      if (mask & (1 << i)) ruleSet.add(i);
+    }
+    const pool = BANK.filter(q => ruleSet.has(q.ruleIdx)).sort((a, b) => a.index - b.index);
+    if (!pool.length) return null;
+
+    const rng = mulberry32(seedStrToInt(seed));
+    const arr = pool.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    const finalCount = Math.min(count, arr.length);
+    return {
+      code,
+      mode: modeChar === "E" ? "exam" : "train",
+      questions: arr.slice(0, finalCount)
+    };
+  }
+
+  if (code.startsWith("C-")) {
+    const parts = code.split("-");
+    if (parts.length !== 3) return null;
+    const modeChar = parts[1];
+    if (modeChar !== "T" && modeChar !== "E") return null;
+    let mask;
+    try { mask = BigInt("0x" + parts[2]); } catch (e) { return null; }
+    const questions = [];
+    for (let i = 0; i < BANK.length; i++) {
+      if ((mask >> BigInt(i)) & 1n) questions.push(BANK[i]);
+    }
+    if (!questions.length) return null;
+    return {
+      code,
+      mode: modeChar === "E" ? "exam" : "train",
+      questions
+    };
+  }
+
+  return null;
+}
+
+// ============================================================
+// 5. QR CODE RENDERING
+// ============================================================
+function getShareUrl(code) {
+  if (location.protocol === "file:") return code;
+  const base = location.origin + location.pathname;
+  return `${base}?v=${encodeURIComponent(code)}`;
+}
+
+function drawQrToCanvas(canvas, text, targetSize) {
+  const ctx = canvas.getContext("2d");
+  if (typeof window.qrcode !== "function") {
+    canvas.width = targetSize;
+    canvas.height = targetSize;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, targetSize, targetSize);
+    ctx.fillStyle = "#181a1f";
+    ctx.font = "14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("QR недоступен офлайн", targetSize / 2, targetSize / 2);
+    return;
+  }
+  const qr = window.qrcode(0, "L");
+  qr.addData(text);
+  qr.make();
+  const count = qr.getModuleCount();
+  const quiet = 4;
+  const totalModules = count + quiet * 2;
+  const cell = Math.max(2, Math.floor(targetSize / totalModules));
+  const size = totalModules * cell;
+  canvas.width = size;
+  canvas.height = size;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#000000";
+  for (let r = 0; r < count; r++) {
+    for (let c = 0; c < count; c++) {
+      if (qr.isDark(r, c)) {
+        ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+      }
+    }
+  }
+}
+
+function openQrModal(code, showOpenBtn) {
+  currentModalCode = code;
+  currentModalUrl = getShareUrl(code);
+  const parsed = parseVariantCode(code);
+  const modeLabel = parsed && parsed.mode === "exam" ? "Экзамен" : "Тренировка";
+  const countLabel = parsed ? `${parsed.questions.length} заданий` : "";
+  document.getElementById("qrModalDesc").textContent = `${countLabel} · Режим: ${modeLabel}`;
+  document.getElementById("qrCodeText").textContent = code;
+  document.getElementById("qrLocalNote").style.display = location.protocol === "file:" ? "block" : "none";
+  document.getElementById("qrOpenVariantBtn").style.display = showOpenBtn ? "inline-flex" : "none";
+  drawQrToCanvas(document.getElementById("qrCanvas"), currentModalUrl, 230);
+  document.getElementById("qrModal").classList.add("open");
+}
+
+function openQrFullscreen() {
+  const size = Math.min(window.innerWidth, window.innerHeight) - 140;
+  drawQrToCanvas(document.getElementById("qrFullCanvas"), currentModalUrl, Math.max(240, Math.min(460, size)));
+  document.getElementById("qrFullCode").textContent = currentModalCode;
+  document.getElementById("qrFullscreen").classList.add("open");
+}
+
+function closeQrFullscreen() {
+  document.getElementById("qrFullscreen").classList.remove("open");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function openVariantFromModal() {
+  closeModal("qrModal");
+  openVariantByCode(currentModalCode);
+}
+
+// ============================================================
+// 6. GOOGLE SHEETS SYNC (POST & GET)
+// ============================================================
+async function sendResultToSheets(res) {
+  if (!res || res.sent) return;
+  const name = (res.name || "").trim();
+  if (!name) return;
+
+  res.syncStatus = "sending";
+  render();
+
+  const payload = {
+    date: res.date,
+    name: name,
+    variantCode: res.variantCode,
+    topics: res.topics,
+    mode: res.mode === "exam" ? "Экзамен" : "Тренировка",
+    score: res.score,
+    total: res.total,
+    percent: res.percent,
+    grade: res.grade,
+    timeSec: res.timeSec,
+    checkCode: res.checkCode
+  };
+
+  try {
+    const resp = await fetch(SHEETS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    res.sent = true;
+    res.syncStatus = "ok";
+    state.classData = null; // refresh next time
+  } catch (err) {
+    res.syncStatus = "err";
+  }
+  render();
+}
+
+async function fetchClassResults(force) {
+  if (state.classLoading) return;
+  if (state.classData && !force) return;
+  state.classLoading = true;
+  state.classError = null;
+  render();
+
+  try {
+    const resp = await fetch(SHEETS_API_URL, { redirect: "follow" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    const rows = Array.isArray(data) ? data : (Array.isArray(data.rows) ? data.rows : []);
+    state.classData = rows;
+  } catch (err) {
+    state.classError = "Не удалось загрузить данные из таблицы. Проверьте подключение к интернету.";
+  } finally {
+    state.classLoading = false;
+    render();
+  }
+}
+
+// ============================================================
+// 7. TEST ENGINE
+// ============================================================
+function startTestFromParsed(parsed) {
+  clearInterval(timerInterval);
+  state.activeTest = {
+    variantCode: parsed.code,
+    mode: parsed.mode,
+    questions: parsed.questions,
+    currentIdx: 0,
+    answers: parsed.questions.map(() => new Set()),
+    checked: parsed.questions.map(() => false),
+    elapsedSec: 0
+  };
+  state.lastResult = null;
+  state.view = "test";
+  document.body.classList.add("in-test");
+  updateNavHighlight();
+
+  timerInterval = setInterval(() => {
+    if (!state.activeTest) return;
+    state.activeTest.elapsedSec++;
+    const el = document.getElementById("testTimer");
+    if (el) el.textContent = formatTime(state.activeTest.elapsedSec);
+  }, 1000);
+
+  render();
+  window.scrollTo(0, 0);
+}
+
+function openVariantByCode(rawCode) {
+  const parsed = parseVariantCode(rawCode);
+  if (!parsed) {
+    showToast("Неверный код варианта");
+    return;
+  }
+  startTestFromParsed(parsed);
+}
+
+function startQuickRandom(type) {
+  let rules, count;
+  if (type === "prefix") { rules = [0, 1, 2, 3, 4]; count = 10; }
+  else if (type === "suffix") { rules = [5, 6, 7, 8]; count = 10; }
+  else if (type === "accent") { rules = [9, 10, 11, 12]; count = 10; }
+  else { rules = RULES.map(r => r.idx); count = 20; }
+  const code = buildRandomCode(rules, count, state.mode);
+  openVariantByCode(code);
+}
+
+function getSelectedPool() {
+  return BANK.filter(q => state.selectedRules.has(q.ruleIdx));
+}
+
+function startConstructorVariant() {
+  const pool = getSelectedPool();
+  if (!pool.length) { showToast("Выберите хотя бы одно правило"); return; }
+  const count = Math.max(1, Math.min(pool.length, state.qCount));
+  const code = buildRandomCode(Array.from(state.selectedRules), count, state.mode);
+  openVariantByCode(code);
+}
+
+function createConstructorQr() {
+  const pool = getSelectedPool();
+  if (!pool.length) { showToast("Выберите хотя бы одно правило"); return; }
+  const count = Math.max(1, Math.min(pool.length, state.qCount));
+  const code = buildRandomCode(Array.from(state.selectedRules), count, state.mode);
+  openQrModal(code, true);
+}
+
+function toggleOption(optIdx) {
+  const t = state.activeTest;
+  if (!t) return;
+  if (t.mode === "train" && t.checked[t.currentIdx]) return;
+  const set = t.answers[t.currentIdx];
+  if (set.has(optIdx)) set.delete(optIdx);
+  else set.add(optIdx);
+  render();
+}
+
+function isQuestionCorrect(q, ansSet) {
+  if (ansSet.size !== q.correctRows.length) return false;
+  return q.correctRows.every(i => ansSet.has(i));
+}
+
+function checkCurrentQuestion() {
+  const t = state.activeTest;
+  if (!t) return;
+  if (t.answers[t.currentIdx].size === 0) {
+    showToast("Выберите хотя бы один вариант");
+    return;
+  }
+  t.checked[t.currentIdx] = true;
+  render();
+}
+
+function goQuestion(idx) {
+  const t = state.activeTest;
+  if (!t || idx < 0 || idx >= t.questions.length) return;
+  t.currentIdx = idx;
+  render();
+}
+
+function finishTest() {
+  const t = state.activeTest;
+  if (!t) return;
+  clearInterval(timerInterval);
+  document.body.classList.remove("in-test");
+
+  let score = 0;
+  const ruleStats = new Map();
+  const wrongIndices = [];
+
+  t.questions.forEach((q, idx) => {
+    const ok = isQuestionCorrect(q, t.answers[idx]);
+    if (ok) score++;
+    else wrongIndices.push(q.index);
+
+    if (!ruleStats.has(q.ruleIdx)) {
+      ruleStats.set(q.ruleIdx, { name: q.ruleName, ok: 0, total: 0 });
+    }
+    const rs = ruleStats.get(q.ruleIdx);
+    rs.total++;
+    if (ok) rs.ok++;
+  });
+
+  const total = t.questions.length;
+  const percent = Math.round((score / total) * 100);
+  const grade = calcGrade(percent);
+  const now = new Date();
+  const dateStr = now.toLocaleString("ru-RU", {
+    day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+  });
+  const topics = Array.from(ruleStats.values()).map(r => r.name).join(", ");
+  const name = (state.studentName || "").trim();
+  const checkCode = makeCheckCode(t.variantCode, score, total, t.elapsedSec, name);
+
+  const result = {
+    uid: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    ts: Date.now(),
+    date: dateStr,
+    name,
+    variantCode: t.variantCode,
+    topics,
+    mode: t.mode,
+    score,
+    total,
+    percent,
+    grade,
+    timeSec: t.elapsedSec,
+    checkCode,
+    ruleStats: Array.from(ruleStats.values()),
+    wrongIndices,
+    questions: t.questions,
+    answers: t.answers.map(s => Array.from(s)),
+    sent: false,
+    syncStatus: name ? "sending" : "no-name"
+  };
+
+  saveHistoryRecord({
+    uid: result.uid,
+    ts: result.ts,
+    date: result.date,
+    variantCode: result.variantCode,
+    topics: result.topics,
+    mode: result.mode,
+    score: result.score,
+    total: result.total,
+    percent: result.percent,
+    grade: result.grade,
+    timeSec: result.timeSec
+  });
+
+  state.activeTest = null;
+  state.lastResult = result;
+  state.view = "result";
+  render();
+  window.scrollTo(0, 0);
+
+  if (name) {
+    sendResultToSheets(result);
+  }
+}
+
+function submitLateName() {
+  const inp = document.getElementById("lateNameInput");
+  if (!inp) return;
+  const val = inp.value.trim();
+  if (!val) { showToast("Введите имя и фамилию"); return; }
+  state.studentName = val;
+  safeSetLS(LS_NAME_KEY, val);
+  if (state.lastResult) {
+    state.lastResult.name = val;
+    state.lastResult.checkCode = makeCheckCode(
+      state.lastResult.variantCode,
+      state.lastResult.score,
+      state.lastResult.total,
+      state.lastResult.timeSec,
+      val
+    );
+    sendResultToSheets(state.lastResult);
+  }
+}
+
+function retryWrongQuestions() {
+  if (!state.lastResult || !state.lastResult.wrongIndices.length) return;
+  const code = buildCustomCode(state.lastResult.wrongIndices, "train");
+  openVariantByCode(code);
+}
+
+// ============================================================
+// 8. NAVIGATION & VIEWS RENDERING
+// ============================================================
+function switchView(view) {
+  if (state.activeTest && view !== "test") {
+    clearInterval(timerInterval);
+    state.activeTest = null;
+    document.body.classList.remove("in-test");
+  }
+  state.view = view;
+  updateNavHighlight();
+  render();
+  window.scrollTo(0, 0);
+  if (view === "class-results") {
+    fetchClassResults(false);
+  }
+}
+
+function updateNavHighlight() {
+  document.querySelectorAll(".nav-btn, .m-nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === state.view);
+  });
+}
+
+function render() {
+  const main = document.getElementById("appMain");
+  if (state.view === "constructor") main.innerHTML = renderConstructor();
+  else if (state.view === "test") main.innerHTML = renderTest();
+  else if (state.view === "result") main.innerHTML = renderResult();
+  else if (state.view === "bank") main.innerHTML = renderBank();
+  else if (state.view === "reference") main.innerHTML = renderReference();
+  else if (state.view === "history") main.innerHTML = renderHistory();
+  else if (state.view === "class-results") main.innerHTML = renderClassResults();
+}
+
+function renderConstructor() {
+  const pool = getSelectedPool();
+  const maxQ = Math.max(1, pool.length);
+  const effCount = Math.min(state.qCount, maxQ);
+  const prefRules = RULES.filter(r => r.cat === "prefix");
+  const sufRules = RULES.filter(r => r.cat === "suffix");
+  const accRules = RULES.filter(r => r.cat === "accent");
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Конструктор вариантов</h1>
+        <div class="page-sub">Задания 4, 10 и 11 ЕГЭ · Банк из 200 заданий (50 приставки + 100 суффиксы + 50 ударения)</div>
+      </div>
+    </div>
+
+    <div class="top-grid">
+      <div class="card">
+        <label class="field-label" for="studentNameInput">Имя и фамилия ученика (для журнала класса)</label>
+        <input id="studentNameInput" class="input" style="width:100%;" placeholder="Например: Иван Петров"
+          value="${escapeHtml(state.studentName)}"
+          oninput="state.studentName=this.value;safeSetLS(LS_NAME_KEY,this.value)">
+      </div>
+      <div class="card">
+        <label class="field-label" for="openCodeInput">Открыть вариант по номеру</label>
+        <div class="inline-form">
+          <input id="openCodeInput" class="input input-mono" placeholder="Например: R-1FFF-10-T-A4K2"
+            onkeydown="if(event.key==='Enter')openVariantByCode(this.value)">
+          <button class="btn btn-dark" onclick="openVariantByCode(document.getElementById('openCodeInput').value)">Открыть</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Быстрый случайный вариант</div>
+      <div class="quick-grid">
+        <button class="quick-card" onclick="startQuickRandom('prefix')">
+          <div class="quick-card-title">Только приставки</div>
+          <div class="quick-card-meta">Задание 10 ЕГЭ · 5 правил</div>
+          <div class="quick-card-count">10 заданий</div>
+        </button>
+        <button class="quick-card" onclick="startQuickRandom('suffix')">
+          <div class="quick-card-title">Только суффиксы</div>
+          <div class="quick-card-meta">Задание 11 ЕГЭ · 4 части речи</div>
+          <div class="quick-card-count">10 заданий</div>
+        </button>
+        <button class="quick-card" onclick="startQuickRandom('accent')">
+          <div class="quick-card-title">Только ударения</div>
+          <div class="quick-card-meta">Задание 4 ЕГЭ · словник ФИПИ</div>
+          <div class="quick-card-count">10 заданий</div>
+        </button>
+        <button class="quick-card" onclick="startQuickRandom('both')">
+          <div class="quick-card-title">Все темы вместе</div>
+          <div class="quick-card-meta">Смешанный вариант · № 4, 10, 11</div>
+          <div class="quick-card-count">20 заданий</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Конструктор по правилам</div>
+      <div class="rules-columns">
+        <div>
+          <div class="rule-group-head">
+            <span class="rule-group-title">Приставки (50)</span>
+            <div>
+              <button class="link-btn" onclick="selectRuleCat('prefix',true)">Все</button>
+              <button class="link-btn" onclick="selectRuleCat('prefix',false)">Снять</button>
+            </div>
+          </div>
+          <div class="rule-check-list">
+            ${prefRules.map(r => {
+              const cnt = BANK.filter(q => q.ruleIdx === r.idx).length;
+              return `
+                <label class="rule-check">
+                  <span class="rule-check-left">
+                    <input type="checkbox" ${state.selectedRules.has(r.idx) ? "checked" : ""} onchange="toggleRule(${r.idx})">
+                    <span>${escapeHtml(r.name)}</span>
+                  </span>
+                  <span class="rule-badge">${cnt}</span>
+                </label>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="rule-group-head">
+            <span class="rule-group-title">Суффиксы (100)</span>
+            <div>
+              <button class="link-btn" onclick="selectRuleCat('suffix',true)">Все</button>
+              <button class="link-btn" onclick="selectRuleCat('suffix',false)">Снять</button>
+            </div>
+          </div>
+          <div class="rule-check-list">
+            ${sufRules.map(r => {
+              const cnt = BANK.filter(q => q.ruleIdx === r.idx).length;
+              return `
+                <label class="rule-check">
+                  <span class="rule-check-left">
+                    <input type="checkbox" ${state.selectedRules.has(r.idx) ? "checked" : ""} onchange="toggleRule(${r.idx})">
+                    <span>${escapeHtml(r.name)}</span>
+                  </span>
+                  <span class="rule-badge">${cnt}</span>
+                </label>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="rule-group-head">
+            <span class="rule-group-title">Ударения (50)</span>
+            <div>
+              <button class="link-btn" onclick="selectRuleCat('accent',true)">Все</button>
+              <button class="link-btn" onclick="selectRuleCat('accent',false)">Снять</button>
+            </div>
+          </div>
+          <div class="rule-check-list">
+            ${accRules.map(r => {
+              const cnt = BANK.filter(q => q.ruleIdx === r.idx).length;
+              return `
+                <label class="rule-check">
+                  <span class="rule-check-left">
+                    <input type="checkbox" ${state.selectedRules.has(r.idx) ? "checked" : ""} onchange="toggleRule(${r.idx})">
+                    <span>${escapeHtml(r.name)}</span>
+                  </span>
+                  <span class="rule-badge">${cnt}</span>
+                </label>`;
+            }).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="constructor-controls">
+        <div class="control-block">
+          <span class="field-label" style="margin:0;">Количество заданий</span>
+          <div class="count-pills">
+            ${[5, 10, 15, 20, 30, 50].map(n => `
+              <button class="pill-btn ${state.qCount === n ? "active" : ""}" onclick="setQCount(${n})">${n}</button>
+            `).join("")}
+            <input type="number" min="1" max="200" class="input count-input" value="${state.qCount}"
+              onchange="setQCount(parseInt(this.value,10)||10)">
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="field-label" style="margin:0;">Режим прохождения</span>
+          <div class="mode-switch">
+            <button class="mode-btn ${state.mode === "train" ? "active" : ""}" onclick="state.mode='train';render()">Тренировка</button>
+            <button class="mode-btn ${state.mode === "exam" ? "active" : ""}" onclick="state.mode='exam';render()">Экзамен</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="constructor-footer">
+        <div class="pool-info">
+          Доступно в выбранных правилах: <strong>${pool.length}</strong> · Будет в варианте: <strong>${pool.length ? effCount : 0}</strong>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn" onclick="createConstructorQr()" ${!pool.length ? "disabled" : ""}>Создать код и QR для класса</button>
+          <button class="btn btn-primary" onclick="startConstructorVariant()" ${!pool.length ? "disabled" : ""}>Начать вариант</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleRule(idx) {
+  if (state.selectedRules.has(idx)) state.selectedRules.delete(idx);
+  else state.selectedRules.add(idx);
+  render();
+}
+function selectRuleCat(cat, val) {
+  RULES.filter(r => r.cat === cat).forEach(r => {
+    if (val) state.selectedRules.add(r.idx);
+    else state.selectedRules.delete(r.idx);
+  });
+  render();
+}
+function setQCount(n) {
+  state.qCount = Math.max(1, Math.min(200, n));
+  render();
+}
+
+function renderTest() {
+  const t = state.activeTest;
+  if (!t) return "";
+  const q = t.questions[t.currentIdx];
+  const ansSet = t.answers[t.currentIdx];
+  const isChecked = t.mode === "train" && t.checked[t.currentIdx];
+  const isOk = isChecked && isQuestionCorrect(q, ansSet);
+
+  const navBtns = t.questions.map((item, idx) => {
+    let cls = "q-nav-btn";
+    if (idx === t.currentIdx) cls += " current";
+    else if (t.mode === "train" && t.checked[idx]) {
+      cls += isQuestionCorrect(item, t.answers[idx]) ? " ok" : " err";
+    } else if (t.answers[idx].size > 0) {
+      cls += " answered";
+    }
+    return `<button class="${cls}" onclick="goQuestion(${idx})">${idx + 1}</button>`;
+  }).join("");
+
+  return `
+    <div class="test-header">
+      <div class="test-meta">
+        <span class="code-tag">${escapeHtml(t.variantCode)}</span>
+        <span class="mode-tag">${t.mode === "exam" ? "Экзамен" : "Тренировка"}</span>
+        <span class="timer-tag" id="testTimer">${formatTime(t.elapsedSec)}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${t.mode === "train" ? `<button class="btn btn-sm" onclick="openMemoModal()">Памятка</button>` : ""}
+        <button class="btn btn-sm" onclick="openQrModal('${escapeHtml(t.variantCode)}', false)">QR / Код</button>
+        <button class="btn btn-sm" onclick="switchView('constructor')">Выйти</button>
+      </div>
+    </div>
+
+    <div class="mobile-q-strip">${navBtns}</div>
+
+    <div class="test-layout">
+      <div class="card">
+        <div class="q-meta-row">
+          <span class="q-num">Задание ${t.currentIdx + 1} из ${t.questions.length} · #${q.id}</span>
+          <span class="q-rule-tag">${escapeHtml(q.ruleName)}</span>
+        </div>
+        <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+
+        <div class="options-list">
+          ${q.rows.map((row, rIdx) => {
+            const sel = ansSet.has(rIdx);
+            let cls = "option-row";
+            if (isChecked) {
+              if (sel && row.isCorrect) cls += " correct";
+              else if (sel && !row.isCorrect) cls += " wrong";
+              else if (!sel && row.isCorrect) cls += " missed";
+            } else if (sel) {
+              cls += " selected";
+            }
+            return `
+              <button class="${cls}" onclick="toggleOption(${rIdx})" ${isChecked ? "disabled" : ""}>
+                <span class="opt-idx">${rIdx + 1}</span>
+                <span>${isChecked ? row.revealed : escapeHtml(row.masked)}</span>
+              </button>`;
+          }).join("")}
+        </div>
+
+        ${isChecked ? `
+          <div class="q-feedback ${isOk ? "ok" : "err"}">
+            <strong>${isOk ? "Верно!" : "Есть ошибка."}</strong>
+            Правильные ряды: <strong>${q.correctRows.map(i => i + 1).join(", ")}</strong>.
+            <div style="margin-top:4px;">${escapeHtml(q.hint)}</div>
+          </div>
+        ` : ""}
+
+        <div class="q-actions">
+          <button class="btn" onclick="goQuestion(${t.currentIdx - 1})" ${t.currentIdx === 0 ? "disabled" : ""}>← Назад</button>
+          <div style="display:flex;gap:8px;">
+            ${t.mode === "train" && !isChecked ? `<button class="btn btn-primary" onclick="checkCurrentQuestion()">Проверить</button>` : ""}
+            ${t.currentIdx < t.questions.length - 1
+              ? `<button class="btn ${t.mode === "exam" || isChecked ? "btn-primary" : ""}" onclick="goQuestion(${t.currentIdx + 1})">Далее →</button>`
+              : `<button class="btn btn-primary" onclick="finishTest()">Завершить тест</button>`
+            }
+          </div>
+        </div>
+      </div>
+
+      <aside class="nav-card">
+        <div style="font-size:13px;font-weight:600;color:var(--text-muted);">Навигатор заданий</div>
+        <div class="nav-grid">${navBtns}</div>
+        <button class="btn btn-dark" style="width:100%;" onclick="finishTest()">Завершить вариант</button>
+      </aside>
+    </div>
+
+    <div class="mobile-test-bar">
+      <button class="btn" onclick="goQuestion(${t.currentIdx - 1})" ${t.currentIdx === 0 ? "disabled" : ""}>←</button>
+      ${t.mode === "train" && !isChecked
+        ? `<button class="btn btn-primary" style="flex:2;" onclick="checkCurrentQuestion()">Проверить</button>`
+        : (t.currentIdx < t.questions.length - 1
+          ? `<button class="btn btn-primary" style="flex:2;" onclick="goQuestion(${t.currentIdx + 1})">Далее →</button>`
+          : `<button class="btn btn-primary" style="flex:2;" onclick="finishTest()">Завершить</button>`)
+      }
+      ${t.currentIdx < t.questions.length - 1 ? `<button class="btn" onclick="finishTest()">Итог</button>` : ""}
+    </div>
+  `;
+}
+
+function renderResult() {
+  const r = state.lastResult;
+  if (!r) return renderConstructor();
+
+  let syncHtml = "";
+  if (r.syncStatus === "no-name") {
+    syncHtml = `
+      <div class="sync-box warn">
+        <div style="width:100%;font-weight:600;">Введите имя и фамилию для отправки учителю</div>
+        <div class="inline-form" style="width:100%;">
+          <input id="lateNameInput" class="input" placeholder="Имя и фамилия" onkeydown="if(event.key==='Enter')submitLateName()">
+          <button class="btn btn-primary" onclick="submitLateName()">Отправить в журнал класса</button>
+        </div>
+      </div>`;
+  } else if (r.syncStatus === "sending") {
+    syncHtml = `<div class="sync-box">Отправка в журнал класса...</div>`;
+  } else if (r.syncStatus === "ok") {
+    syncHtml = `<div class="sync-box ok"><span>Сохранено в журнале класса (${escapeHtml(r.name)})</span></div>`;
+  } else if (r.syncStatus === "err") {
+    syncHtml = `
+      <div class="sync-box err">
+        <span>Ошибка отправки в журнал класса</span>
+        <button class="btn btn-sm" onclick="sendResultToSheets(state.lastResult)">Повторить</button>
+      </div>`;
+  }
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Результат варианта</h1>
+        <div class="page-sub">${escapeHtml(r.date)} · Вариант ${escapeHtml(r.variantCode)}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${r.wrongIndices.length ? `<button class="btn btn-primary" onclick="retryWrongQuestions()">Пройти ошибки (${r.wrongIndices.length})</button>` : ""}
+        <button class="btn" onclick="switchView('constructor')">В конструктор</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="result-hero">
+        <div class="grade-circle grade-${r.grade}">
+          <span class="grade-num">${r.grade}</span>
+          <span class="grade-lbl">Оценка</span>
+        </div>
+        <div>
+          <div style="font-size:20px;font-weight:700;">${r.score} из ${r.total} (${r.percent}%)</div>
+          <div style="font-size:14px;color:var(--text-muted);margin-top:4px;">
+            Режим: ${r.mode === "exam" ? "Экзамен" : "Тренировка"} · Время: ${formatTime(r.timeSec)}
+            ${r.name ? ` · Ученик: <strong>${escapeHtml(r.name)}</strong>` : ""}
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+            Темы: ${escapeHtml(r.topics)}
+          </div>
+        </div>
+      </div>
+      ${syncHtml}
+    </div>
+
+    <div class="card">
+      <div class="card-title">Точность по правилам</div>
+      <div class="breakdown-list">
+        ${r.ruleStats.map(rs => {
+          const pct = Math.round((rs.ok / rs.total) * 100);
+          return `
+            <div class="breakdown-row">
+              <div class="breakdown-top">
+                <span>${escapeHtml(rs.name)}</span>
+                <span style="font-family:var(--font-mono);font-weight:600;">${rs.ok} / ${rs.total} (${pct}%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Разбор заданий</div>
+      ${r.questions.map((q, idx) => {
+        const userAns = r.answers[idx];
+        const ok = isQuestionCorrect(q, new Set(userAns));
+        return `
+          <div class="review-item ${ok ? "ok" : "err"}">
+            <div class="q-meta-row" style="margin-bottom:8px;">
+              <span class="q-num">№${idx + 1} (${q.id}) · ${ok ? "Верно" : "Ошибка"}</span>
+              <span class="q-rule-tag">${escapeHtml(q.ruleName)}</span>
+            </div>
+            <div style="font-size:13px;margin-bottom:8px;color:var(--text-muted);">
+              Ваш ответ: <strong>${userAns.length ? userAns.map(i => i + 1).sort().join(", ") : "—"}</strong> ·
+              Верный ответ: <strong>${q.correctRows.map(i => i + 1).join(", ")}</strong>
+            </div>
+            <div class="bank-rows">
+              ${q.rows.map((row, rIdx) => `
+                <div class="bank-row-line ${row.isCorrect ? "ans-ok" : ""}">
+                  <strong>${rIdx + 1})</strong> ${row.revealed}
+                </div>
+              `).join("")}
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">${escapeHtml(q.hint)}</div>
+          </div>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+// ============================================================
+// 9. BANK VIEW
+// ============================================================
+function getFilteredBank() {
+  const q = state.bankSearch.trim().toLowerCase();
+  return BANK.filter(item => {
+    if (state.bankCat !== "all" && item.cat !== state.bankCat) return false;
+    if (state.bankRule !== "all" && String(item.ruleIdx) !== String(state.bankRule)) return false;
+    if (q) {
+      const hay = item.rows.map(r => r.masked + " " + r.revealed).join(" ").toLowerCase() + " " + item.id.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderBank() {
+  const list = getFilteredBank();
+  const selCount = state.bankSelected.size;
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Банк заданий</h1>
+        <div class="page-sub">Всего 200 заданий ЕГЭ: 50 по приставкам, 100 по суффиксам и 50 по ударениям</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <button class="pill-btn ${state.bankCat === "all" ? "active" : ""}" onclick="state.bankCat='all';state.bankRule='all';render()">Все (200)</button>
+        <button class="pill-btn ${state.bankCat === "prefix" ? "active" : ""}" onclick="state.bankCat='prefix';state.bankRule='all';render()">Приставки (50)</button>
+        <button class="pill-btn ${state.bankCat === "suffix" ? "active" : ""}" onclick="state.bankCat='suffix';state.bankRule='all';render()">Суффиксы (100)</button>
+        <button class="pill-btn ${state.bankCat === "accent" ? "active" : ""}" onclick="state.bankCat='accent';state.bankRule='all';render()">Ударения (50)</button>
+
+        <select class="select" onchange="state.bankRule=this.value;render()">
+          <option value="all">Все правила</option>
+          ${RULES.filter(r => state.bankCat === "all" || r.cat === state.bankCat).map(r => `
+            <option value="${r.idx}" ${String(state.bankRule) === String(r.idx) ? "selected" : ""}>${escapeHtml(r.name)}</option>
+          `).join("")}
+        </select>
+
+        <input class="input" style="flex:1;min-width:180px;" placeholder="Поиск по слову или ID..."
+          value="${escapeHtml(state.bankSearch)}"
+          oninput="state.bankSearch=this.value;render()">
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="startBankFiltered()" ${!list.length ? "disabled" : ""}>
+            Решать отфильтрованные (${list.length})
+          </button>
+          <button class="btn btn-sm" onclick="qrBankFiltered()" ${!list.length ? "disabled" : ""}>
+            Код для отфильтрованных (${list.length})
+          </button>
+        </div>
+        ${selCount ? `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-dark btn-sm" onclick="startBankSelected()">Решать выбранные (${selCount})</button>
+            <button class="btn btn-sm" onclick="qrBankSelected()">Код выбранных (${selCount})</button>
+            <button class="btn btn-sm" onclick="state.bankSelected.clear();render()">Сбросить</button>
+          </div>
+        ` : `<span style="font-size:12px;color:var(--text-muted);">Отмечайте задания галочками для ручной сборки варианта</span>`}
+      </div>
+    </div>
+
+    <div>
+      ${list.map(item => {
+        const rev = state.bankRevealed.has(item.index);
+        const chk = state.bankSelected.has(item.index);
+        return `
+          <div class="bank-item">
+            <div class="bank-item-head">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleBankSel(${item.index})" style="width:16px;height:16px;accent-color:var(--accent);">
+                <span class="q-num">#${item.id}</span>
+                <span class="q-rule-tag">${escapeHtml(item.ruleName)}</span>
+              </label>
+              <button class="btn btn-sm" onclick="toggleBankReveal(${item.index})">${rev ? "Скрыть ответ" : "Показать ответ"}</button>
+            </div>
+            <div class="bank-rows">
+              ${item.rows.map((row, rIdx) => `
+                <div class="bank-row-line ${rev && row.isCorrect ? "ans-ok" : ""}">
+                  <strong>${rIdx + 1})</strong> ${rev ? row.revealed : escapeHtml(row.masked)}
+                </div>
+              `).join("")}
+            </div>
+            ${rev ? `
+              <div style="font-size:13px;color:var(--ok);margin-top:8px;">
+                Ответ: <strong>${item.correctRows.map(i => i + 1).join(", ")}</strong> · ${escapeHtml(item.hint)}
+              </div>
+            ` : ""}
+          </div>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+function toggleBankSel(idx) {
+  if (state.bankSelected.has(idx)) state.bankSelected.delete(idx);
+  else state.bankSelected.add(idx);
+  render();
+}
+function toggleBankReveal(idx) {
+  if (state.bankRevealed.has(idx)) state.bankRevealed.delete(idx);
+  else state.bankRevealed.add(idx);
+  render();
+}
+function startBankFiltered() {
+  const list = getFilteredBank();
+  if (!list.length) return;
+  openVariantByCode(buildCustomCode(list.map(q => q.index), state.mode));
+}
+function qrBankFiltered() {
+  const list = getFilteredBank();
+  if (!list.length) return;
+  openQrModal(buildCustomCode(list.map(q => q.index), state.mode), true);
+}
+function startBankSelected() {
+  const indices = Array.from(state.bankSelected).sort((a, b) => a - b);
+  if (!indices.length) return;
+  openVariantByCode(buildCustomCode(indices, state.mode));
+}
+function qrBankSelected() {
+  const indices = Array.from(state.bankSelected).sort((a, b) => a - b);
+  if (!indices.length) return;
+  openQrModal(buildCustomCode(indices, state.mode), true);
+}
+
+// ============================================================
+// 10. DETAILED REFERENCE VIEW & MEMO MODAL
+// ============================================================
+const REF_SECTIONS = {
+  prefix: [
+    {
+      title: "1. Неизменяемые приставки",
+      body: `
+        <ul>
+          <li>Всегда пишутся одинаково независимо от произношения: <strong>о-, об-(обо-), от-(ото-), до-, по-, под-(подо-), про-, пра-, па-, над-(надо-), пере-, пред-(предо-), в-(во-), вы-, за-, на-, с-(со-)</strong>.</li>
+          <li>Приставки <strong>З-</strong> в русском языке <strong>НЕ существует</strong>! Всегда пишется <strong>С-</strong>: <em>сделать, сбить, сжечь, сберечь, сгиб, несдобровать, несгораемый</em>.</li>
+          <li><strong>Исключения (З — часть корня)</strong>: <em>здесь, здание, здоровье, ни зги</em> (и производные: здешний, поздороваться).</li>
+          <li><strong>ПРА- / ПРО-</strong>: <strong>пра-</strong> обозначает древность или степень родства (<em>прадед, прабабушка, прародина, праязык, праславянский</em>); в остальных случаях — <strong>про-</strong> (<em>прообраз, проректор, просмотреть</em>).</li>
+          <li><strong>ПА- / ПО-</strong>: <strong>па-</strong> всегда под ударением в ограниченном круге слов (<em>пасынок, падчерица, паводок, пагубный</em>).</li>
+        </ul>`
+    },
+    {
+      title: "2. Приставки на -З / -С и РАЗ-/РОЗ-",
+      body: `
+        <ul>
+          <li>Список приставок: <strong>без-/бес-, воз-/вос-, вз-/вс-, из-/ис-, низ-/нис-, раз-/рас-, роз-/рос-, чрез-/чрес-, через-/черес-</strong>.</li>
+          <li>Перед <strong>звонкими</strong> (б, в, г, д, ж, з, л, м, н, р) и гласными → <strong>З</strong> (<em>бездарный, разгадать, безвкусный, чрезвычайный</em>).</li>
+          <li>Перед <strong>глухими</strong> (к, п, с, т, ф, х, ц, ч, ш, щ) → <strong>С</strong> (<em>бесшумный, расписать, бесценный, расщелина</em>).</li>
+          <li><strong>Ловушки на стыке</strong>: <em>бессчётный</em> (бес+счёт), <em>мировоззрение</em> (воз+зрение), <em>расчёт</em> (1 с, корень -чёт-), но <em>рассчитать</em> (2 с, корень -счит-); <em>несдобровать</em> (приставки не- + с-).</li>
+          <li><strong>РАЗ-/РАС- и РОЗ-/РОС-</strong>: под ударением <strong>О</strong> (<em>рОзыск, рОспись, рОссыпь, рОзыгрыш</em>), без ударения <strong>А</strong> (<em>разыскАть, расписАние, рассыпАть</em>).</li>
+        </ul>
+        <div class="ref-note"><strong>Исключение ЕГЭ:</strong> слово <strong>разыскной</strong> пишется с буквой <strong>А</strong> (хотя образовано от розыск).</div>`
+    },
+    {
+      title: "3. Приставки ПРЕ- и ПРИ-",
+      full: true,
+      body: `
+        <ul>
+          <li><strong>ПРИ- (5 значений)</strong>: 1) приближение (<em>приехать, прибыть</em>); 2) присоединение (<em>пришить, приклеить</em>); 3) пространственная близость (<em>пришкольный, приморский</em>); 4) неполнота действия (<em>приоткрыть, присесть, приглушить</em>); 5) доведение до конца в своих интересах (<em>придумать, приберечь, приручить</em>).</li>
+          <li><strong>ПРЕ- (2 значения)</strong>: 1) высшая степень = «очень» (<em>премудрый, предобрый, превысить</em>); 2) близко к «пере-» (<em>преградить, прервать, преступить</em>).</li>
+        </ul>
+        <h5>Таблица омофонов ЕГЭ</h5>
+        <table class="ref-table">
+          <tr><th>С приставкой ПРЕ-</th><th>С приставкой ПРИ-</th></tr>
+          <tr><td><strong>пребывать</strong> (находиться где-то)</td><td><strong>прибывать</strong> (приезжать, увеличиваться)</td></tr>
+          <tr><td><strong>предать</strong> (изменить другу; предать огласке)</td><td><strong>придать</strong> (добавить: придать форму, блеск)</td></tr>
+          <tr><td><strong>претворить</strong> (воплотить в жизнь)</td><td><strong>притворить</strong> (неплотно закрыть дверь)</td></tr>
+          <tr><td><strong>преступить</strong> (нарушить закон)</td><td><strong>приступить</strong> (начать дело)</td></tr>
+          <tr><td><strong>преклоняться</strong> (уважать; преклонить колени)</td><td><strong>приклонить</strong> (нагнуть ветку, голову)</td></tr>
+          <tr><td><strong>презирать</strong> (считать недостойным)</td><td><strong>призирать</strong> (давать приют сироте)</td></tr>
+          <tr><td><strong>преходящий</strong> (временный, недолгий)</td><td><strong>приходящий</strong> (тот, кто приходит)</td></tr>
+          <tr><td><strong>претерпеть</strong> (пережить трудности)</td><td><strong>притерпеться</strong> (привыкнуть к боли)</td></tr>
+          <tr><td><strong>преуменьшить</strong> (представить меньшим)</td><td><strong>приуменьшить</strong> (немного уменьшить)</td></tr>
+          <tr><td><strong>преемник</strong> (наследник традиций)</td><td><strong>приёмник</strong> (радиоприёмник)</td></tr>
+          <tr><td><strong>предел</strong> (граница)</td><td><strong>придел</strong> (пристройка в храме)</td></tr>
+          <tr><td><strong>превратный</strong> (искажённый; превратности судьбы)</td><td><strong>привратник</strong> (сторож у ворот)</td></tr>
+        </table>
+        <h5>Словарные слова ЕГЭ</h5>
+        <div class="ref-words">
+          <strong>С ПРИ-:</strong> привилегия, приоритет, привередливый, причудливый, присяга, притязание, прибор, приключение, причина, примат, приватный, примитивный, пригодный, прилежный, приятный, привет, пример, присутствовать.<br>
+          <strong>С ПРЕ-:</strong> президент, престиж, претензия, препятствие, прецедент, прерогатива, преамбула, прелюдия, премьера, презентация, преимущество, пренебречь, преследовать, прекословить, превратить, преобразить, предание.
+        </div>`
+    },
+    {
+      title: "4. Буквы Ы / И после приставок",
+      body: `
+        <ul>
+          <li>После <strong>русских приставок на согласный</strong> начальная <strong>И</strong> корня переходит в <strong>Ы</strong>: <em>предыстория, безыдейный, сыграть, подытожить, отыскать, разыграть, безыскусный, предынфарктный</em>.</li>
+          <li><strong>Исключения</strong>: русские приставки <strong>меж-</strong> и <strong>сверх-</strong> (<em>межинститутский, сверхинтересный, сверхизысканный</em>) и слово <strong>взимать</strong> (<em>взимаемый, взимание</em>).</li>
+          <li>После <strong>иноязычных приставок</strong> (<em>дез-, контр-, пан-, пост-, суб-, супер-, транс-, гипер-, интер-</em>) пишется <strong>И</strong>: <em>дезинформация, контригра, постинфарктный, суперидея, трансиранский</em>.</li>
+          <li>После приставок на гласный (<em>проиграть, заинтриговать</em>), в сложносокращённых словах (<em>пединститут, спортинвентарь</em>) и после <em>двух-, трёх-, четырёх-</em> (<em>двухимпульсный</em>) сохраняется <strong>И</strong>.</li>
+        </ul>`
+    },
+    {
+      title: "5. Разделительные Ъ и Ь",
+      body: `
+        <ul>
+          <li><strong>Ъ</strong> пишется перед <strong>Е, Ё, Ю, Я</strong>: после русских приставок на согласный (<em>подъезд, объявление, съёмка, разъяснить</em>), иноязычных приставок (<em>ад-, диз-, ин-, интер-, кон-, контр-, об-, суб-, транс-, пан-</em>: <em>адъютант, субъект, объект, инъекция, конъюнктура, трансъевропейский</em>) и после <em>двух-, трёх-, четырёх-</em> (<em>двухъярусный, трёхъязычный</em>).</li>
+          <li><strong>Ъ НЕ пишется</strong> перед А, О, У, Э и в сложносокращённых словах: <em>сэкономить, сагитировать, сузить, детясли, главюрист</em>.</li>
+          <li><strong>Ь</strong> пишется внутри корня и перед окончанием перед Е, Ё, Ю, Я, И (<em>вьюга, бурьян, соловьи, крестьянин, ружьё, интерьер, арьергард, пьедестал</em>) и перед <strong>О</strong> в заимствованных словах (<em>бульон, шампиньон, павильон, медальон, почтальон, батальон, компаньон</em>).</li>
+        </ul>
+        <div class="ref-note"><strong>Трудные слова:</strong> <em>фельдъегерь, неотъемлемый, изъян</em> (Ъ), но <em>подьячий, дьяк, интерьер, курьер, премьера</em> (Ь).</div>`
+    }
+  ],
+  suffix: [
+    {
+      title: "1. Суффиксы существительных",
+      full: true,
+      body: `
+        <ul>
+          <li><strong>-ИК- / -ЕК-</strong>: поставьте в Р.п. Если гласная сохраняется → <strong>-ИК-</strong> (<em>ключик — ключика, кирпичик</em>); выпадает → <strong>-ЕК-</strong> (<em>орешек — орешка, замочек, горошек</em>).</li>
+          <li><strong>-ЕЦ- / -ИЦ-</strong>: м.р. → <strong>-ЕЦ-</strong> (<em>морозец, братец</em>); ж.р. → <strong>-ИЦ-</strong> (<em>кормилица, луковица</em>); ср.р. → ударение после суффикса → <strong>-ЕЦ-</strong> (<em>письмецО, ружьецО</em>), до суффикса → <strong>-ИЦ-</strong> (<em>плАтьице, крЕслице</em>).</li>
+          <li><strong>-ИЧК- / -ЕЧК-</strong>: <strong>-ИЧК-</strong> только от слов на <em>-ица</em> (<em>лестница → лестничка, пуговица → пуговичка</em>); в остальных случаях и от слов на <em>-мя</em> → <strong>-ЕЧК-</strong> (<em>ситечко, времечко, семечко, кошечка</em>).</li>
+          <li><strong>-ИНК- / -ЕНК-</strong>: <strong>-ИНК-</strong> от слов на <em>-ина</em> (<em>бусина → бусинка, соломинка, горошинка</em>) + искл. <strong>горлинка</strong>; <strong>-ЕНК-</strong> от слов на <em>-ня/-на</em> с беглой гласной (<em>вишня → вишенка, башенка, песенка</em>) и обозначения лиц ж.р. (<em>француженка, монашенка, нищенка</em>).</li>
+          <li><strong>-ЧИК- / -ЩИК-</strong>: после <strong>Д, Т, З, С, Ж</strong> → <strong>-ЧИК-</strong> (<em>перебежчик, объездчик, разносчик, лётчик</em>); после остальных → <strong>-ЩИК-</strong> (<em>барабанщик, каменщик, сварщик</em>). После <strong>Л</strong> перед -щик- пишется Ь (<em>стекольщик, пильщик</em>).</li>
+          <li><strong>-ОНЬК- / -ЕНЬК-</strong>: после твёрдых → <strong>-ОНЬК-</strong> (<em>берёзонька, лисонька</em>), после мягких и шипящих → <strong>-ЕНЬК-</strong> (<em>доченька, реченька</em>). Искл.: <em>заинька, паинька, баинька</em>.</li>
+          <li><strong>-ЫШК-/-УШК-/-ЮШК-</strong>, <strong>-ИЗН-/-ИН-/-ЕСТВ-/-ИНСТВ-</strong>: <em>солнышко, зёрнышко, дедушка, полюшко; кривизна, тишина, большинство (ударн.), первенство (безударн.)</em>.</li>
+          <li><strong>О / Е после шипящих и Ц</strong>: под ударением <strong>О</strong> (<em>дружок, девчонка, зайчонок</em>), без ударения <strong>Е</strong> (<em>орешек, реченька</em>). В отглагольных сущ. (<em>ночёвка, тушёнка, сгущёнка</em>) и иноязычном суффиксе <strong>-ЁР-</strong> (<em>дирижёр, стажёр, тренажёр</em>) — <strong>Ё</strong>.</li>
+        </ul>`
+    },
+    {
+      title: "2. Суффиксы прилагательных",
+      full: true,
+      body: `
+        <ul>
+          <li><strong>-ЧИВ- / -ЛИВ-</strong>: всегда пишутся с <strong>И</strong> (<em>обидчивый, засушливый, улыбчивый, доверчивый</em>). <strong>Ловушки с корнем на Л/Ч</strong>: <em>щавелевый, фасолевый, тюлевый, форелевый, эмалевый, гуттаперчевый</em> — здесь суффикс <strong>-ЕВ-</strong>!</li>
+          <li><strong>-ИВ- / -ЕВ-</strong>: под ударением <strong>-ИВ-</strong> (<em>игривый, правдивый</em>), без ударения <strong>-ЕВ-</strong> (<em>сиреневый, фланелевый, алюминиевый</em>). <strong>Исключения:</strong> <em>милостивый, юродивый</em>.</li>
+          <li><strong>-К- / -СК-</strong>: <strong>-К-</strong> в качественных (есть краткая форма: <em>резкий, вязкий, дерзкий</em>) и с основой на К, Ч, Ц (<em>немецкий, ткацкий, рыбацкий</em>). В остальных относительных — <strong>-СК-</strong> (<em>французский, матросский, январский</em>).</li>
+          <li><strong>-ЕНСК- / -ИНСК-</strong>: <strong>-ИНСК-</strong> от слов на -а/-я, -и/-ы (<em>ялтинский, сочинский, мытищинский, екатерининский, ухтинский</em>); запомните с <strong>-ЕНСК-</strong>: <em>пензенский, пресненский, коломенский, грозненский, нищенский, керченский</em>.</li>
+          <li><strong>-ОВАТ-/-ЕВАТ-</strong> и <strong>-ОВИТ-/-ЕВИТ-</strong>: после твёрдых <strong>О</strong> (<em>беловатый, деловитый</em>), после мягких, шипящих и Ц — <strong>Е</strong> (<em>синеватый, рыжеватый, глянцевитый</em>).</li>
+          <li><strong>-ЧАТ- / -ИСТ-</strong>: всегда неизменяемы (<em>ступенчатый, веснушчатый, реснитчатый, дощатый, глинистый</em>).</li>
+          <li><strong>О / Е после шипящих и Ц</strong>: под ударением <strong>О</strong> (<em>кумачовый, ежовый, парчовый, свинцовый, образцовый</em>), без ударения <strong>Е</strong> (<em>плюшевый, ситцевый, лицевой, оранжевый, ключевой</em>).</li>
+        </ul>`
+    },
+    {
+      title: "3. Суффиксы глаголов",
+      body: `
+        <ul>
+          <li><strong>-ОВА-/-ЕВА- vs -ЫВА-/-ИВА-</strong>: поставьте глагол в 1-е лицо ед.ч. (Я). Если оканчивается на <strong>-УЮ/-ЮЮ</strong> → <strong>-ОВА-/-ЕВА-</strong> (<em>командую → командовать, ночую → ночевать</em>). Если на <strong>-ЫВАЮ/-ИВАЮ</strong> → <strong>-ЫВА-/-ИВА-</strong> (<em>рассказываю → рассказывать, настаиваю → настаивать</em>).</li>
+          <li><strong>Ударный суффикс -ВА-</strong>: отбросьте -ва- и проверьте гласную (<em>преодолеть → преодолевать, заболеть → заболевать</em>). <strong>Исключения ЕГЭ:</strong> <em>затмевать, продлевать, застревать, намереваться, обуревать, увещевать, сомневаться</em>.</li>
+          <li><strong>Гласные перед -Л- и -ТЬ</strong>: перед -Л- пишется та же гласная, что в инфинитиве. Запомните глаголы на <strong>-ЯТЬ</strong>: <em>сеять, веять, лелеять, таять, лаять, каяться, реять, блеять, затеять, чуять, надеяться, чаять, кашлять</em>; на <strong>-ИТЬ</strong>: <em>клеить, мучить, ездить</em>; на <strong>-ЕТЬ</strong>: <em>видеть, обидеть, зависеть, ненавидеть, терпеть, выздороветь</em>.</li>
+          <li><strong>Переходные / непереходные с ОБЕС-/ОБЕЗ-</strong>: если действие направлено на кого-то (переходный) → <strong>-ИТЬ</strong> (<em>обессилить врага, обезлюдить край, обезлесить район, обескровить армию, обезводить землю</em>); если «стать самому» (непереходный) → <strong>-ЕТЬ</strong> (<em>обессилеть от усталости, обезлюдеть, обезлесеть, обескроветь, обезводеть</em>).</li>
+        </ul>`
+    },
+    {
+      title: "4. Суффиксы наречий",
+      body: `
+        <ul>
+          <li><strong>Правило «окна»</strong> (для наречий, образованных от <strong>бесприставочных</strong> прилагательных):
+            <br>приставки <strong>ИЗ-, ДО-, С-</strong> → суффикс <strong>-А</strong> (<em>из окна → издавна, изредка; до окна → досуха, добела, дочиста; с окна → слева, справа, сначала, сгоряча</em>);
+            <br>приставки <strong>В-, НА-, ЗА-</strong> → суффикс <strong>-О</strong> (<em>в окно → влево, вчерно; на окно → насухо, начисто; за окно → заново, запросто, засветло</em>).</li>
+          <li><strong>Главная ловушка ЕГЭ!</strong> Если наречие образовано от <strong>приставочного</strong> прилагательного, всегда пишется <strong>-О</strong>: <em>досрочный → досрочно, дословный → дословно, досконально, достаточно, излишне, искусно, испуганно, изнеженно, сбивчиво, сдержанно</em>.</li>
+          <li><strong>О / Е после шипящих</strong>: под ударением <strong>О</strong> (<em>свежо, горячо, хорошо, общо</em>), без ударения <strong>Е</strong> (<em>певуче, неуклюже, вызывающе</em>). <strong>Исключение:</strong> <em>ещё</em>.</li>
+          <li><strong>Суффикс -У</strong>: в некоторых наречиях с приставкой С- (<em>смолоду, сдуру, сослепу</em>).</li>
+        </ul>`
+    }
+  ],
+  accent: [
+    {
+      title: "1. Ударения в существительных (ФИПИ)",
+      full: true,
+      body: `
+        <ul>
+          <li><strong>Неподвижное на корне</strong> (сохраняется во всех падежах и во мн. ч.): <em>бАнты — бАнтов, тОрты — тОртов, шАрфы — шАрфов, крАны — крАнов, Иксы — Иксов, аэропОрты, бухгАлтеры — бухгАлтеров, лЕкторы — лЕкторов, кОнусы — кОнусов, срЕдства, сирОты, стАтуя, тУфля, цЕнтнер</em>.</li>
+          <li><strong>На второй части сложного слова (<code>-лог</code>, <code>-метр</code>, <code>-провод</code>)</strong>: <em>каталОг, некролОг, монолОг, киломЕтр, сантимЕтр, водопровОд, газопровОд, нефтепровОд, мусоропровОд</em> (искл.: <em>электропрОвод</em> — на корне <code>-прОвод</code>).</li>
+          <li><strong>На суффиксе (<code>-ик-</code>, <code>-изн-</code>, <code>-очк-</code>, <code>-яр-</code>, <code>-ённ-</code>)</strong>: <em>еретИк, дешевИзна, цепОчка, столЯр, договорЁнность</em>.</li>
+          <li><strong>Переходит на окончание <code>-ЕЙ</code> / <code>-ОВ</code> / <code>-А</code> / <code>-Я</code> в косвенных падежах и мн. ч.</strong>: <em>ногтЕй, когтЕй, локтЕй, новостЕй, простынЕй, кремнЯ, лыжнЯ</em> (ср. в ед. ч. на корне: <em>нОгтя, лОктя</em>; в <em>мЕстностей</em> — остаётся на корне).</li>
+          <li><strong>На приставке vs на корне (омографы и трудные пары)</strong>: <em>Отзыв</em> (о книге — на приставке) / <em>отзЫв</em> (посла — на корне); <em>нЕдруг, нЕнависть, нАрост, пОручни</em> (на приставке), но <em>недУг</em> (на корне).</li>
+        </ul>
+        <h5>Полный словник существительных ФИПИ</h5>
+        <div class="ref-words">
+          аэропОрты, бАнты, бухгАлтеров, вероисповЕдание, водопровОд, газопровОд, граждАнство, дефИс, дешевИзна, диспансЕр, договорЁнность, докумЕнт, досУг, еретИк, жалюзИ, знАчимость, Иксы, каталОг, квартАл, киломЕтр, кОнусов, корЫсть, крАны, кремЕнь, кремнЯ, лЕкторов, лОктя, локтЕй, лыжнЯ, мЕстностей, намЕрение, нАрост, нЕдруг, недУг, некролОг, нЕнависть, нефтепровОд, новостЕй, нОгтя, ногтЕй, Отзыв (о книге), отзЫв (посла), Отрочество, партЕр, портфЕль, пОручни, придАное, призЫв, свЁкла, сирОты, созЫв, сосредотОчение, срЕдства, стАтуя, столЯр, тамОжня, тОрты, тУфля, цемЕнт, цЕнтнер, цепОчка, шАрфы, шофЁр, экспЕрт.
+        </div>`
+    },
+    {
+      title: "2. Ударения в прилагательных (ФИПИ)",
+      body: `
+        <ul>
+          <li><strong>На корне (неподвижное в полной и краткой формах)</strong>: <em>красИвый — красИва — красИвее, кУхонный, слИвовый</em> (от <em>слИва</em>), <em>знАчимый</em> (от <em>знАчить</em>).</li>
+          <li><strong>На суффиксе</strong>: <em>оптОвый</em> (суффикс <code>-ОВ-</code>), <em>мозаИчный</em> (суффикс <code>-ИЧН-</code>), <em>прозорлИва, смазлИва, суетлИва</em> (суффикс <code>-ЛИВ-</code> — не уходит на окончание в ж. р.!).</li>
+          <li><strong>В краткой форме ж. р. уходит на окончание <code>-А</code></strong>: <em>вернА, правА, ловкА, стройнА, глупА</em>.</li>
+        </ul>
+        <h5>Словник прилагательных ФИПИ</h5>
+        <div class="ref-words">
+          вернА, знАчимый, красИвее, кУхонный, ловкА, мозаИчный, оптОвый, прозорлИва, слИвовый.
+        </div>`
+    },
+    {
+      title: "3. Ударения в глаголах (ФИПИ)",
+      body: `
+        <ul>
+          <li><strong>В форме ж. р. прош. вр. уходит на окончание <code>-А</code></strong>: <em>бралА, взялА, влилАсь, ворвалАсь, воспринялА, гналА, далА, ждалА, звалА, занялА, заперлА, лгалА, лилА, навралА, налилА, началА, отдалА, отозвалА, полилА, понялА, прибылА, принялА, продалА, снялА, создалА, сорвалА, убралА</em>.</li>
+          <li><strong>Исключения ж. р. прош. вр. (ударение на корне)</strong>: <strong>клАла, крАла (крАлась), послАла, стлАла (слАла)</strong>.</li>
+          <li><strong>На приставку <code>ВЫ-</code></strong> (в глаголах совершенного вида): <em>вЫлила, вЫзвала, вЫбрала</em>. В м. р. и мн. ч. прош. вр. ряда глаголов — тоже на первый слог/приставку: <em>нАчал/нАчали, пОнял/пОняли, прИнял/прИняли, зАнял/зАняли, прИбыл/прИбыли</em>.</li>
+          <li><strong>На окончание <code>-ИТ</code> / <code>-ИШЬ</code> / <code>-АТ</code> / <code>-ЯТ</code> и суффикс <code>-И-</code></strong>: <em>звонИт, включИт, вручИт, облегчИт, ободрИт, обострИть, одолжИт, плодоносИт, кровоточИт, наделИт, накренИтся, повторИт, сверлИт, сорИт, щемИт, углубИт, укрепИт</em>.</li>
+          <li><strong>На корне (запомнить, не сдвигается на <code>-ИТЬ</code>)</strong>: <em>озлОбить, опОшлить, освЕдомиться, откУпорить, закУпорить, дозИровать, чЕрпать, клЕить</em>.</li>
+        </ul>`
+    },
+    {
+      title: "4. Причастия и деепричастия (ФИПИ)",
+      full: true,
+      body: `
+        <ul>
+          <li><strong>Действительные причастия с суффиксом <code>-ВШ-</code></strong>: ударение <strong>всегда падает на гласную прямо перед суффиксом <code>-ВШ-</code></strong> (как в инфинитиве): <em>начАть → начАвший, понЯть → понЯвший, прожИть → прожИвший, налИть → налИвший, занЯть → занЯвший, нажИть → нажИвший</em>.</li>
+          <li><strong>Страдательные причастия с суффиксом <code>-Т-</code></strong>:
+            <br>— от глаголов на <code>-оть</code>, <code>-ыть</code>, <code>-нуть</code> с ударными О/Ы — сдвигается на <strong>1 слог влево (на приставку или корень)</strong>: <em>согнУть → сОгнутый, загнУть → зАгнутый, вогнУть → вОгнутый, колОть → кОлотый</em>;
+            <br>— в словах ФИПИ <em>зАнятый, нАчатый, прИнятый</em> — на <strong>приставку</strong>; в <em>нажИтый, прожИтый, налИтый, снЯтый</em> — на <strong>гласную корня прямо перед <code>-Т-</code></strong>;
+            <br>— в краткой форме <strong>ж. р.</strong> уходит на <strong>окончание <code>-А</code></strong> (<em>занятА, начатА, принятА, снятА, налитА, запертА</em>), а в м. р., ср. р. и мн. ч. остаётся как в полной форме (<em>зАнят, зАнято, зАняты</em>).</li>
+          <li><strong>Страдательные причастия с суффиксом <code>-ЁНН-</code> / <code>-ЁН-</code></strong>: ударение <strong>всегда на суффикс <code>-ЁНН-</code></strong> (<em>включЁнный, довезЁнный, заселЁнный, наделЁнный, накренЁнный, низведЁнный, ободрЁнный, обострЁнный, отключЁнный, повторЁнный, поделЁнный, покорЁнный, приручЁнный, углублЁнный, укреплЁнный</em>). В краткой форме <strong>ж. р.</strong> уходит на <strong>окончание <code>-А</code></strong> (<em>включенА, доведенА, заселенА, отключенА</em>).</li>
+          <li><strong>Причастия на <code>-АЩ-</code> / <code>-ЯЩ-</code> / <code>-УЩ-</code></strong>: <em>кормЯщий, кровоточАщий, молЯщийся</em> — на <strong>суффикс <code>-АЩ-</code> / <code>-ЯЩ-</code></strong>; <em>балУющий</em> — на <strong>суффикс <code>-У-</code></strong> (как в <em>балУют</em>).</li>
+          <li><strong>Деепричастия на <code>-В</code> / <code>-ВШИ</code></strong>: ударение падает на <strong>гласную прямо перед суффиксом <code>-В</code> / <code>-ВШИ</code></strong> (совпадает с инфинитивом): <em>начАв, начАвши, понЯв, поднЯв, отдАв, занЯв, прибЫв, прожИв, налИв, создАв</em>. <strong>Исключение на корне:</strong> <em>закУпорив</em> (от <em>закУпорить</em>). В деепричастиях на <code>-А</code> / <code>-Я</code> ударение как в 1-м лице ед. ч.: <em>балУя</em> (от <em>балУю</em>), <em>чЕрпая</em> (от <em>чЕрпаю</em>).</li>
+        </ul>`
+    },
+    {
+      title: "5. Наречия (ФИПИ)",
+      full: true,
+      body: `
+        <ul>
+          <li><strong>На приставку</strong>: <em>вОвремя, дОверху, дОнизу, дОсуха, зАсветло, зАтемно</em>.</li>
+          <li><strong>На последний слог (суффикс <code>-А</code>)</strong>: <em>добелА</em> (и <em>докраснА</em> — прямо противопоставляйте паре <em>дОсуха / дОнизу / дОверху</em>, где ударение на приставке!).</li>
+          <li><strong>На корень (на ударную гласную корня, как в исходном слове)</strong>: <em>донЕльзя</em> (корень <code>-нельз-</code>), <em>завИдно</em> (от <em>завИдовать</em>), <em>красИвее</em> (корень <code>-красИв-</code>), <em>надОлго / ненадОлго</em> (от <em>дОлго</em>, корень <code>-дОлг-</code>).</li>
+        </ul>`
+    }
+  ]
+};
+
+function getRefContent(tab, searchQuery) {
+  const sections = REF_SECTIONS[tab] || REF_SECTIONS.prefix;
+  const q = (searchQuery || "").trim().toLowerCase();
+  const filtered = q
+    ? sections.filter(s => (s.title + " " + s.body.replace(/<[^>]+>/g, " ")).toLowerCase().includes(q))
+    : sections;
+
+  if (!filtered.length) {
+    return `<div class="card" style="text-align:center;color:var(--text-muted);padding:24px;">По запросу «${escapeHtml(searchQuery)}» в этом разделе ничего не найдено.</div>`;
+  }
+
+  return `
+    <div class="ref-grid">
+      ${filtered.map(s => `
+        <div class="ref-card ${s.full ? "full-span" : ""}">
+          <h4>${s.title}</h4>
+          ${s.body}
+        </div>
+      `).join("")}
+    </div>`;
+}
+
+function renderReference() {
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Справочник</h1>
+        <div class="page-sub">Подробные правила, исключения и словник ФИПИ для заданий 4, 10 и 11 ЕГЭ</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn ${state.refTab === "prefix" ? "active" : ""}" onclick="state.refTab='prefix';render()">Приставки (№ 10)</button>
+      <button class="tab-btn ${state.refTab === "suffix" ? "active" : ""}" onclick="state.refTab='suffix';render()">Суффиксы (№ 11)</button>
+      <button class="tab-btn ${state.refTab === "accent" ? "active" : ""}" onclick="state.refTab='accent';render()">Ударения (№ 4)</button>
+    </div>
+    <div class="card" style="padding:12px 16px;">
+      <input class="input" style="width:100%;" placeholder="Быстрый поиск по правилам и словам в открытой вкладке..."
+        value="${escapeHtml(state.refSearch)}"
+        oninput="state.refSearch=this.value;document.getElementById('refContentWrap').innerHTML=getRefContent(state.refTab,this.value)">
+    </div>
+    <div id="refContentWrap">
+      ${getRefContent(state.refTab, state.refSearch)}
+    </div>
+  `;
+}
+
+function openMemoModal() {
+  const t = state.activeTest;
+  const cat = t ? t.questions[t.currentIdx].cat : "prefix";
+  const tab = cat === "suffix" ? "suffix" : (cat === "accent" ? "accent" : "prefix");
+  document.getElementById("memoModalBody").innerHTML = getRefContent(tab, "");
+  document.getElementById("memoModal").classList.add("open");
+}
+
+// ============================================================
+// 11. HISTORY VIEW (UN-ERASABLE)
+// ============================================================
+function renderHistory() {
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">История решений</h1>
+        <div class="page-sub">Локальный журнал завершённых вариантов на этом устройстве</div>
+      </div>
+      <span class="lock-badge">История сохраняется автоматически · удаление отключено</span>
+    </div>
+
+    ${!state.history.length ? `
+      <div class="card" style="text-align:center;color:var(--text-muted);padding:32px;">
+        Пока нет завершённых вариантов.
+      </div>
+    ` : `
+      <div class="card history-table-wrap">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Вариант</th>
+                <th>Темы</th>
+                <th>Режим</th>
+                <th>Балл</th>
+                <th>Оценка</th>
+                <th>Время</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.history.map(h => `
+                <tr>
+                  <td style="white-space:nowrap;">${escapeHtml(h.date)}</td>
+                  <td><span class="code-tag">${escapeHtml(h.variantCode)}</span></td>
+                  <td style="max-width:260px;font-size:13px;color:var(--text-muted);">${escapeHtml(h.topics)}</td>
+                  <td>${h.mode === "exam" ? "Экзамен" : "Тренировка"}</td>
+                  <td style="font-family:var(--font-mono);white-space:nowrap;">${h.score} / ${h.total} (${h.percent}%)</td>
+                  <td><span class="grade-badge grade-${h.grade}">${h.grade}</span></td>
+                  <td style="font-family:var(--font-mono);">${formatTime(h.timeSec)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="history-cards">
+        ${state.history.map(h => `
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="code-tag">${escapeHtml(h.variantCode)}</span>
+              <span class="grade-badge grade-${h.grade}">${h.grade}</span>
+            </div>
+            <div style="font-size:14px;font-weight:600;">${h.score} / ${h.total} (${h.percent}%) · ${formatTime(h.timeSec)}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${escapeHtml(h.date)} · ${h.mode === "exam" ? "Экзамен" : "Тренировка"}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${escapeHtml(h.topics)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `}
+  `;
+}
+
+// ============================================================
+// 12. CLASS RESULTS VIEW (GOOGLE SHEETS GET + GROUPING)
+// ============================================================
+function renderClassResults() {
+  const f = state.classFilters;
+  const rows = state.classData || [];
+
+  const uniqueVariants = Array.from(new Set(rows.map(r => String(r.variantCode || "").trim()).filter(Boolean)));
+
+  // Filter rows
+  const filteredRows = rows.filter(r => {
+    if (f.variant !== "all" && String(r.variantCode || "").trim() !== f.variant) return false;
+    if (f.mode !== "all" && String(r.mode || "").trim() !== f.mode) return false;
+    if (f.search.trim()) {
+      const q = f.search.trim().toLowerCase();
+      if (!String(r.name || "").toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Group by student name (case-insensitive, trimmed)
+  const groupMap = new Map();
+  filteredRows.forEach((r, idx) => {
+    const rawName = String(r.name || "Без имени").trim() || "Без имени";
+    const key = rawName.toLowerCase().replace(/\s+/g, " ");
+    if (!groupMap.has(key)) {
+      groupMap.set(key, { key, displayName: rawName, attempts: [] });
+    }
+    groupMap.get(key).attempts.push({ ...r, _ord: idx });
+  });
+
+  const groups = Array.from(groupMap.values()).map(g => {
+    // Newest first (higher index in sheet = newer)
+    g.attempts.sort((a, b) => b._ord - a._ord);
+    const latest = g.attempts[0];
+    const bestGrade = Math.max(...g.attempts.map(a => Number(a.grade) || 2));
+    const bestPercent = Math.max(...g.attempts.map(a => Number(a.percent) || 0));
+    return {
+      ...g,
+      count: g.attempts.length,
+      latestGrade: Number(latest.grade) || 2,
+      latestDate: String(latest.date || ""),
+      latestOrd: latest._ord,
+      bestGrade,
+      bestPercent
+    };
+  });
+
+  // Sort groups
+  if (f.sort === "name") {
+    groups.sort((a, b) => a.displayName.localeCompare(b.displayName, "ru"));
+  } else if (f.sort === "best") {
+    groups.sort((a, b) => (b.bestGrade - a.bestGrade) || (b.bestPercent - a.bestPercent));
+  } else {
+    groups.sort((a, b) => b.latestOrd - a.latestOrd);
+  }
+
+  const avgPct = filteredRows.length
+    ? Math.round(filteredRows.reduce((s, r) => s + (Number(r.percent) || 0), 0) / filteredRows.length)
+    : 0;
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Результаты класса</h1>
+        <div class="page-sub">Общий журнал из Google Таблицы · нажмите на ученика, чтобы раскрыть все попытки</div>
+      </div>
+      <button class="btn btn-primary" onclick="fetchClassResults(true)" ${state.classLoading ? "disabled" : ""}>
+        ${state.classLoading ? "Загрузка..." : "Обновить"}
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <input class="input" style="flex:1;min-width:160px;" placeholder="Поиск по имени..."
+          value="${escapeHtml(f.search)}"
+          oninput="state.classFilters.search=this.value;render()">
+
+        <select class="select" onchange="state.classFilters.variant=this.value;render()">
+          <option value="all">Все варианты</option>
+          ${uniqueVariants.map(v => `<option value="${escapeHtml(v)}" ${f.variant === v ? "selected" : ""}>${escapeHtml(v)}</option>`).join("")}
+        </select>
+
+        <select class="select" onchange="state.classFilters.mode=this.value;render()">
+          <option value="all" ${f.mode === "all" ? "selected" : ""}>Все режимы</option>
+          <option value="Экзамен" ${f.mode === "Экзамен" ? "selected" : ""}>Экзамен</option>
+          <option value="Тренировка" ${f.mode === "Тренировка" ? "selected" : ""}>Тренировка</option>
+        </select>
+
+        <select class="select" onchange="state.classFilters.sort=this.value;render()">
+          <option value="date" ${f.sort === "date" ? "selected" : ""}>По последней дате</option>
+          <option value="best" ${f.sort === "best" ? "selected" : ""}>По лучшей оценке</option>
+          <option value="name" ${f.sort === "name" ? "selected" : ""}>По имени</option>
+        </select>
+      </div>
+    </div>
+
+    ${state.classError ? `
+      <div class="card" style="border-color:var(--err-border);background:var(--err-bg);color:#8c2419;">
+        ${escapeHtml(state.classError)}
+      </div>
+    ` : ""}
+
+    ${state.classLoading && !state.classData ? `
+      <div class="card" style="text-align:center;color:var(--text-muted);padding:32px;">
+        Загрузка результатов класса...
+      </div>
+    ` : `
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <div class="stat-tile-val">${groups.length}</div>
+          <div class="stat-tile-lbl">Учеников</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-val">${filteredRows.length}</div>
+          <div class="stat-tile-lbl">Всего попыток</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-val">${avgPct}%</div>
+          <div class="stat-tile-lbl">Средний результат</div>
+        </div>
+      </div>
+
+      ${!groups.length ? `
+        <div class="card" style="text-align:center;color:var(--text-muted);padding:32px;">
+          Записей пока нет.
+        </div>
+      ` : groups.map(g => {
+        const isOpen = state.expandedStudents.has(g.key);
+        const attWord = g.count === 1 ? "попытка" : (g.count >= 2 && g.count <= 4 ? "попытки" : "попыток");
+        return `
+          <div class="student-group ${isOpen ? "open" : ""}">
+            <button class="student-summary" onclick="toggleStudentGroup('${escapeHtml(g.key)}')">
+              <span class="chevron">▶</span>
+              <span style="font-weight:600;">${escapeHtml(g.displayName)}</span>
+              <span class="hide-sm" style="color:var(--text-muted);font-size:13px;">${g.count} ${attWord}</span>
+              <span class="hide-sm" title="Последняя оценка">Посл: <span class="grade-badge grade-${g.latestGrade}">${g.latestGrade}</span></span>
+              <span title="Лучшая оценка">Лучш: <span class="grade-badge grade-${g.bestGrade}">${g.bestGrade}</span></span>
+              <span class="hide-sm" style="font-family:var(--font-mono);font-weight:600;">${g.bestPercent}%</span>
+              <span class="hide-sm" style="color:var(--text-muted);font-size:12px;text-align:right;">${escapeHtml(g.latestDate)}</span>
+            </button>
+            <div class="student-attempts">
+              ${g.attempts.map(a => `
+                <div class="attempt-row">
+                  <span style="color:var(--text-muted);">${escapeHtml(a.date)}</span>
+                  <span><span class="code-tag" style="font-size:12px;">${escapeHtml(a.variantCode)}</span></span>
+                  <span style="color:var(--text-muted);font-size:12px;">${escapeHtml(a.topics)}</span>
+                  <span>${escapeHtml(a.mode)}</span>
+                  <span style="font-family:var(--font-mono);font-weight:600;">${Number(a.score)} / ${Number(a.total)} · ${Number(a.percent)}%</span>
+                  <span><span class="grade-badge grade-${Number(a.grade) || 2}">${Number(a.grade) || 2}</span></span>
+                  <span style="font-family:var(--font-mono);color:var(--text-muted);text-align:right;">${formatTime(Number(a.timeSec) || 0)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>`;
+      }).join("")}
+    `}
+  `;
+}
+
+function toggleStudentGroup(key) {
+  if (state.expandedStudents.has(key)) state.expandedStudents.delete(key);
+  else state.expandedStudents.add(key);
+  render();
+}
+
+// ============================================================
+// 13. KEYBOARD SHORTCUTS & INIT
+// ============================================================
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+  if (state.view !== "test" || !state.activeTest) return;
+  const t = state.activeTest;
+  if (e.key >= "1" && e.key <= "5") {
+    toggleOption(parseInt(e.key, 10) - 1);
+  } else if (e.key === "ArrowLeft") {
+    goQuestion(t.currentIdx - 1);
+  } else if (e.key === "ArrowRight") {
+    goQuestion(t.currentIdx + 1);
+  } else if (e.key === "Enter") {
+    if (t.mode === "train" && !t.checked[t.currentIdx]) checkCurrentQuestion();
+    else if (t.currentIdx < t.questions.length - 1) goQuestion(t.currentIdx + 1);
+    else finishTest();
+  }
+});
+
+(async function init() {
+  state.studentName = safeGetLS(LS_NAME_KEY) || "";
+  await loadHistory();
+
+  const params = new URLSearchParams(location.search);
+  const vCode = params.get("v");
+  if (vCode) {
+    const parsed = parseVariantCode(vCode);
+    if (parsed) {
+      startTestFromParsed(parsed);
+      return;
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
